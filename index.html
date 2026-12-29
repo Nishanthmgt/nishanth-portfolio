@@ -2602,6 +2602,147 @@ footer{background:var(--plum);border-top:1px solid rgba(250,245,255,.14);margin-
   .skill-card::before{transition:none}
 }
 
+/* ===== v28: v25/v26 hero restored + curtain footer =====
+   Hero back to the one Nishanth liked: deep plum panel, NISHANTH in
+   Unbounded with fuchsia-to-coral TH, one short line, large centred
+   clean still photo, two CTAs, GitHub/LinkedIn/Email. Same centred
+   composition on phone as on desktop, just scaled. Footer is a
+   curtain reveal: sticky underneath, main lifts away to uncover it. */
+.hero{padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(36px,4.5vw,56px)}
+.hero-panel{display:block;text-align:center;border-radius:36px;
+  padding:clamp(38px,4.5vw,60px) clamp(20px,4vw,56px) clamp(38px,4vw,54px);
+  background:
+    radial-gradient(720px 460px at 50% -12%,rgba(217,70,239,.34),transparent 62%),
+    radial-gradient(560px 420px at -8% 108%,rgba(124,58,237,.38),transparent 60%),
+    linear-gradient(160deg,#341040 0%,#220a2e 55%,#17061f 100%);
+  box-shadow:0 48px 110px rgba(34,10,46,.42),inset 0 1px 0 rgba(255,255,255,.16)}
+.hero-panel::before{opacity:.6;
+  background-image:linear-gradient(rgba(250,245,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(250,245,255,.05) 1px,transparent 1px);
+  background-size:68px 68px}
+.hero-panel::after{display:none}
+.hero-name{font-family:var(--name-font);font-stretch:normal;font-weight:700;
+  text-align:center;color:#faf5ff;letter-spacing:-.015em;line-height:1.04;
+  font-size:clamp(2.55rem,8.1vw,7.9rem);margin-top:0}
+.hero-name .th{background:linear-gradient(92deg,#e879f9,#ff6a4d);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+.hero-line{margin:20px auto 0;max-width:44rem;text-align:center;color:#e9d5ff;
+  font-size:clamp(1.05rem,1.7vw,1.32rem);line-height:1.6}
+.hero-line strong{color:#fff;font-weight:600}
+.hero-line .hl{color:#f0abfc;font-weight:600}
+.hero-photo{margin:clamp(30px,4vw,46px) auto 0;width:min(560px,90vw);
+  height:clamp(500px,58vw,630px)}
+.hero-photo-frame{left:9%;right:9%;top:7%;border-radius:999px 999px 30px 30px;
+  background:radial-gradient(120% 66% at 50% 0%,#c084fc 0%,#9333ea 52%,#581c87 100%);
+  box-shadow:inset 0 -50px 90px rgba(30,5,45,.55),inset 0 22px 54px rgba(255,255,255,.24)}
+.hero-photo-frame::after{display:block;border-color:rgba(240,171,252,.8)}
+.hero-photo img{max-width:100%;
+  filter:contrast(1.04) saturate(1.05) drop-shadow(0 30px 38px rgba(18,3,26,.5))}
+.hero-actions{margin-top:clamp(30px,3.6vw,42px);display:flex;flex-direction:column;
+  align-items:center;gap:18px}
+.hero-actions .cta-row{margin-top:0;justify-content:center}
+.hero-actions .social-row{margin-top:0;justify-content:center}
+.hero-panel .btn-primary{background:#d946ef;color:#fff}
+.hero-panel .btn-primary::after{background:#7c3aed}
+.hero-panel .btn-primary:hover{color:#fff}
+.hero-panel .btn-ghost{border-color:rgba(233,213,255,.45);color:#faf5ff}
+.hero-panel .btn-ghost::after{background:#d946ef}
+.hero-panel .social-row a{border-color:rgba(233,213,255,.32);color:#e9d5ff;
+  background:rgba(250,245,255,.06)}
+.hero-panel .social-row a:hover{border-color:#f0abfc;color:#fff}
+
+/* --- curtain footer --- */
+:root{--curtain-h:clamp(380px,56svh,500px)}
+body{padding-bottom:0}
+main{position:relative;z-index:2;background:var(--bg);
+  box-shadow:0 36px 72px rgba(23,6,31,.5)}
+body.detail-open main{box-shadow:none}
+footer.curtain-footer{position:sticky;bottom:0;z-index:1;
+  height:var(--curtain-h);margin-top:0;border-top:none;overflow:hidden;
+  padding:clamp(34px,4.5vw,52px) 0
+    calc(clamp(26px,3.5vw,40px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:
+    radial-gradient(820px 460px at 50% 118%,rgba(217,70,239,.34),transparent 64%),
+    radial-gradient(520px 380px at 92% -10%,rgba(124,58,237,.4),transparent 60%),
+    linear-gradient(180deg,#1d0729 0%,#17061f 58%,#12041a 100%)}
+footer.curtain-footer::before{content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:.5;
+  background-image:linear-gradient(rgba(250,245,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(250,245,255,.045) 1px,transparent 1px);
+  background-size:68px 68px;
+  -webkit-mask-image:radial-gradient(ellipse 92% 90% at 50% 100%,#000 24%,transparent 78%);
+          mask-image:radial-gradient(ellipse 92% 90% at 50% 100%,#000 24%,transparent 78%)}
+.curtain-inner{position:relative;z-index:1;height:100%;display:flex;
+  flex-direction:column;justify-content:space-between;align-items:center;
+  gap:22px;text-align:center}
+.curtain-top{width:100%;display:flex;justify-content:space-between;align-items:center;
+  gap:18px}
+.curtain-role{font-family:var(--mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.16em;color:#b9a8d9;text-align:left}
+.curtain-top-link{flex:none;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.12em;
+  color:#faf5ff;border:1px solid rgba(233,213,255,.4);border-radius:99px;
+  padding:12px 20px;min-height:46px;transition:.3s;background:rgba(250,245,255,.05)}
+.curtain-top-link:hover{border-color:#f0abfc;background:#d946ef;color:#fff}
+.curtain-name{font-family:var(--name-font);font-weight:700;text-transform:uppercase;
+  white-space:nowrap;line-height:1.04;letter-spacing:-.015em;color:#faf5ff;
+  font-size:clamp(2.7rem,9.2vw,8.6rem)}
+.curtain-name .th{background:linear-gradient(92deg,#e879f9,#ff6a4d);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+.curtain-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.curtain-socials a{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;
+  border:1px solid rgba(233,213,255,.32);border-radius:99px;padding:11px 19px;
+  min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:.3s;
+  color:#e9d5ff;background:rgba(250,245,255,.06)}
+.curtain-socials a:hover{border-color:#f0abfc;color:#fff;transform:translateY(-2px)}
+.curtain-footer .foot{width:100%;padding-top:22px;
+  border-top:1px solid rgba(250,245,255,.16)}
+
+/* --- tablet: same centred hero, scaled --- */
+@media(max-width:1020px){
+  .hero-photo{height:clamp(470px,66vw,600px)}
+}
+
+/* --- phone: same normal view as desktop, scaled cleanly --- */
+@media(max-width:640px){
+  :root{--curtain-h:520px}
+  .hero{padding-top:12px;padding-bottom:30px}
+  .hero .wrap{padding-left:10px;padding-right:10px}
+  .hero-panel{padding:28px 16px 26px;border-radius:28px}
+  .hero-name{font-size:11.4vw;letter-spacing:-.02em}
+  .hero-line{margin-top:14px;font-size:1.02rem;line-height:1.58;max-width:31ch;
+    text-wrap:balance}
+  .hero-photo{width:100%;height:min(368px,94vw);margin-top:20px}
+  .hero-photo-frame{left:7%;right:7%;top:5%}
+  .hero-photo-frame::after{transform:translate(8px,-8px)}
+  .hero-photo img{max-width:94%}
+  .hero-actions{margin-top:22px;gap:12px;align-items:stretch}
+  .hero-panel .cta-row{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+  .hero-panel .cta-row .btn{width:100%;min-height:54px;justify-content:center;
+    padding:15px 20px;font-size:1rem}
+  .hero-panel .social-row{display:grid;grid-template-columns:repeat(3,1fr);
+    gap:9px;width:100%}
+  .hero-panel .social-row a{justify-content:center;min-height:48px;
+    padding:11px 6px;font-size:.76rem}
+  .big-mail-txt{white-space:nowrap}
+  .contact-value{white-space:nowrap}
+  footer.curtain-footer{padding-top:30px}
+  .curtain-top{flex-direction:column;gap:16px}
+  .curtain-role{text-align:center;font-size:.66rem}
+  .curtain-name{font-size:11.6vw}
+  .curtain-socials{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .curtain-socials a{justify-content:center;padding:11px 6px;font-size:.76rem;
+    min-height:48px}
+  .curtain-footer .foot{flex-direction:column;align-items:center;text-align:center;
+    gap:9px;font-size:.72rem;padding-top:18px}
+}
+@media(max-width:380px){
+  .hero-name{font-size:11vw}
+  .curtain-name{font-size:11.2vw}
+}
+
 </style>
 </head>
 <body class="no-gsap">
@@ -2664,17 +2805,9 @@ footer{background:var(--plum);border-top:1px solid rgba(250,245,255,.14);margin-
 <div class="hero">
   <div class="wrap">
     <div class="hero-panel">
-      <div class="hero-meta-row rise" style="--d:0s" aria-hidden="true">
-        <span>PORTFOLIO — 2026</span><span>B.E. ECE · FINAL YEAR</span>
-      </div>
       <h1 class="hero-name rise" style="--d:.05s" aria-label="Nishanth">Nishan<span class="th">th</span></h1>
       <p class="hero-line rise" style="--d:.14s"><strong>IoT &amp; Embedded Systems Engineer</strong> — I build
         <span class="hl">intelligent hardware</span>: PCB design, embedded systems and Edge AI.</p>
-      <ul class="hero-index">
-        <li><a href="#what" data-scroll><span>01</span>PCB Design<em>The roads</em></a></li>
-        <li><a href="#what" data-scroll><span>02</span>Embedded Systems<em>The brain</em></a></li>
-        <li><a href="#what" data-scroll><span>03</span>IoT &amp; Edge AI<em>The senses</em></a></li>
-      </ul>
 
       <div class="hero-photo">
         <div class="hero-photo-frame" aria-hidden="true"></div>
@@ -2693,12 +2826,6 @@ footer{background:var(--plum);border-top:1px solid rgba(250,245,255,.14);margin-
           <a href="mailto:mnishanth279@gmail.com">Email ↗</a>
         </div>
       </div>
-
-      <dl class="hero-facts rise" style="--d:.32s">
-        <div><dt>College</dt><dd>Govt. College of Engineering, Sengipatti</dd></div>
-        <div><dt>Internship</dt><dd>SASTRA–Keysight RFCoE · 2026</dd></div>
-        <div><dt>Focus</dt><dd>PCB · Embedded · IoT · Edge AI</dd></div>
-      </dl>
     </div>
   </div>
 </div>
@@ -3250,13 +3377,23 @@ footer{background:var(--plum);border-top:1px solid rgba(250,245,255,.14);margin-
   </figure>
 </div>
 
-<footer><div class="wrap">
+<footer class="curtain-footer"><div class="wrap curtain-inner">
+  <div class="curtain-top">
+    <span class="curtain-role">IoT · EMBEDDED · PCB DESIGN · EDGE AI</span>
+    <a class="curtain-top-link" href="#top" data-scroll>BACK TO TOP <span aria-hidden="true">↑</span></a>
+  </div>
+  <p class="curtain-name" aria-hidden="true">Nishan<span class="th">th</span></p>
+  <div class="curtain-socials">
+    <a href="https://github.com/Nishanthmgt" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/m-nishanth-1193a332a" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="mailto:mnishanth279@gmail.com">Email ↗</a>
+  </div>
   <div class="foot">
-    <span>© <span id="year"></span> NISHANTH M — IoT · EMBEDDED · PCB · EDGE AI</span>
-    <span class="build-tag">BUILD v27</span>
+    <span>© <span id="year"></span> NISHANTH M</span>
+    <span class="build-tag">BUILD v28</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
-      <a href="#top" data-scroll>BACK TO TOP ↑</a></span>
+      <a href="#contact" data-scroll>CONTACT</a></span>
   </div>
 </div></footer>
 
