@@ -24,7 +24,7 @@
 <meta name="description" content="Portfolio of Nishanth M, final-year ECE student and IoT & Embedded Systems Engineer — PCB design, Edge AI / computer vision, Guardian AI rider-safety system built at SASTRA Keysight Centre of Excellence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syncopate:wght@700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#e9ecf6; --bg2:#dde3f2; --panel:#ffffff; --panel2:#f4f6fd; --panel3:#eef1fb;
@@ -3201,6 +3201,222 @@ footer.curtain-footer::before{opacity:.4;
   .proj{transition:none}
 }
 
+/* ===== v32: colours that sit with the black/red stage, stylish name,
+   pen for headings only, light-scan reveal for everything else =====
+   Palette: warm white for headings, soft peach for body copy, brighter
+   apricot for small labels, ember orange for accents — every text tone
+   is a warm tint of the red ambient light, so nothing reads grey,
+   brown or washed out against the dark background. */
+:root{
+  --text:#fff8f3; --ink:#fff8f3;
+  --muted:#ecc9b8;            /* body copy */
+  --faint:#d8ab93;            /* small labels / meta */
+  --line:rgba(255,150,110,.2); --line2:rgba(255,150,110,.42);
+  --acc:#ff3b1f; --coral:#ff7a45; --amber:#ff7a45;
+  --mag-soft:#ffb08a; --lilac:#f3d5c4;
+  --name-font:'Syncopate',var(--disp);
+}
+body{color:var(--text)}
+h1,h2,h3,h4{color:var(--text)}
+p,li,dd{color:var(--muted)}
+::selection{background:#ff3b1f;color:#fff}
+
+/* --- NISHANTH: Syncopate, wide cinematic capitals with a light sheen --- */
+.hero-name,.curtain-name{
+  font-family:var(--name-font);font-weight:700;font-stretch:normal;
+  text-transform:uppercase;letter-spacing:.04em;line-height:1.08;
+  background:
+    linear-gradient(105deg,transparent 38%,rgba(255,226,196,.9) 50%,transparent 62%),
+    linear-gradient(180deg,#ffb08a 0%,#ff5a2a 34%,#ff2a1a 62%,#c40f04 100%);
+  background-size:260% 100%,100% 100%;
+  background-position:120% 0,0 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(255,60,30,.5)) drop-shadow(0 16px 42px rgba(0,0,0,.85));
+}
+.hero-name{font-size:clamp(2.7rem,9vw,10.5rem)}
+.curtain-name{font-size:clamp(2.4rem,7.6vw,8.6rem)}
+.hero-name .th,.curtain-name .th{background:none;color:transparent;
+  -webkit-text-fill-color:transparent}
+@keyframes heroReveal{
+  from{opacity:0;transform:scale(1.05);background-position:120% 0,0 0;
+    filter:blur(12px) drop-shadow(0 0 30px rgba(255,60,30,.5))}
+  to{opacity:1;transform:scale(1);background-position:-120% 0,0 0;
+    filter:blur(0) drop-shadow(0 0 30px rgba(255,60,30,.5)) drop-shadow(0 16px 42px rgba(0,0,0,.85))}
+}
+.hero-welcome{color:#ffc9a8}
+.hero-line{color:#f3d5c4}
+.hero-line strong{color:#fff}
+.hero-line .hl{color:#ffa273}
+.hero-panel .btn-primary,.view-details-btn,.pp-back,.pp-next{
+  background:linear-gradient(180deg,#f52312,#c40f04);color:#fff}
+.hero-panel .btn-ghost{border-color:rgba(255,214,196,.55);color:#fff8f3}
+.hero-panel .social-row a,.curtain-socials a{color:#ffe6d6;
+  border-color:rgba(255,214,196,.42)}
+.side-dots .sd-label{color:#f3d5c4}
+
+/* --- marquee --- */
+.marquee-track span{color:#fff3ea}
+.marquee-track span.ol{-webkit-text-stroke:1px rgba(255,150,105,.95)}
+.marquee-track i{color:#ff7a45}
+
+/* --- section heads (pen writes these; colours only here) --- */
+.sec-label,.contact .c-label{color:#e8bda6}
+.sec-label b,.c-label b{color:#ff8a5c}
+.sec-head h2,.contact h2{color:#fff8f3}
+.sec-head h2 .acc{background:linear-gradient(92deg,#ffa273,#ff5a2a 55%,#ff2a1a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent}
+.sec-head .sec-sub,.contact .sub{color:var(--muted)}
+.contact .outline-txt{-webkit-text-stroke:1.5px rgba(255,176,138,.95)}
+.contact h2 .per{color:#ff5a2a;-webkit-text-fill-color:#ff5a2a}
+
+/* --- cards sit a touch lighter than the stage so text rests on them --- */
+.skill-card:nth-child(1){background:linear-gradient(160deg,#221012,#120607 72%)}
+.skill-card:nth-child(2){background:linear-gradient(160deg,#28140d,#120607 72%)}
+.skill-card:nth-child(3){background:linear-gradient(160deg,#331009,#0f0405 72%)}
+.proj,.record-card,.mp-card,.pp-card,.pp-feature,.pp-credential{
+  background:linear-gradient(165deg,#211013,#100506 76%);
+  border-color:rgba(255,150,110,.3);color:var(--text)}
+.record-card.dark,.pp-step{background:linear-gradient(165deg,#331009,#100506 76%)}
+.contact-card{background:rgba(255,214,196,.06);border-color:rgba(255,150,110,.32)}
+
+/* --- body copy + labels, section by section --- */
+.skill-card .s-num,.skill-card:nth-child(2) .s-num,
+.skill-card:nth-child(3) .s-num{color:#ffb08a}
+.skill-card .analogy,.skill-card .explain p,.skill-card .example{color:#f0d2c2}
+.skill-card .analogy b{color:#fff}
+.skill-card .explain strong{color:#fff}
+.skill-card .tools{color:#e8bda6}
+.disc-dot{color:#f0d2c2;border-color:var(--line2)}
+.disc-dot span{color:#ffb08a}
+.disc-arrow{color:#fff8f3;border-color:var(--line2)}
+
+.ps-num,.process-step:last-child .ps-num{color:#ff8a5c}
+.ps-tag,.process-step:last-child .ps-tag{color:#d8ab93}
+.process-step h3{color:#fff8f3}
+.process-step p,.process-step:last-child p{color:var(--muted)}
+
+.filter-btn{color:#f0d2c2;border-color:var(--line2)}
+.filter-btn:hover{color:#fff;border-color:#ffb08a}
+.proj-code,.proj-meta,.proj-tags{color:#d8ab93}
+.proj-code b{color:#ff8a5c}
+.proj-title{color:#fff8f3}
+.proj:hover .proj-title,.proj.open .proj-title{color:#ffb08a}
+.proj-detail dt{color:#ffb08a}
+.proj-detail dd{color:#f0d2c2}
+.proj-plus{color:#fff8f3;border-color:var(--line2)}
+.proj-link{color:#fff8f3;border-color:var(--line2)}
+
+.about-statement{color:#fff8f3}
+.about-statement .w{opacity:.2}
+.about-statement .acc{color:#ff7a45}
+.about-copy p.body{color:var(--muted)}
+.about-copy p.body strong{color:#fff}
+.principle .pn{color:#ff8a5c}
+.principle h3{color:#fff8f3}
+.principle p{color:var(--muted)}
+.character-card .char-cap-role{color:#ffb08a}
+.fact-card dt{color:#d8ab93}
+.fact-card dt svg{color:#ffb08a}
+.fact-card dd{color:#fff8f3}
+.fact-card dd a{color:#ffe0cf}
+.cgpa-num{color:#ff7a45}
+.record-card h3{color:#fff8f3}
+.record-card p,.ach-list li{color:var(--muted)}
+.record-card .r-label,.record-card.dark .r-label{color:#ffb08a}
+.record-card .r-meta{color:#d8ab93}
+.ach-list b{color:#fff}
+.ach-list .a-num{color:#ff8a5c}
+.photo-cap,.cert-thumb figcaption{color:#dcb09a}
+
+.real-video .vc-tag{color:#ffb08a}
+.real-video .vc-cap{color:#fff8f3}
+.real-video .vc-note{color:var(--muted)}
+.mp-slide-chip{color:#ffe9dc;border-color:rgba(255,150,110,.38)}
+.mp-card-head h3,.c-boards .mp-card-head h3,.c-embedded .mp-card-head h3,
+.c-edge .mp-card-head h3,.c-backend .mp-card-head h3{color:#ffb08a}
+.mp-count{color:rgba(255,150,105,.55)}
+.tool-chip{color:#ffe9dc;border-color:rgba(255,150,110,.3)}
+.tool-name{color:#fff8f3}
+.tool-note{color:#ffb08a;border-color:rgba(255,150,105,.5)}
+
+.road-card .when,.road-card.now .when{color:#ffb08a}
+.road-card h3{color:#fff8f3}
+.road-card p{color:var(--muted)}
+.road-card::before{border-color:#d8ab93}
+
+.contact-label{color:#ffb08a}
+.contact-value{color:#fff}
+.contact-arr{color:#fff8f3;border-color:rgba(255,214,196,.5)}
+.big-mail{color:#fff8f3;border-top-color:rgba(255,150,110,.38)}
+.big-mail:hover{color:#ffb08a}
+
+.curtain-role{color:#dcb09a}
+.curtain-top-link{color:#fff8f3;border-color:rgba(255,214,196,.5)}
+.foot{color:#dcb09a}
+.foot a{color:#ffe0cf}
+.foot a:hover{color:#ffb08a}
+.foot .clock b{color:#ffb08a}
+.build-tag{color:#ffb08a}
+
+/* --- project detail page --- */
+.pp-badge{color:#ffb08a}
+.pp-title,.pp-sec>h3{color:#fff8f3}
+.pp-sec>h3 .pp-num,.pp-feature .pp-fnum{color:#ff8a5c}
+.pp-card p,.pp-feature p,.pp-credential p,.pp-overview{color:var(--muted)}
+.pp-card h4,.pp-credential .pp-cred-label{color:#ffb08a}
+.pp-tech-chip{color:#ffe9dc;border-color:rgba(255,150,110,.34)}
+.photo-lightbox figcaption{color:#ffe9dc}
+
+/* --- v32 reveal for non-heading content: a red light-scan sweeps each
+   card/block as it enters, with a lit top edge and a short rise.
+   Headings keep the pen; nothing else is ink-written. --- */
+.scan-host{position:relative}
+.scan-sweep{position:absolute;inset:0;z-index:6;pointer-events:none;
+  border-radius:inherit;overflow:hidden}
+.scan-sweep i{position:absolute;top:-25%;bottom:-25%;left:0;width:42%;
+  transform:translateX(-170%) skewX(-14deg);
+  background:linear-gradient(90deg,transparent,
+    rgba(255,90,42,.16) 35%,rgba(255,220,190,.36) 50%,
+    rgba(255,90,42,.16) 65%,transparent)}
+.lit .scan-sweep i{animation:scanSweep 1.05s var(--ease) var(--d,0s) both}
+@keyframes scanSweep{to{transform:translateX(350%) skewX(-14deg)}}
+.lit{animation:litEdge 1.15s var(--ease) var(--d,0s) backwards}
+@keyframes litEdge{
+  from{box-shadow:inset 0 1px 0 rgba(255,200,165,.95),
+    0 0 46px rgba(255,60,30,.38)}
+  to{box-shadow:inset 0 1px 0 rgba(255,200,165,0),
+    0 0 0 rgba(255,60,30,0)}}
+.scan-rise.lit{animation:scanRise .95s var(--ease) var(--d,0s) backwards,
+  litEdge 1.15s var(--ease) var(--d,0s) backwards}
+@keyframes scanRise{
+  from{opacity:0;transform:translateY(38px) scale(.985);
+    filter:blur(7px) brightness(1.55)}
+  to{opacity:1;transform:none;filter:none}}
+/* project detail content rises in with the same light, no pen there */
+.project-page:not([hidden]) .pp-card,
+.project-page:not([hidden]) .pp-feature,
+.project-page:not([hidden]) .pp-step,
+.project-page:not([hidden]) .pp-tech-chip{
+  animation:scanRise .8s var(--ease) backwards}
+.project-page:not([hidden]) .pp-feature:nth-child(2),
+.project-page:not([hidden]) .pp-step:nth-child(2){animation-delay:.08s}
+.project-page:not([hidden]) .pp-feature:nth-child(3),
+.project-page:not([hidden]) .pp-step:nth-child(3){animation-delay:.16s}
+.project-page:not([hidden]) .pp-feature:nth-child(4),
+.project-page:not([hidden]) .pp-step:nth-child(4){animation-delay:.24s}
+
+@media(max-width:640px){
+  .hero-name{font-size:9vw;letter-spacing:.02em}
+  .curtain-name{font-size:8.4vw;letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){
+  .lit,.scan-rise.lit,.lit .scan-sweep i{animation:none}
+  .scan-sweep{display:none}
+}
+@media print{.scan-sweep{display:none}}
+
 </style>
 </head>
 <body class="no-gsap">
@@ -3865,7 +4081,7 @@ footer.curtain-footer::before{opacity:.4;
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v31</span>
+    <span class="build-tag">BUILD v32</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -4510,7 +4726,9 @@ function initGsap(){
   /* generic reveals */
   document.querySelectorAll(".rv").forEach(function(el){
     gsap.from(el, {
-      opacity: 0, y: 34, duration: 0.95, ease: "power3.out",
+      opacity: 0, y: 46, scale: 0.99,
+      filter: "blur(8px) brightness(1.55)",
+      duration: 1.05, ease: "power3.out", clearProps: "filter,scale",
       scrollTrigger: { trigger: el, start: "top 90%" }
     });
   });
@@ -4536,7 +4754,8 @@ function initGsap(){
     });
     tl.from(row, {
         x: dir * (narrow ? 26 : 58), opacity: 0, rotation: dir * .5,
-        duration: .9, ease: "power4.out"
+        filter: "blur(6px) brightness(1.45)",
+        duration: .9, ease: "power4.out", clearProps: "filter"
       })
       .from(row.querySelector(".proj-title"),
         { clipPath: "inset(0 100% 0 0)", x: dir * 24, duration: .85, ease: "power4.out",
@@ -5146,6 +5365,46 @@ document.addEventListener("keydown", function(e){
       close();
     }
   }, true);
+})();
+</script>
+<script>
+/* v32: light-scan reveal for non-heading content. The pen writes only
+   the section headings; cards, steps, timeline and gallery blocks are
+   lit by a red light sweep with a short rise as they enter view. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+if(!("IntersectionObserver" in window)) return;
+var hosts = document.querySelectorAll(
+  ".process-step,.proj,.mp-card,.record-card,.road-card,.contact-card,"+
+  ".fact-card,.principle,.tool-chip,.filter-btn,.disc-dot");
+if(!hosts.length) return;
+hosts.forEach(function(el){
+  if(window.getComputedStyle(el).position === "static")
+    el.classList.add("scan-host");
+  /* blocks already rising via GSAP (.rv) or the gallery timeline get
+     the sweep + lit edge only; the rest also rise */
+  if(!el.classList.contains("rv") && !el.classList.contains("proj") &&
+     !el.classList.contains("mp-card"))
+    el.classList.add("scan-rise");
+  var sweep = document.createElement("span");
+  sweep.className = "scan-sweep";
+  sweep.setAttribute("aria-hidden","true");
+  sweep.innerHTML = "<i></i>";
+  el.appendChild(sweep);
+});
+var io = new IntersectionObserver(function(entries){
+  var batch = 0;
+  entries.forEach(function(en){
+    if(!en.isIntersecting) return;
+    var el = en.target;
+    io.unobserve(el);
+    el.style.setProperty("--d", (Math.min(batch++,6)*0.08)+"s");
+    el.classList.add("lit");
+    setTimeout(function(){ el.classList.remove("lit"); }, 1900);
+  });
+},{threshold:0.12, rootMargin:"0px 0px -6% 0px"});
+hosts.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
