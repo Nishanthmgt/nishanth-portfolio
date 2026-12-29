@@ -2,7 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* v29: no mobile layout. On a phone the page renders at desktop
+   layout width (1280px) and the browser scales it to fit the
+   screen, exactly like switching on "Desktop site" — same hero,
+   sections and curtain footer as desktop/iPad, pinch-zoom still
+   allowed. iPad and desktop keep device-width, untouched. */
+(function(){
+  var shortSide = Math.min(screen.width || 9999, screen.height || 9999);
+  if (window.innerWidth <= 640 || shortSide <= 640) {
+    document.documentElement.className += " desktop-site";
+    document.getElementById("viewportMeta")
+      .setAttribute("content", "width=1280, viewport-fit=cover");
+  }
+})();
+</script>
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Nishanth — IoT & Embedded Systems Engineer · PCB Design · Edge AI</title>
@@ -2743,6 +2758,12 @@ footer.curtain-footer::before{content:"";position:absolute;inset:0;pointer-event
   .curtain-name{font-size:11.2vw}
 }
 
+/* v29: desktop-site mode on phones (see viewport script in head).
+   The layout viewport is 1280px, so none of the phone/tablet
+   breakpoints above apply and the desktop composition is scaled
+   to fit. Stop mobile text autosizing from reflating it. */
+html.desktop-site{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 </style>
 </head>
 <body class="no-gsap">
@@ -3390,7 +3411,7 @@ footer.curtain-footer::before{content:"";position:absolute;inset:0;pointer-event
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v28</span>
+    <span class="build-tag">BUILD v29</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
