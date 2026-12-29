@@ -2041,6 +2041,208 @@ body.detail-open #progressTop{display:none!important}
   .guardian-gallery .pp-photo.phone .real-photo-btn{padding:20px 0}
   .guardian-gallery .pp-photo.phone .real-photo-btn img{border-radius:26px}
 }
+
+/* ===== v26: phone layout (<=640px only — iPad/desktop untouched) =====
+   Fixes: hero card wasting width + clipped photo + squeezed buttons,
+   wrapping section labels, messy carousel/filter controls, cropped
+   portrait certificate, dead space in roadmap cards, contact cards and
+   the big email breaking mid-word, project-page back button wrapping. */
+@media(max-width:640px){
+  :root{--pad:18px;--section-y:58px;--head-gap:30px;--block-gap:26px;--card-gap:14px}
+  body{font-size:16px;line-height:1.62}
+  .grain{display:none}
+
+  /* hero: near full-bleed panel, nothing clipped, full-width actions */
+  .hero{padding-top:12px;padding-bottom:30px}
+  .hero .wrap{padding-left:10px;padding-right:10px}
+  .hero-panel{padding:26px 16px 24px;border-radius:28px}
+  .hero-name{font-size:11.6vw;letter-spacing:-.03em}
+  .hero-line{margin-top:14px;font-size:1.02rem;line-height:1.58;max-width:31ch;text-wrap:balance}
+  .hero-photo{width:100%;height:min(368px,94vw);margin-top:20px}
+  .hero-photo-frame{left:7%;right:7%;top:5%}
+  .hero-photo-frame::after{transform:translate(8px,-8px)}
+  .hero-photo img{max-width:94%}
+  .hero-actions{margin-top:22px;gap:12px;align-items:stretch}
+  .hero-panel .cta-row{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+  .hero-panel .cta-row .btn{width:100%;min-height:54px;justify-content:center;
+    padding:15px 20px;font-size:1rem}
+  .hero-panel .social-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%}
+  .hero-panel .social-row a{justify-content:center;min-height:48px;padding:11px 6px;font-size:.76rem}
+
+  /* marquee + tickers: sized for a phone, not a billboard */
+  .marquee{padding:15px 0}
+  .marquee-track span{font-size:1.18rem;padding:0 18px}
+  .marquee-track i{font-size:.85rem}
+  .type-ticker{padding:11px 0}
+  .type-ticker-set span{font-size:1rem;padding:0 16px}
+
+  /* section headers: label on one clean line, headline sized to fit */
+  .sec-label{font-size:.68rem;letter-spacing:.11em;line-height:1.55;gap:11px;
+    margin-bottom:18px;flex-wrap:nowrap}
+  .sec-label::after{display:none}
+  .sec-label b{flex:none}
+  .c-label{font-size:.68rem;letter-spacing:.11em;line-height:1.55;gap:11px;margin-bottom:20px}
+  .sec-head h2{font-size:clamp(2.1rem,10.2vw,2.6rem);line-height:1.02}
+  .sec-head .sec-sub{font-size:1rem;line-height:1.62;margin-top:16px}
+
+  /* What I Do carousel */
+  .disc-viewport{border-radius:24px}
+  .disc-track>.skill-card{border-radius:24px;padding:24px 20px 26px}
+  .skill-card .ghost{font-size:3.4rem;top:14px;right:18px;opacity:.35}
+  .skill-card h3{font-size:2rem;margin-bottom:12px}
+  .skill-card .analogy{font-size:1rem;margin-bottom:16px}
+  .skill-card .explain>p:first-child{font-size:.99rem;margin-bottom:16px}
+  .skill-card .example{padding:16px 18px;font-size:.96rem}
+  .skill-card .tools{font-size:.78rem;margin-top:18px;padding-top:16px}
+  .disc-controls{flex-direction:column;align-items:stretch;gap:12px;margin-top:14px}
+  .disc-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .disc-dot{justify-content:center;text-align:center;padding:11px 6px;font-size:.68rem;
+    line-height:1.35;min-height:50px}
+  .disc-nav{justify-content:center}
+
+  /* Process steps */
+  .process-step{padding:22px;border-radius:22px}
+  .ps-num{font-size:1.9rem}
+  .process-step h3{font-size:1.32rem;padding-top:20px;margin-bottom:8px}
+  .process-step p{font-size:.97rem;line-height:1.62}
+
+  /* Projects */
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}
+  .filter-btn{padding:12px 8px;font-size:.74rem;min-height:48px;text-align:center}
+  .proj-head{padding:22px 2px;gap:12px}
+  .proj-code{font-size:.72rem}
+  .proj-title{font-size:1.52rem;line-height:1.12}
+  .proj-plus{width:44px;height:44px;font-size:1.2rem}
+  .proj-detail-inner{gap:18px;padding:2px 2px 26px}
+  .proj-detail dd{font-size:.97rem;line-height:1.62}
+  .proj-real-photo{margin:0 2px 24px}
+  .proj-real-photo .real-photo-btn{aspect-ratio:16/11;border-radius:18px}
+  .proj-actions{padding:0 2px 20px}
+  .view-details-btn{min-height:54px;font-size:.98rem}
+
+  /* About */
+  .about-statement{font-size:1.52rem;line-height:1.32}
+  .about-copy p.body{font-size:1rem;line-height:1.66}
+  .principle{gap:16px;padding:18px 2px}
+  .principle:hover{padding-left:2px}
+  .character-frame{padding:18px 12px 0;border-radius:24px}
+  .character-frame img{width:min(94%,400px)}
+  .facts-bento .fact-card{padding:13px 2px;gap:6px}
+  .facts-bento .fact-card dd{font-size:1rem}
+  .record-card{padding:24px 20px;border-radius:22px}
+  .record-card h3{font-size:1.34rem}
+  .record-card p{font-size:.97rem;line-height:1.64}
+  /* portrait certificate shown whole, not cropped into a band */
+  .cert-thumb{max-width:264px;margin:4px auto 0;width:100%}
+  .cert-thumb .real-photo-btn{aspect-ratio:3/4.1;border-radius:16px}
+  .cert-thumb figcaption{text-align:center}
+  .ach-list li{font-size:.97rem;padding:13px 0}
+  .ach-photo .real-photo-btn{border-radius:18px}
+  .photo-cap{font-size:.7rem}
+
+  /* Toolbox */
+  .lab-video{margin:26px 0}
+  .real-video .rv-frame{border-radius:20px}
+  .real-video .vc-cap{font-size:1.05rem}
+  .mp-slider{gap:9px}
+  .mp-slide-chip{font-size:.84rem;padding:7px 14px 7px 9px;gap:8px}
+  .mp-slide-chip svg{width:24px;height:24px}
+  .tool-bento{gap:12px}
+  .mp-card{padding:20px 16px;border-radius:22px}
+  .mp-card-head{margin-bottom:16px}
+  .mp-count{font-size:1.55rem}
+  .tool-chips{gap:9px}
+  .tool-chip{padding:8px 13px 8px 8px;border-radius:15px;gap:9px}
+  .tool-ico{width:36px;height:36px;border-radius:11px}
+  .tool-ico svg{width:26px;height:26px}
+  .tool-name{font-size:.94rem}
+
+  /* Roadmap: no dead space above the title */
+  .road{gap:12px}
+  .road-card{padding:24px 22px;border-radius:22px}
+  .road-card .when{margin-bottom:16px}
+  .road-card h3{font-size:1.42rem;margin-bottom:9px}
+  .road-card p{font-size:.97rem;line-height:1.62}
+  .road-card:hover{transform:none}
+
+  /* Contact: full-width rows, values never break mid-word */
+  .contact h2{font-size:clamp(2.55rem,12.6vw,3.3rem);line-height:1.0}
+  .contact .sub{font-size:1rem;line-height:1.62}
+  .contact-cards{grid-template-columns:1fr;gap:11px}
+  .contact-card{display:grid;grid-template-columns:46px minmax(0,1fr) 32px;
+    grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;
+    min-height:0;padding:17px 18px;border-radius:20px}
+  .contact-ico{grid-column:1;grid-row:1/span 2;width:46px;height:46px;
+    border-radius:15px;margin-bottom:0}
+  .contact-ico svg{width:30px;height:30px}
+  .contact-label{grid-column:2;grid-row:1}
+  .contact-value{grid-column:2;grid-row:2;font-size:.93rem;letter-spacing:-.02em;line-height:1.35;
+    overflow-wrap:normal;word-break:normal}
+  .contact-arr{position:static;grid-column:3;grid-row:1/span 2;width:32px;height:32px;
+    justify-self:end}
+  .big-mail{gap:13px;padding:24px 0;font-size:clamp(.95rem,4.5vw,1.15rem);letter-spacing:-.02em;
+    word-break:normal;overflow-wrap:anywhere}
+  .big-mail-ico{width:46px;height:46px;border-radius:14px}
+  .big-mail-ico svg{width:28px;height:28px}
+  .big-mail .arr{width:44px;height:44px;font-size:1.1rem}
+
+  /* footer stacks cleanly */
+  footer{padding-top:32px}
+  .foot{flex-direction:column;align-items:flex-start;gap:9px;font-size:.72rem}
+  .foot a{padding:6px 2px}
+
+  /* project detail page */
+  .pp-topbar{gap:12px;padding:max(12px,env(safe-area-inset-top,0px)) 16px 12px}
+  .pp-back{white-space:nowrap;flex:none;padding:12px 18px;font-size:.9rem;min-height:48px}
+  .pp-topbar .pp-code{font-size:.64rem;letter-spacing:.08em;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .pp-wrap{padding:28px 18px 52px}
+  .pp-badge{font-size:.68rem;padding:8px 14px;margin-bottom:18px}
+  .pp-title{font-size:2.28rem;line-height:1.04}
+  .pp-overview{font-size:1.04rem;line-height:1.64;margin-top:18px}
+  .pp-sec{margin-top:38px}
+  .pp-sec>h3{font-size:1.5rem;margin-bottom:16px;gap:12px}
+  .pp-card,.pp-feature,.pp-step{padding:20px;border-radius:20px}
+  .pp-card p,.pp-feature p,.pp-step p{font-size:.97rem;line-height:1.64}
+  .pp-features,.pp-flow{grid-template-columns:1fr;gap:11px}
+  .pp-tech{gap:9px}
+  .pp-tech-chip{padding:10px 16px 10px 10px;font-size:.95rem;border-radius:16px}
+  .pp-tech-chip .pp-tico{width:38px;height:38px;border-radius:11px}
+  .pp-tech-chip svg{width:24px;height:24px}
+  .pp-photos{grid-template-columns:1fr;gap:14px}
+  .pp-photo.real .real-photo-btn{aspect-ratio:4/3}
+  .pp-photo.real.featured .real-photo-btn{aspect-ratio:16/10}
+  .guardian-gallery .pp-photo.portrait .real-photo-btn{aspect-ratio:4/5}
+  .guardian-gallery .pp-photo.phone .real-photo-btn{aspect-ratio:auto;padding:22px 0}
+  .guardian-gallery .pp-photo.phone .real-photo-btn img{width:min(60%,230px)}
+  .pp-credential{padding:22px 20px;border-radius:20px;gap:18px}
+  .pp-credential .real-photo-btn{aspect-ratio:3/4.1;max-width:264px;width:100%;
+    margin:0 auto;border-radius:16px}
+  .real-video figcaption{gap:4px 14px}
+  .pp-foot{flex-direction:column;align-items:stretch;gap:11px}
+  .pp-next{justify-content:center;min-height:54px}
+  .pp-foot .pp-back{justify-content:center}
+
+  /* lightbox */
+  .photo-lightbox{padding:14px}
+  .photo-lightbox figcaption{font-size:.92rem;margin-top:14px}
+  .lightbox-close{width:48px;height:48px}
+}
+
+/* small phones */
+@media(max-width:380px){
+  :root{--pad:16px}
+  .hero-name{font-size:11.2vw}
+  .hero-line{font-size:.98rem}
+  .sec-head h2{font-size:2rem}
+  .contact h2{font-size:2.45rem}
+  .contact-card{grid-template-columns:46px minmax(0,1fr) 32px;column-gap:12px;padding:15px 14px}
+  .contact-ico{width:46px;height:46px}
+  .contact-value{font-size:.98rem}
+  .disc-dot{font-size:.64rem;padding:10px 4px}
+  .filter-btn{font-size:.7rem}
+  .proj-title{font-size:1.38rem}
+}
 </style>
 </head>
 <body class="no-gsap">
@@ -2641,7 +2843,7 @@ body.detail-open #progressTop{display:none!important}
       <a class="contact-card magnetic" href="mailto:mnishanth279@gmail.com">
         <span class="contact-ico"><svg aria-hidden="true"><use href="#i-gmail"/></svg></span>
         <span class="contact-label">Email · Gmail</span>
-        <span class="contact-value">mnishanth279@gmail.com</span>
+        <span class="contact-value">mnishanth279@<wbr>gmail.com</span>
         <span class="contact-arr" aria-hidden="true">↗</span></a>
       <a class="contact-card magnetic" href="https://github.com/Nishanthmgt" target="_blank" rel="noopener">
         <span class="contact-ico"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
@@ -2660,7 +2862,7 @@ body.detail-open #progressTop{display:none!important}
         <span class="contact-arr" aria-hidden="true">↗</span></a>
     </div>
     <a class="big-mail rv" href="mailto:mnishanth279@gmail.com">
-      <span class="big-mail-ico"><svg aria-hidden="true"><use href="#i-gmail"/></svg></span><span class="big-mail-txt">mnishanth279@gmail.com</span><span class="arr">↗</span>
+      <span class="big-mail-ico"><svg aria-hidden="true"><use href="#i-gmail"/></svg></span><span class="big-mail-txt">mnishanth279@<wbr>gmail.com</span><span class="arr">↗</span>
     </a>
   </div>
 </div></div>
@@ -2678,7 +2880,7 @@ body.detail-open #progressTop{display:none!important}
 <footer><div class="wrap">
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M — IoT · EMBEDDED · PCB · EDGE AI</span>
-    <span class="build-tag">BUILD v25</span>
+    <span class="build-tag">BUILD v26</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#top" data-scroll>BACK TO TOP ↑</a></span>
