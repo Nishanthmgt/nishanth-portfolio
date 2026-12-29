@@ -2764,6 +2764,27 @@ footer.curtain-footer::before{content:"";position:absolute;inset:0;pointer-event
    to fit. Stop mobile text autosizing from reflating it. */
 html.desktop-site{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
+/* ===== v30: scroll pen — content written by a travelling nib =====
+   A fountain pen rides a glowing ink trace down the page; each section
+   heading ink-reveals left-to-right exactly where the nib has passed,
+   leaving a hand-drawn flourish underline. Elements are injected by JS
+   only (no-JS / reduced-motion keep the plain page), the hero is never
+   overlaid, and the pen fades out before the curtain footer reveal. */
+#inkTrace{position:absolute;top:0;left:0;z-index:3;pointer-events:none;overflow:visible}
+#penNib{position:fixed;left:0;top:0;z-index:860;pointer-events:none;opacity:0;
+  will-change:transform,opacity;transform-origin:30px 158px;
+  filter:drop-shadow(0 14px 18px rgba(34,10,46,.38))}
+#penNib svg{display:block;overflow:visible}
+body.pen-on #progress,body.pen-on #progressTop{display:none!important}
+body.detail-open #penNib{display:none!important}
+body.pen-on .sec-head h2 .line-inner,body.pen-on .contact h2 .line-inner{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--ink,1)*100% - 30px),transparent calc(var(--ink,1)*100% + 8px));
+          mask-image:linear-gradient(90deg,#000 calc(var(--ink,1)*100% - 30px),transparent calc(var(--ink,1)*100% + 8px))}
+@media print{#penNib,#inkTrace{display:none!important}
+  body.pen-on .sec-head h2 .line-inner,body.pen-on .contact h2 .line-inner{
+    -webkit-mask-image:none;mask-image:none}}
+@media(prefers-reduced-motion:reduce){#penNib,#inkTrace{display:none!important}}
+
 </style>
 </head>
 <body class="no-gsap">
@@ -3411,7 +3432,7 @@ html.desktop-site{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v29</span>
+    <span class="build-tag">BUILD v30</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -3419,6 +3440,335 @@ html.desktop-site{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </div></footer>
 
 
+<script>
+/* ===== v30: the scroll pen =====
+   One fountain pen writes the page as you scroll. A single ink path is
+   measured from the real heading positions: it travels down the left
+   margin, sweeps under each section heading as a flourish underline
+   (the headline ink-reveals in sync with the nib), then moves on.
+   Scroll position is the only driver, so it scrubs forwards/backwards
+   and works identically in the 1280px desktop-site phone view. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var main = document.querySelector("main");
+var heads = Array.prototype.slice.call(
+  document.querySelectorAll(".sec-head h2, .contact h2"));
+if(!main || !heads.length) return;
+
+var NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs){
+  var el = document.createElementNS(NS, tag);
+  for(var k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+/* --- ink trace (inside main, lifts away with it over the curtain) --- */
+var trace = svgEl("svg", {id:"inkTrace", "aria-hidden":"true", focusable:"false"});
+var defs = svgEl("defs", {});
+var grad = svgEl("linearGradient", {id:"inkTraceGrad", gradientUnits:"userSpaceOnUse",
+  x1:"0", y1:"0", x2:"0", y2:"1000"});
+[["0","#7c3aed"],[".55","#d946ef"],["1","#ff6a4d"]].forEach(function(s){
+  grad.appendChild(svgEl("stop", {offset:s[0], "stop-color":s[1]}));
+});
+defs.appendChild(grad);
+trace.appendChild(defs);
+var guide = svgEl("path", {fill:"none", stroke:"#7c3aed", "stroke-width":"2.5",
+  "stroke-linecap":"round", "stroke-dasharray":"0.1 8", opacity:"0.18"});
+/* ink is drawn per segment (own glow+core path each): a dash pattern
+   restarts on every subpath of a combined path, which would show ink
+   ahead of the nib */
+var inkGroup = svgEl("g", {});
+trace.appendChild(guide); trace.appendChild(inkGroup);
+main.appendChild(trace);
+
+/* --- the pen (fixed, tip at local 0,0, barrel up-right) --- */
+var pen = document.createElement("div");
+pen.id = "penNib"; pen.setAttribute("aria-hidden", "true");
+pen.innerHTML =
+'<svg width="200" height="168" viewBox="-30 -158 200 168" focusable="false">' +
+'<defs>' +
+'<linearGradient id="penNibGrad" x1="0" y1="0" x2="1" y2="0">' +
+'<stop offset="0" stop-color="#f5d0fe"/><stop offset=".35" stop-color="#e879f9"/>' +
+'<stop offset=".72" stop-color="#c026d3"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>' +
+'<linearGradient id="penBarrelGrad" x1="0" y1="0" x2="0" y2="1">' +
+'<stop offset="0" stop-color="#4a145e"/><stop offset=".55" stop-color="#220a2e"/>' +
+'<stop offset="1" stop-color="#12041a"/></linearGradient>' +
+'<radialGradient id="penTipGlow"><stop offset="0" stop-color="#e879f9" stop-opacity=".85"/>' +
+'<stop offset=".55" stop-color="#d946ef" stop-opacity=".35"/>' +
+'<stop offset="1" stop-color="#d946ef" stop-opacity="0"/></radialGradient>' +
+'</defs>' +
+'<g transform="rotate(-40)">' +
+'<circle class="pen-glow" cx="2" cy="0" r="15" fill="url(#penTipGlow)"/>' +
+'<path d="M70,-10.5 L156,-8.5 Q172,-8 172,0 Q172,8 156,8.5 L70,10.5 Z" fill="url(#penBarrelGrad)"/>' +
+'<path d="M146,-9.2 L153,-9 L153,9 L146,9.2 Z" fill="#ff6a4d"/>' +
+'<path d="M78,-6.4 L142,-5.2" stroke="rgba(240,171,252,.55)" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
+'<path d="M44,-9 L70,-10.5 L70,10.5 L44,9 Z" fill="#2c0d42"/>' +
+'<path d="M52,-9.4 L52,9.4 M58,-9.7 L58,9.7 M64,-10 L64,10" stroke="rgba(240,171,252,.35)" stroke-width="1.6"/>' +
+'<rect x="68" y="-10.5" width="5" height="21" fill="#d946ef"/>' +
+'<path d="M0,0 C12,-8.5 28,-12 45,-10.5 L45,10.5 C28,12 12,8.5 0,0 Z" fill="url(#penNibGrad)" stroke="rgba(44,13,66,.4)" stroke-width=".8"/>' +
+'<path d="M7,0 C17,-5 30,-7.4 44,-7 L44,7 C30,7.4 17,5 7,0 Z" fill="rgba(255,255,255,.16)"/>' +
+'<path d="M3,0 H33" stroke="#2c0d42" stroke-width="1.8" stroke-linecap="round"/>' +
+'<circle cx="36.5" cy="0" r="3.1" fill="#2c0d42" stroke="#f0abfc" stroke-width=".9"/>' +
+'<circle cx="1.6" cy="0" r="2.7" fill="#d946ef"/>' +
+'</g></svg>';
+document.body.appendChild(pen);
+var penGlow = pen.querySelector(".pen-glow");
+
+document.body.classList.add("pen-on");
+
+var timeline = [];   /* {s0,s1,l0,l1,write:headIndex|-1} in scroll/length space */
+var headInfo = [];   /* {lines:[{el,ratio}], s0, s1} */
+var totalLen = 0, mainLeft = 0, mainTopPage = 0, fadeOut0 = 0, fadeOut1 = 1;
+var built = false;
+
+function build(){
+  if(main.offsetHeight < 10 || document.body.classList.contains("detail-open")) return;
+  var sy = window.scrollY, vh = window.innerHeight;
+  var mr = main.getBoundingClientRect();
+  mainLeft = mr.left; mainTopPage = mr.top + sy;
+  var mainW = main.offsetWidth, mainH = main.offsetHeight;
+
+  var items = heads.map(function(h2){
+    var r = h2.getBoundingClientRect();
+    var lines = Array.prototype.slice.call(h2.querySelectorAll(".line-inner"));
+    var textW = 0;
+    var lineInfo = lines.map(function(el){
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var w = range.getBoundingClientRect().width;
+      if(w > textW) textW = w;
+      return {el: el, w: w, colW: el.getBoundingClientRect().width || 1};
+    });
+    var ux = r.left - mr.left;
+    return {
+      topPage: r.top + sy,
+      ux: ux,
+      uy: r.bottom - mr.top + 20,
+      uw: clamp(textW, 170, r.width),
+      lines: lineInfo
+    };
+  });
+  var marginX = Math.max(16, items[0].ux - 38);
+  var hero = document.querySelector(".hero");
+  var heroBottom = hero ? hero.getBoundingClientRect().bottom - mr.top : 0;
+
+  /* path segments: spine (ink down the margin), write (ink underline),
+     lift (pen flies back to the margin, no ink), spine, write, ...
+     Ink only ever lands in the margin or under a heading, never
+     across section content. */
+  var segs = [];  /* {d, write:headIndex|-1, ink, s0, s1} */
+  var startY = heroBottom + 34;
+  var prevEnd = {x: marginX, y: startY};
+  var prevWriteEndScroll = null;
+
+  function liftSeg(from, s0, s1){
+    var to = {x: marginX, y: from.y + 16};
+    segs.push({ink: false, write: -1, s0: s0, s1: s1, d:
+      "M" + from.x.toFixed(1) + "," + from.y.toFixed(1) +
+      " C" + (from.x - 150).toFixed(1) + "," + (from.y - 20).toFixed(1) +
+      " " + (marginX + 130).toFixed(1) + "," + (from.y - 22).toFixed(1) +
+      " " + to.x.toFixed(1) + "," + to.y.toFixed(1)});
+    return to;
+  }
+  function spineSeg(from, it, i, s0, s1){
+    var dy = it.uy - from.y;
+    var weaveX = marginX + (i % 2 ? 9 : -5);
+    var midY = from.y + dy * 0.52;
+    segs.push({ink: true, write: -1, s0: s0, s1: s1, d:
+      "M" + from.x.toFixed(1) + "," + from.y.toFixed(1) +
+      " C" + from.x.toFixed(1) + "," + (from.y + dy * 0.3).toFixed(1) +
+      " " + weaveX.toFixed(1) + "," + (midY - dy * 0.16).toFixed(1) +
+      " " + weaveX.toFixed(1) + "," + midY.toFixed(1) +
+      " C" + weaveX.toFixed(1) + "," + (midY + dy * 0.2).toFixed(1) +
+      " " + (it.ux - 96).toFixed(1) + "," + (it.uy - 64).toFixed(1) +
+      " " + it.ux.toFixed(1) + "," + it.uy.toFixed(1)});
+  }
+
+  items.forEach(function(it, i){
+    var writeS0 = it.topPage - vh * 0.74;
+    var writeS1 = it.topPage - vh * 0.30;
+    if(prevWriteEndScroll !== null && writeS0 < prevWriteEndScroll + 60){
+      writeS0 = prevWriteEndScroll + 60;
+      writeS1 = Math.max(writeS1, writeS0 + vh * 0.3);
+    }
+    if(prevWriteEndScroll === null){
+      spineSeg(prevEnd, it, i, writeS0 - vh * 0.55, writeS0);
+    } else {
+      var liftS1 = prevWriteEndScroll + (writeS0 - prevWriteEndScroll) * 0.2;
+      var atMargin = liftSeg(prevEnd, prevWriteEndScroll, liftS1);
+      spineSeg(atMargin, it, i, liftS1, writeS0);
+    }
+    /* write: the flourish underline, ending in a pen flick */
+    var w = it.uw, x0 = it.ux, y0 = it.uy;
+    segs.push({ink: true, write: i, s0: writeS0, s1: writeS1, d:
+      "M" + x0.toFixed(1) + "," + y0.toFixed(1) +
+      " C" + (x0 + w * 0.3).toFixed(1) + "," + (y0 + 5).toFixed(1) +
+      " " + (x0 + w * 0.62).toFixed(1) + "," + (y0 - 4).toFixed(1) +
+      " " + (x0 + w).toFixed(1) + "," + (y0 + 2).toFixed(1) +
+      " q16,-2 20,-13"});
+    it.s0 = writeS0; it.s1 = writeS1;
+    prevEnd = {x: x0 + w + 20, y: y0 - 11};
+    prevWriteEndScroll = writeS1;
+  });
+
+  /* sign-off: lift to the margin, ink down it, finish with a small loop */
+  var endY = Math.min(mainH - 110, prevEnd.y + vh * 0.62);
+  var endX = marginX + 14;
+  var signS1 = prevWriteEndScroll + vh * 0.72;
+  var signLiftS1 = prevWriteEndScroll + vh * 0.72 * 0.2;
+  var signFrom = liftSeg(prevEnd, prevWriteEndScroll, signLiftS1);
+  var dyEnd = endY - signFrom.y;
+  segs.push({ink: true, write: -1, s0: signLiftS1, s1: signS1, d:
+    "M" + signFrom.x.toFixed(1) + "," + signFrom.y.toFixed(1) +
+    " C" + signFrom.x.toFixed(1) + "," + (signFrom.y + dyEnd * 0.4).toFixed(1) +
+    " " + (endX + 16).toFixed(1) + "," + (endY - dyEnd * 0.35).toFixed(1) +
+    " " + endX.toFixed(1) + "," + endY.toFixed(1) +
+    " c30,-6 38,16 22,30 c-15,13 -38,4 -36,-13 c2,-15 24,-19 34,-7"});
+
+  /* measure segments, build their ink paths + the timeline. Ink length
+     only accumulates on ink segments, so a lift flight never draws. */
+  var guideD = "", cum = 0;
+  timeline = [];
+  while(inkGroup.firstChild) inkGroup.removeChild(inkGroup.firstChild);
+  segs.forEach(function(seg){
+    var pathEl = svgEl("path", {d: seg.d, fill: "none"});
+    inkGroup.appendChild(pathEl);
+    var segLen = pathEl.getTotalLength();
+    var entry = {s0: seg.s0, s1: seg.s1, write: seg.write, ink: seg.ink,
+      segLen: segLen, l0: cum, l1: cum + (seg.ink ? segLen : 0),
+      pathEl: pathEl, glowEl: null};
+    if(seg.ink){
+      guideD += seg.d + " ";
+      var glowEl = svgEl("path", {d: seg.d, fill: "none",
+        stroke: "url(#inkTraceGrad)", "stroke-width": "11",
+        "stroke-linecap": "round", opacity: "0.16"});
+      inkGroup.insertBefore(glowEl, pathEl);
+      entry.glowEl = glowEl;
+      [glowEl, pathEl].forEach(function(p){
+        p.setAttribute("stroke-dasharray", segLen.toFixed(1));
+        p.setAttribute("stroke-dashoffset", segLen.toFixed(1));
+      });
+      pathEl.setAttribute("stroke", "url(#inkTraceGrad)");
+      pathEl.setAttribute("stroke-width", "3.2");
+      pathEl.setAttribute("stroke-linecap", "round");
+      cum += segLen;
+    } else {
+      pathEl.setAttribute("stroke", "none");
+    }
+    timeline.push(entry);
+  });
+  totalLen = cum;
+
+  trace.setAttribute("width", mainW);
+  trace.setAttribute("height", mainH);
+  trace.setAttribute("viewBox", "0 0 " + mainW + " " + mainH);
+  grad.setAttribute("y2", mainH);
+  guide.setAttribute("d", guideD);
+
+  headInfo = items.map(function(it){
+    return {s0: it.s0, s1: it.s1, lines: it.lines.map(function(li){
+      return {el: li.el, ratio: clamp(li.w / li.colW, 0.05, 1)};
+    })};
+  });
+
+  var footer = document.querySelector("footer.curtain-footer");
+  var curtainH = footer ? footer.offsetHeight : vh * 0.5;
+  var maxScroll = document.documentElement.scrollHeight - vh;
+  fadeOut0 = maxScroll - curtainH * 0.8;
+  fadeOut1 = maxScroll - curtainH * 0.3;
+  built = true;
+}
+
+var sSmooth = window.scrollY, rafId = null, lastLen = -1;
+
+function render(){
+  if(!built) return;
+  var s = sSmooth, vh = window.innerHeight;
+  var seg = null, q = 0;
+  for(var i = 0; i < timeline.length; i++){
+    if(s <= timeline[i].s1){ seg = timeline[i]; break; }
+  }
+  var len, qe = 0, writing = false, lifted = false;
+  if(!seg){ len = totalLen; seg = timeline[timeline.length - 1]; q = 1; qe = 1; }
+  else if(s <= seg.s0){ len = seg.l0; }
+  else {
+    q = clamp((s - seg.s0) / Math.max(1, seg.s1 - seg.s0), 0, 1);
+    writing = seg.write >= 0;
+    lifted = !seg.ink;
+    qe = writing ? q
+       : lifted ? q * q * (3 - 2 * q)
+       : q * q * (3 - 2 * q) * 0.65 + q * 0.35;
+    len = seg.l0 + (seg.l1 - seg.l0) * qe;
+  }
+  if(Math.abs(len - lastLen) > 0.05){
+    timeline.forEach(function(t){
+      if(!t.ink) return;
+      var drawn = clamp(len - t.l0, 0, t.segLen);
+      var off = (t.segLen - drawn).toFixed(1);
+      t.pathEl.setAttribute("stroke-dashoffset", off);
+      if(t.glowEl) t.glowEl.setAttribute("stroke-dashoffset", off);
+    });
+    lastLen = len;
+  }
+  var tip = seg.pathEl.getPointAtLength(clamp(qe * seg.segLen, 0, seg.segLen));
+  var tipX = tip.x + mainLeft;
+  var tipY = tip.y + mainTopPage - window.scrollY;
+  var sway = writing ? Math.sin(q * Math.PI * 7) * 2.4
+           : lifted ? Math.sin(q * Math.PI) * -7
+           : Math.sin(q * Math.PI * 2) * 2.5 - 2;
+  var lift = lifted ? -12 : 0;
+  var scale = lifted ? 1.06 : 1;
+  pen.style.transform =
+    "translate(" + (tipX - 30).toFixed(1) + "px," + (tipY - 158 + lift).toFixed(1) +
+    "px) rotate(" + sway.toFixed(2) + "deg) scale(" + scale + ")";
+  if(penGlow) penGlow.setAttribute("opacity", writing ? "1" : lifted ? "0.25" : "0.6");
+
+  var fadeIn = clamp((vh - 24 - tipY) / 130, 0, 1);
+  var fadeOut = 1 - clamp((s - fadeOut0) / Math.max(1, fadeOut1 - fadeOut0), 0, 1);
+  var op = fadeIn * fadeOut;
+  if(document.body.classList.contains("detail-open")) op = 0;
+  pen.style.opacity = op.toFixed(3);
+
+  /* headline ink reveal, synced to the nib */
+  headInfo.forEach(function(h){
+    var hq = clamp((s - h.s0) / Math.max(1, h.s1 - h.s0), 0, 1);
+    h.lines.forEach(function(li, li2){
+      var lq = clamp((hq - li2 * 0.06) / 0.94, 0, 1);
+      li.el.style.setProperty("--ink", (lq * li.ratio + (lq >= 1 ? 0.08 : 0)).toFixed(4));
+    });
+  });
+}
+
+function loop(){
+  rafId = null;
+  var target = window.scrollY;
+  sSmooth += (target - sSmooth) * 0.32;
+  if(Math.abs(target - sSmooth) < 0.08) sSmooth = target;
+  render();
+  if(sSmooth !== target) kick();
+}
+function kick(){ if(rafId === null) rafId = requestAnimationFrame(loop); }
+
+var rebuildTimer = null;
+function scheduleBuild(){
+  clearTimeout(rebuildTimer);
+  rebuildTimer = setTimeout(function(){ build(); lastLen = -1; kick(); }, 140);
+}
+
+build();
+render();
+window.addEventListener("scroll", kick, {passive: true});
+window.addEventListener("resize", scheduleBuild);
+window.addEventListener("load", scheduleBuild);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleBuild);
+if(window.ResizeObserver){
+  var ro = new ResizeObserver(scheduleBuild);
+  ro.observe(main);
+}
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -3715,7 +4065,9 @@ function initGsap(){
   if(!hasGsap || reduced) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* section headline line reveals */
+  /* section headline line reveals (v30: the scroll pen ink-reveals
+     headlines instead, so the rise would fight the nib) */
+  if(!document.body.classList.contains("pen-on"))
   document.querySelectorAll(".sec-line").forEach(function(line){
     gsap.from(line, {
       yPercent: 115, duration: 1.05, ease: "power4.out",
