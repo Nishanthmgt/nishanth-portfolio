@@ -4592,6 +4592,152 @@ body.detail-open .project-page{display:block}
   .mate-grid{grid-template-columns:1fr}
   .mate-card,.mate-card:nth-child(4),.mate-card:nth-child(5){grid-column:auto}
 }
+
+/* ===== v41: prototype CATALOG + design-in-progress scroll =====
+   Prototypes become a premium product catalog: dark cover with an
+   index, numbered CAT entries, spec tables, page numbers, barcode
+   footers. Scrolling now feels like the site is being designed live:
+   wireframe selection boxes with handles, dimension lines and grid
+   sketches appear first, then the pen fills colour/content in, the
+   handles release, and rulers + guides track the nib. Everything
+   ends fully finished — overlays are gone once a block is written,
+   and a fast jump to the bottom lands on the completed page. */
+.proto-grid{display:grid;columns:auto;grid-template-columns:1fr 1fr;gap:clamp(18px,2.2vw,30px)}
+.cat-cover{grid-column:1/-1;position:relative;overflow:hidden;border-radius:26px;
+  background:
+    radial-gradient(90% 130% at 12% 0%,rgba(255,179,71,.34),transparent 55%),
+    linear-gradient(155deg,#4A2A08,#2E1B08 58%,#241505);
+  border:1px solid rgba(233,196,106,.55);
+  box-shadow:inset 0 1px 0 rgba(255,216,149,.35),0 30px 64px rgba(110,56,0,.32);
+  padding:clamp(30px,4vw,52px);color:#FFF2D9}
+.cat-cover::before{content:"";position:absolute;inset:16px;pointer-events:none;
+  border:1.5px solid rgba(233,196,106,.5);outline:1px solid rgba(233,196,106,.28);outline-offset:6px}
+.cat-cover-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(28px,4vw,60px);align-items:start}
+.cat-kicker{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.3em;
+  color:#FFC76B;margin:0 0 16px}
+.cat-cover h3{font-family:'Cinzel',Georgia,serif;font-weight:700;
+  font-size:clamp(2.1rem,4.2vw,3.6rem);line-height:1.08;letter-spacing:.02em;
+  color:#FFE4B3;margin:0 0 18px;text-transform:uppercase}
+.cat-cover .cat-lede{color:#F3D9AE;font-size:1.02rem;line-height:1.65;margin:0 0 26px;max-width:46ch}
+.cat-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--mono);
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#FFD895;
+  border-top:1px solid rgba(233,196,106,.4);padding-top:18px}
+.cat-index{list-style:none;margin:4px 0 0;padding:0}
+.cat-index li{border-bottom:1px dotted rgba(233,196,106,.45)}
+.cat-index a{display:flex;align-items:baseline;gap:14px;padding:11px 2px;
+  text-decoration:none;color:#FFF2D9;transition:color .25s,transform .25s var(--ease)}
+.cat-index a:hover{color:#FFC76B;transform:translateX(6px)}
+.cat-index .ci-no{font-family:var(--mono);font-size:.72rem;font-weight:700;
+  letter-spacing:.14em;color:#FFB347;flex:none}
+.cat-index .ci-name{font-family:var(--disp);font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.cat-index .ci-dots{flex:1;border-bottom:2px dotted rgba(255,216,149,.4);transform:translateY(-4px)}
+.cat-index .ci-page{font-family:var(--mono);font-size:.72rem;font-weight:700;color:#FFD895;flex:none}
+
+.cat-entry{display:flex;flex-direction:column;break-inside:auto;
+  background:linear-gradient(170deg,#FFFDF6,#FFF2D9 88%);
+  border:1px solid rgba(180,95,6,.38);border-radius:22px;
+  padding:16px 16px 18px;box-shadow:0 24px 54px rgba(180,95,6,.16);margin:0}
+.cat-entry.featured{grid-column:1/-1}
+.cat-head{display:flex;align-items:center;gap:14px;font-family:var(--mono);
+  font-size:.7rem;font-weight:700;letter-spacing:.18em;color:#8A4B00;
+  padding:2px 4px 14px}
+.cat-head .cat-no{background:#33200C;color:#FFC76B;border-radius:6px;padding:5px 10px;letter-spacing:.14em}
+.cat-head .cat-kind{color:#A85A00}
+.cat-head .cat-page{margin-left:auto;color:#8A5F2E}
+.cat-entry .real-photo-btn{aspect-ratio:16/10;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(180,95,6,.3)}
+.cat-entry .rv-frame{border-radius:14px;overflow:hidden}
+.cat-entry figcaption{display:flex;flex-direction:column;flex:1;padding:20px 6px 0;margin:0}
+.cat-entry h3{font-family:var(--disp);font-weight:700;font-size:1.42rem;
+  letter-spacing:-.015em;color:#33200C;margin:0 0 6px}
+.cat-entry .cat-line{color:#66431F;font-size:.98rem;line-height:1.6;margin:0 0 18px}
+.cat-specs{margin:auto 0 0;border-top:1.5px solid rgba(180,95,6,.4)}
+.cat-specs div{display:flex;gap:18px;align-items:baseline;
+  padding:10px 2px;border-bottom:1px dotted rgba(180,95,6,.45)}
+.cat-specs dt{flex:none;width:104px;font-family:var(--mono);font-size:.66rem;
+  font-weight:700;letter-spacing:.18em;color:#A85A00}
+.cat-specs dd{margin:0;color:#33200C;font-weight:600;font-size:.95rem;line-height:1.45}
+.cat-entry.featured .cat-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}
+.cat-foot{display:flex;align-items:center;gap:16px;padding:16px 4px 0}
+.cat-barcode{flex:none;width:118px;height:30px;
+  background:repeating-linear-gradient(90deg,#33200C 0 2px,transparent 2px 5px,#33200C 5px 6px,transparent 6px 11px,#33200C 11px 14px,transparent 14px 17px)}
+.cat-foot span{font-family:var(--mono);font-size:.64rem;font-weight:700;
+  letter-spacing:.2em;color:#8A5F2E}
+.cat-foot .cat-foot-no{margin-left:auto;color:#A85A00}
+@media(max-width:820px){
+  .proto-grid{grid-template-columns:1fr}
+  .cat-cover-in{grid-template-columns:1fr}
+  .cat-entry.featured .cat-specs{grid-template-columns:1fr}
+}
+
+/* --- design-in-progress overlays (injected by the pen script) --- */
+#designLayer{position:absolute;top:0;left:0;z-index:4;pointer-events:none}
+.dz-box{position:absolute;pointer-events:none;opacity:0;
+  border:1.5px dashed rgba(180,95,6,.9);
+  box-shadow:0 0 0 1px rgba(255,249,237,.55) inset}
+.dz-sketch{position:absolute;inset:0;
+  background:
+    linear-gradient(to top right,transparent calc(50% - .8px),rgba(180,95,6,.34) 50%,transparent calc(50% + .8px)),
+    linear-gradient(to bottom right,transparent calc(50% - .8px),rgba(180,95,6,.34) 50%,transparent calc(50% + .8px)),
+    repeating-linear-gradient(90deg,rgba(232,137,12,.13) 0 1px,transparent 1px 30px),
+    repeating-linear-gradient(0deg,rgba(232,137,12,.13) 0 1px,transparent 1px 30px),
+    rgba(255,242,217,.34)}
+.dz-tag{position:absolute;left:-1.5px;top:-27px;white-space:nowrap;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  color:#FFF9ED;background:#B45F06;border-radius:4px 4px 4px 0;padding:4px 8px}
+.dz-dim-x{position:absolute;left:0;right:0;top:-16px;height:0;
+  border-top:1px solid rgba(180,95,6,.75)}
+.dz-dim-x::before,.dz-dim-x::after{content:"";position:absolute;top:-4px;width:1px;height:8px;background:rgba(180,95,6,.85)}
+.dz-dim-x::before{left:0}.dz-dim-x::after{right:0}
+.dz-dim-x i{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+  font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;color:#8A4B00;
+  background:#FFF9ED;padding:1px 7px;border-radius:99px;border:1px solid rgba(180,95,6,.5)}
+.dz-dim-y{position:absolute;top:0;bottom:0;left:-16px;width:0;
+  border-left:1px solid rgba(180,95,6,.75)}
+.dz-dim-y::before,.dz-dim-y::after{content:"";position:absolute;left:-4px;height:1px;width:8px;background:rgba(180,95,6,.85)}
+.dz-dim-y::before{top:0}.dz-dim-y::after{bottom:0}
+.dz-dim-y i{position:absolute;top:50%;left:0;transform:translate(-50%,-50%) rotate(-90deg);
+  font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;color:#8A4B00;
+  background:#FFF9ED;padding:1px 7px;border-radius:99px;border:1px solid rgba(180,95,6,.5)}
+.dz-h{position:absolute;width:9px;height:9px;background:#FFF9ED;
+  border:1.5px solid #B45F06;border-radius:2px;transform:translate(-50%,-50%)}
+.dz-h.tl{left:0;top:0}.dz-h.tc{left:50%;top:0}.dz-h.tr{left:100%;top:0}
+.dz-h.ml{left:0;top:50%}.dz-h.mr{left:100%;top:50%}
+.dz-h.bl{left:0;top:100%}.dz-h.bc{left:50%;top:100%}.dz-h.br{left:100%;top:100%}
+/* content assembles + colour fills as the pen writes it */
+body.pen-on .pen-write:not(.book-stage){
+  translate:0 calc((1 - var(--ink,1)) * 16px);
+  filter:saturate(calc(.22 + var(--ink,1) * .78))}
+/* rulers, guides and the designer cursor chip */
+#dzRulerTop,#dzRulerLeft{position:fixed;z-index:855;pointer-events:none;opacity:0;
+  background-color:rgba(255,249,237,.82)}
+#dzRulerTop{top:0;left:0;right:0;height:18px;border-bottom:1px solid rgba(180,95,6,.45);
+  background-image:
+    repeating-linear-gradient(90deg,rgba(138,75,0,.75) 0 1px,transparent 1px 100px),
+    repeating-linear-gradient(90deg,rgba(138,75,0,.4) 0 1px,transparent 1px 20px);
+  background-size:100% 11px,100% 6px;background-repeat:repeat-x;background-position:bottom left}
+#dzRulerLeft{top:0;left:0;bottom:0;width:18px;border-right:1px solid rgba(180,95,6,.45);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(138,75,0,.75) 0 1px,transparent 1px 100px),
+    repeating-linear-gradient(0deg,rgba(138,75,0,.4) 0 1px,transparent 1px 20px);
+  background-size:11px 100%,6px 100%;background-repeat:repeat-y;background-position:top right}
+#dzGuideX,#dzGuideY{position:fixed;z-index:854;pointer-events:none;opacity:0}
+#dzGuideX{top:0;bottom:0;width:0;border-left:1px dashed rgba(232,137,12,.55)}
+#dzGuideY{left:0;right:0;height:0;border-top:1px dashed rgba(232,137,12,.55)}
+#dzCursor{position:fixed;left:0;top:0;z-index:861;pointer-events:none;opacity:0;
+  will-change:transform,opacity}
+#dzCursor .dz-chip{display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  color:#FFF9ED;background:#8A4B00;border-radius:4px 12px 12px 12px;
+  padding:5px 10px 5px 8px;box-shadow:0 8px 20px rgba(110,56,0,.35)}
+body.detail-open #dzRulerTop,body.detail-open #dzRulerLeft,
+body.detail-open #dzGuideX,body.detail-open #dzGuideY,
+body.detail-open #dzCursor{display:none!important}
+@media print{#designLayer,#dzRulerTop,#dzRulerLeft,#dzGuideX,#dzGuideY,#dzCursor{display:none!important}
+  body.pen-on .pen-write{translate:none;filter:none}}
+@media(prefers-reduced-motion:reduce){
+  #designLayer,#dzRulerTop,#dzRulerLeft,#dzGuideX,#dzGuideY,#dzCursor{display:none!important}}
 </style>
 </head>
 <body class="no-gsap">
@@ -5201,12 +5347,38 @@ body.detail-open .project-page{display:block}
       <span class="line"><span class="line-inner sec-line">Built on</span></span>
       <span class="line"><span class="line-inner sec-line">the <span class="acc">bench.</span></span></span>
     </h2>
-    <p class="sec-sub rv">Every build gets its say — real hardware, photographed as it was
-       built, from breadboards to the robot in motion. Tap any photo to enlarge it.</p>
+    <p class="sec-sub rv">A catalog of the hardware on my bench — every entry photographed
+       as it was built, from breadboards to the robot in motion. Tap any photo to enlarge it.</p>
   </div>
 
   <div class="proto-grid">
-    <figure class="real-video proto-video rv">
+    <div class="cat-cover rv">
+      <div class="cat-cover-in">
+        <div>
+          <p class="cat-kicker">CATALOG Nº 01 — PROTOTYPE &amp; WORKING PROJECTS</p>
+          <h3>The Bench<br>Catalog</h3>
+          <p class="cat-lede">Seven entries from the workbench: breadboard builds, a
+             hand-soldered sensor board, the Pi 5 test bench and the line follower
+             robot — photographed exactly as built, nothing staged.</p>
+          <div class="cat-meta"><span>EDITION 01</span><span>7 ENTRIES</span>
+            <span>1 WORKING DEMO</span><span>NISHANTH M</span></div>
+        </div>
+        <nav aria-label="Catalog index">
+          <ul class="cat-index">
+          <li><a href="#cat-01" data-scroll><span class="ci-no">CAT-01</span><span class="ci-name">Line follower robot — working demo</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 01</span></a></li>
+          <li><a href="#cat-02" data-scroll><span class="ci-no">CAT-02</span><span class="ci-name">ESP32 + GPS prototype</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 02</span></a></li>
+          <li><a href="#cat-03" data-scroll><span class="ci-no">CAT-03</span><span class="ci-name">ESP32 + TFT display board</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 03</span></a></li>
+          <li><a href="#cat-04" data-scroll><span class="ci-no">CAT-04</span><span class="ci-name">Line follower robot</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 04</span></a></li>
+          <li><a href="#cat-05" data-scroll><span class="ci-no">CAT-05</span><span class="ci-name">Raspberry Pi 5 test bench</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 05</span></a></li>
+          <li><a href="#cat-06" data-scroll><span class="ci-no">CAT-06</span><span class="ci-name">IR sensor array</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 06</span></a></li>
+          <li><a href="#cat-07" data-scroll><span class="ci-no">CAT-07</span><span class="ci-name">Line follower — front detail</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 07</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <figure class="real-video proto-video cat-entry featured rv" id="cat-01">
+      <div class="cat-head"><span class="cat-no">CAT-01</span><span class="cat-kind">WORKING DEMO</span><span class="cat-page">p. 01 / 07</span></div>
       <div class="rv-frame">
         <video controls playsinline preload="metadata" width="854" height="482"
                poster="assets/a684007b9ac.jpg"
@@ -5215,95 +5387,108 @@ body.detail-open .project-page{display:block}
           Your browser can't play this video — the poster frame above shows the robot.
         </video>
       </div>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">Put me on the line and I follow it &mdash; my IR sensor array
-           reads the track as I run.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a684007b9ac.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="testi-who"><b>Line follower robot</b><span>WORKING DEMO &middot; ON THE TRACK</span></span></div>
+      <figcaption>
+        <h3>Line follower robot</h3>
+        <p class="cat-line">Put it on the line and it follows — the IR sensor array reads
+           the track as it runs. Filmed working, on the track.</p>
+        <dl class="cat-specs"><div><dt>SENSING</dt><dd>IR sensor array</dd></div><div><dt>DRIVE</dt><dd>Motor driver · battery pack</dd></div><div><dt>STATUS</dt><dd>Working — on the track</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-01</span></div>
       </figcaption>
     </figure>
-
-    <figure class="proto-card tall rv">
+    <figure class="proto-card cat-entry rv" id="cat-02">
+      <div class="cat-head"><span class="cat-no">CAT-02</span><span class="cat-kind">BREADBOARD BUILD</span><span class="cat-page">p. 02 / 07</span></div>
       <button type="button" class="real-photo-btn" style="--pos:50% 42%"
         data-lightbox-src="assets/ac2bf2f53f9.jpg"
         data-lightbox-alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables"
         data-lightbox-caption="ESP32 + GPS breadboard build — GPS module, OLED, MPU6050 and DHT sensor."
         aria-label="Enlarge photo: ESP32 and GPS breadboard build">
-        <img src="assets/ac2bf2f53f9.jpg" width="720" height="1600" loading="lazy"
-             alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables">
+        <img src="assets/ac2bf2f53f9.jpg" width="720" height="1600" loading="lazy" alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables">
       </button>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">GPS, an OLED display, MPU6050 and a DHT sensor &mdash; all wired up and talking on breadboards.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/ac2bf2f53f9.jpg" alt="" loading="lazy" style="object-position:50% 42%"></span><span class="testi-who"><b>ESP32 + GPS prototype</b><span>BREADBOARD BUILD</span></span></div>
+      <figcaption>
+        <h3>ESP32 + GPS prototype</h3>
+        <p class="cat-line">GPS, an OLED display, MPU6050 and a DHT sensor — all wired up and talking on breadboards.</p>
+        <dl class="cat-specs"><div><dt>CORE</dt><dd>ESP32</dd></div><div><dt>MODULES</dt><dd>GPS · OLED · MPU6050 · DHT sensor</dd></div><div><dt>FORMAT</dt><dd>Breadboard build</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-02</span></div>
       </figcaption>
     </figure>
-    <figure class="proto-card wide rv">
+    <figure class="proto-card cat-entry rv" id="cat-03">
+      <div class="cat-head"><span class="cat-no">CAT-03</span><span class="cat-kind">PERFBOARD PROTOTYPE</span><span class="cat-page">p. 03 / 07</span></div>
       <button type="button" class="real-photo-btn" style="--pos:50% 45%"
         data-lightbox-src="assets/a0c7bb6111c.jpg"
         data-lightbox-alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons"
         data-lightbox-caption="ESP32 perfboard prototype — TFT display, GPS, MPU6050 and relay module on one board."
         aria-label="Enlarge photo: ESP32 TFT perfboard prototype">
-        <img src="assets/a0c7bb6111c.jpg" width="1600" height="720" loading="lazy"
-             alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons">
+        <img src="assets/a0c7bb6111c.jpg" width="1600" height="720" loading="lazy" alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons">
       </button>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">ESP32, TFT display, GPS, MPU6050 and a relay module &mdash; hand-built onto one perfboard.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a0c7bb6111c.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span><span class="testi-who"><b>ESP32 + TFT display board</b><span>PERFBOARD PROTOTYPE</span></span></div>
+      <figcaption>
+        <h3>ESP32 + TFT display board</h3>
+        <p class="cat-line">ESP32, TFT display, GPS, MPU6050 and a relay module — hand-built onto one perfboard.</p>
+        <dl class="cat-specs"><div><dt>CORE</dt><dd>ESP32</dd></div><div><dt>MODULES</dt><dd>TFT display · GPS · MPU6050 · relay module</dd></div><div><dt>FORMAT</dt><dd>Perfboard prototype</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-03</span></div>
       </figcaption>
     </figure>
-    <figure class="proto-card  rv">
+    <figure class="proto-card cat-entry rv" id="cat-04">
+      <div class="cat-head"><span class="cat-no">CAT-04</span><span class="cat-kind">WORKING ROBOT</span><span class="cat-page">p. 04 / 07</span></div>
       <button type="button" class="real-photo-btn" style="--pos:50% 50%"
         data-lightbox-src="assets/a3b3ec1426d.jpg"
         data-lightbox-alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack"
         data-lightbox-caption="Line follower robot — custom chassis, ESP32 controller, motor driver and battery pack."
         aria-label="Enlarge photo: line follower robot side view">
-        <img src="assets/a3b3ec1426d.jpg" width="1600" height="720" loading="lazy"
-             alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack">
+        <img src="assets/a3b3ec1426d.jpg" width="1600" height="720" loading="lazy" alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack">
       </button>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">Custom chassis, ESP32 controller, motor driver and a three-cell battery pack &mdash; ready to run.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a3b3ec1426d.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="testi-who"><b>Line follower robot</b><span>WORKING ROBOT</span></span></div>
+      <figcaption>
+        <h3>Line follower robot</h3>
+        <p class="cat-line">Custom chassis, ESP32 controller, motor driver and a three-cell battery pack — ready to run.</p>
+        <dl class="cat-specs"><div><dt>CORE</dt><dd>ESP32 controller</dd></div><div><dt>DRIVE</dt><dd>Motor driver · three-cell battery pack</dd></div><div><dt>FORMAT</dt><dd>Custom chassis robot</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-04</span></div>
       </figcaption>
     </figure>
-    <figure class="proto-card tall rv">
+    <figure class="proto-card cat-entry rv" id="cat-05">
+      <div class="cat-head"><span class="cat-no">CAT-05</span><span class="cat-kind">BENCH SETUP</span><span class="cat-page">p. 05 / 07</span></div>
       <button type="button" class="real-photo-btn" style="--pos:50% 30%"
         data-lightbox-src="assets/a08f9187604.jpg"
         data-lightbox-alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer"
         data-lightbox-caption="Raspberry Pi 5 bench setup — Pi 5 with ESP32/Arduino breadboards, sensors and buzzer."
         aria-label="Enlarge photo: Raspberry Pi 5 bench setup">
-        <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy"
-             alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
+        <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy" alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
       </button>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">I run the bench alongside ESP32 and Arduino boards, PIR and gas sensors, and a buzzer.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a08f9187604.jpg" alt="" loading="lazy" style="object-position:50% 30%"></span><span class="testi-who"><b>Raspberry Pi 5 test bench</b><span>BENCH SETUP</span></span></div>
+      <figcaption>
+        <h3>Raspberry Pi 5 test bench</h3>
+        <p class="cat-line">The Pi 5 runs the bench alongside ESP32 and Arduino boards, PIR and gas sensors, and a buzzer.</p>
+        <dl class="cat-specs"><div><dt>CORE</dt><dd>Raspberry Pi 5</dd></div><div><dt>BOARDS</dt><dd>ESP32 · Arduino breadboards</dd></div><div><dt>MODULES</dt><dd>PIR · gas sensor · buzzer</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-05</span></div>
       </figcaption>
     </figure>
-    <figure class="proto-card wide rv">
+    <figure class="proto-card cat-entry rv" id="cat-06">
+      <div class="cat-head"><span class="cat-no">CAT-06</span><span class="cat-kind">SENSOR BOARD</span><span class="cat-page">p. 06 / 07</span></div>
       <button type="button" class="real-photo-btn" style="--pos:50% 45%"
         data-lightbox-src="assets/ae4e9d7c596.jpg"
         data-lightbox-alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand"
         data-lightbox-caption="IR sensor array — eight hand-soldered sensors on perfboard for line detection."
         aria-label="Enlarge photo: IR sensor array on perfboard">
-        <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy"
-             alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
+        <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy" alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
       </button>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">Eight of us, hand-soldered in a row &mdash; we are the line follower&rsquo;s eyes.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/ae4e9d7c596.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span><span class="testi-who"><b>IR sensor array</b><span>SENSOR BOARD</span></span></div>
+      <figcaption>
+        <h3>IR sensor array</h3>
+        <p class="cat-line">Eight sensors, hand-soldered in a row — the line follower's eyes.</p>
+        <dl class="cat-specs"><div><dt>SENSORS</dt><dd>8 × IR, lit and reading</dd></div><div><dt>FORMAT</dt><dd>Hand-soldered perfboard</dd></div><div><dt>ROLE</dt><dd>Line detection</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-06</span></div>
       </figcaption>
     </figure>
-    <figure class="proto-card wide rv">
+    <figure class="proto-card cat-entry rv" id="cat-07">
+      <div class="cat-head"><span class="cat-no">CAT-07</span><span class="cat-kind">WORKING ROBOT</span><span class="cat-page">p. 07 / 07</span></div>
       <button type="button" class="real-photo-btn" style="--pos:50% 50%"
         data-lightbox-src="assets/a200276fde1.jpg"
         data-lightbox-alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel"
         data-lightbox-caption="Line follower robot, other angle — front IR sensor mount and drive wheel detail."
         aria-label="Enlarge photo: line follower robot other angle">
-        <img src="assets/a200276fde1.jpg" width="1600" height="720" loading="lazy"
-             alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel">
+        <img src="assets/a200276fde1.jpg" width="1600" height="720" loading="lazy" alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel">
       </button>
-      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
-        <p class="testi-quote">My IR sensors ride up front, watching the line before the wheels ever reach it.</p>
-        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a200276fde1.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="testi-who"><b>Line follower &mdash; front detail</b><span>WORKING ROBOT</span></span></div>
+      <figcaption>
+        <h3>Line follower — front detail</h3>
+        <p class="cat-line">The IR sensors ride up front, watching the line before the wheels ever reach it.</p>
+        <dl class="cat-specs"><div><dt>MOUNT</dt><dd>Front IR sensor mount</dd></div><div><dt>DETAIL</dt><dd>Drive wheel</dd></div><div><dt>STATUS</dt><dd>Working robot</dd></div></dl>
+        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-07</span></div>
       </figcaption>
     </figure>
   </div>
@@ -5479,7 +5664,7 @@ body.detail-open .project-page{display:block}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v40</span>
+    <span class="build-tag">BUILD v41</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -5488,7 +5673,11 @@ body.detail-open .project-page{display:block}
 
 
 <script>
-/* ===== scroll pen (amber-brown ink, v34: writes the whole page) =====
+/* ===== scroll pen + design-in-progress (v41) =====
+   Wireframe selection boxes, handles, dimension lines and grid
+   sketches appear first; the pen then fills colour/content in and
+   the handles release. Rulers + guides track the nib. A fast jump
+   lands on the finished page: every overlay is scroll-scrubbed.
    One fountain pen writes the page as you scroll. Every block —
    section labels, headings, intro copy, cards, process steps, project
    rows, timeline, gallery and contact cards — ink-reveals left-to-right
@@ -5509,10 +5698,10 @@ if(!main) return;
 var TARGETS = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
   ".process-step, .filters, .book-stage, .about-copy p.body, .principle, .character-card," +
   ".fact-card, .record-card, .real-video, .mp-card, .road-card, .c-label," +
-  ".contact h2, .contact-row, .contact-card, .big-mail, .proto-card," +
+  ".contact h2, .contact-row, .contact-card, .big-mail, .cat-cover, .proto-card," +
   ".team-photo, .mate-card";
 var SOLO = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
-  ".filters, .book-stage, .character-card, .record-card, .real-video, .c-label, .contact h2," +
+  ".filters, .book-stage, .character-card, .record-card, .real-video, .cat-cover, .c-label, .contact h2," +
   ".contact-row, .big-mail";
 
 var NS = "http://www.w3.org/2000/svg";
@@ -5574,6 +5763,41 @@ pen.innerHTML =
 '</g></svg>';
 document.body.appendChild(pen);
 var penGlow = pen.querySelector(".pen-glow");
+
+/* --- design-in-progress chrome: wireframe layer, rulers, guides,
+   designer cursor chip (all pointer-events:none, JS-injected) --- */
+var designLayer = document.createElement("div");
+designLayer.id = "designLayer"; designLayer.setAttribute("aria-hidden", "true");
+main.appendChild(designLayer);
+function dzChrome(id){
+  var d = document.createElement("div");
+  d.id = id; d.setAttribute("aria-hidden", "true");
+  document.body.appendChild(d); return d;
+}
+var dzRulerTop = dzChrome("dzRulerTop"), dzRulerLeft = dzChrome("dzRulerLeft");
+var dzGuideX = dzChrome("dzGuideX"), dzGuideY = dzChrome("dzGuideY");
+var dzCursor = dzChrome("dzCursor");
+dzCursor.innerHTML = '<span class="dz-chip">&#9998; NISHANTH</span>';
+var DZ_NAMES = [
+  [".cat-cover", "Catalog cover"], [".cat-entry", "Catalog entry"],
+  [".book-stage", "Project book"], [".mate-card", "Team card"],
+  [".team-photo", "Team photo"], [".contact-card", "Contact card"],
+  [".big-mail", "Email"], [".real-video", "Video"],
+  [".process-step", "Process step"], [".road-card", "Timeline card"],
+  [".fact-card", "Fact card"], [".principle", "Principle"],
+  [".character-card", "Card"], [".record-card", "Record card"],
+  [".mp-card", "Gallery card"], [".disc-carousel", "Carousel"],
+  [".disc-controls", "Controls"], [".filters", "Filters"],
+  [".sec-label", "Section label"], [".c-label", "Section label"],
+  [".sec-sub", "Intro copy"], [".contact-row", "Intro copy"],
+  [".about-copy", "About copy"]
+];
+function dzName(el){
+  if(el.tagName === "H2") return "Heading";
+  for(var i = 0; i < DZ_NAMES.length; i++)
+    if(el.matches(DZ_NAMES[i][0])) return DZ_NAMES[i][1];
+  return "Frame";
+}
 
 document.body.classList.add("pen-on");
 
@@ -5691,7 +5915,7 @@ function build(){
     /* never leave a block unwritten once it is well into view, and
        never schedule writing past the bottom of the page: compress
        (even overlapping the pen's travel) rather than lag behind */
-    var lateBy = Math.min(g.topPage - vh * 0.16, maxScrollY - 8);
+    var lateBy = Math.min(g.topPage - vh * 0.40, maxScrollY - 8);
     if(s1 > lateBy){ s1 = lateBy; if(s1 - s0 < 56) s0 = s1 - 56; }
     g.s0 = s0; g.s1 = s1; g.spanW = spanW;
 
@@ -5773,6 +5997,34 @@ function build(){
   grad.setAttribute("y2", mainH);
   guide.setAttribute("d", guideD);
 
+  /* wireframe selection box per block, sized to the block */
+  while(designLayer.firstChild) designLayer.removeChild(designLayer.firstChild);
+  designLayer.style.width = mainW + "px";
+  designLayer.style.height = mainH + "px";
+  groups.forEach(function(g){
+    g.items.forEach(function(it){
+      it.grp = g; it.dzOp = -1;
+      var w = Math.round(it.w), h = Math.round(it.h);
+      var box = document.createElement("div");
+      box.className = "dz-box";
+      box.style.left = it.x.toFixed(1) + "px";
+      box.style.top = it.y.toFixed(1) + "px";
+      box.style.width = it.w.toFixed(1) + "px";
+      box.style.height = it.h.toFixed(1) + "px";
+      box.innerHTML =
+        '<span class="dz-sketch"></span>' +
+        '<span class="dz-tag">' + dzName(it.el) + " \u00b7 " + w + "\u00d7" + h + "</span>" +
+        '<span class="dz-dim-x"><i>' + w + "</i></span>" +
+        '<span class="dz-dim-y"><i>' + h + "</i></span>" +
+        '<span class="dz-h tl"></span><span class="dz-h tc"></span><span class="dz-h tr"></span>' +
+        '<span class="dz-h ml"></span><span class="dz-h mr"></span>' +
+        '<span class="dz-h bl"></span><span class="dz-h bc"></span><span class="dz-h br"></span>';
+      designLayer.appendChild(box);
+      it.dz = box;
+      it.dzSketch = box.querySelector(".dz-sketch");
+    });
+  });
+
   var footer = document.querySelector("footer.curtain-footer");
   var curtainH = footer ? footer.offsetHeight : vh * 0.5;
   var maxScroll = document.documentElement.scrollHeight - vh;
@@ -5830,11 +6082,33 @@ function render(){
   var op = fadeIn * fadeOut;
   if(document.body.classList.contains("detail-open")) op = 0;
   pen.style.opacity = op.toFixed(3);
+  dzRulerTop.style.opacity = (op * 0.95).toFixed(3);
+  dzRulerLeft.style.opacity = (op * 0.95).toFixed(3);
+  dzGuideX.style.opacity = (op * 0.8).toFixed(3);
+  dzGuideY.style.opacity = (op * 0.8).toFixed(3);
+  dzGuideX.style.transform = "translateX(" + tipX.toFixed(1) + "px)";
+  dzGuideY.style.transform = "translateY(" + tipY.toFixed(1) + "px)";
+  dzCursor.style.opacity = op.toFixed(3);
+  dzCursor.style.transform =
+    "translate(" + (tipX + 16).toFixed(1) + "px," + (tipY + 18).toFixed(1) + "px)";
 
   /* ink reveal, synced to the nib: each block's frontier is exactly
      where the tip has reached across its row */
   groups.forEach(function(g){
     var gq = clamp((s - g.s0) / Math.max(1, g.s1 - g.s0), 0, 1);
+    /* wireframe first: the selection box sketches in ahead of the
+       pen, holds while colour/content fill, then handles release.
+       At gq = 1 (incl. any fast jump past it) it is fully gone. */
+    var pre = clamp((s - (g.s0 - vh * 0.5)) / (vh * 0.5), 0, 1);
+    var dzOp = gq >= 1 ? 0
+      : Math.min(1, pre * 1.25) * (gq > 0.8 ? 1 - (gq - 0.8) / 0.2 : 1);
+    g.items.forEach(function(it){
+      if(!it.dz || Math.abs(dzOp - it.dzOp) < 0.008) return;
+      it.dzOp = dzOp;
+      it.dz.style.opacity = dzOp.toFixed(3);
+      it.dz.style.visibility = dzOp <= 0.004 ? "hidden" : "visible";
+      if(it.dzSketch) it.dzSketch.style.opacity = ((1 - gq) * 0.92).toFixed(3);
+    });
     var frontier = g.ux + gq * g.spanW;
     g.items.forEach(function(it){
       if(it.isHead){
@@ -5882,6 +6156,10 @@ setTimeout(function(){
       el.classList.remove("pen-write"); el.style.removeProperty("--ink");
     });
     pen.style.display = "none"; trace.style.display = "none";
+    designLayer.style.display = "none";
+    [dzRulerTop, dzRulerLeft, dzGuideX, dzGuideY, dzCursor].forEach(function(d){
+      d.style.display = "none";
+    });
   }
 }, 4000);
 window.addEventListener("scroll", kick, {passive: true});
