@@ -4723,6 +4723,92 @@ body.detail-open #dzCursor{display:none!important}
 @media(prefers-reduced-motion:reduce){
   .proto-track{will-change:auto}
 }
+
+/* ===== v43: pen writes the text, designer cursor designs the layout =====
+   Two separate actors, no pen-drawn lines anywhere:
+   - The fountain pen travels along the actual text lines; each word
+     is masked and revealed left-to-right exactly as the nib crosses
+     it (.pw spans, --w scrubbed by scroll).
+   - A Figma-style designer cursor (blue arrow + name chip) drags and
+     resizes selection frames with handles, smart guides snap, red
+     spacing measurements show. The pen never draws a line,
+     underline or trace. */
+#inkTrace{display:none!important}
+body.pen-on .pen-write,
+body.pen-on .sec-head h2 .line-inner,
+body.pen-on .contact h2 .line-inner{
+  -webkit-mask-image:none!important;mask-image:none!important}
+/* word being written: letters emerge at the nib, nothing before it */
+body.pen-on .pw{display:inline-block;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--w,0)*(100% + 12px) - 12px),transparent calc(var(--w,0)*(100% + 12px) - 4px));
+          mask-image:linear-gradient(90deg,#000 calc(var(--w,0)*(100% + 12px) - 12px),transparent calc(var(--w,0)*(100% + 12px) - 4px))}
+body.pen-on .pw.pw-done{-webkit-mask-image:none;mask-image:none}
+body.pen-on .sec-head h2 .acc:not(.mp-split),body.pen-on .contact h2 .per{background:none}
+body.pen-on .sec-head h2 .acc:not(.mp-split) .pw,body.pen-on .contact h2 .per .pw{
+  background:linear-gradient(92deg,#6E3800,#B45F06 55%,#E8890C);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+/* frame content assembles as the designer cursor places it */
+body.pen-on .dz-assemble{
+  opacity:calc(.13 + var(--dz,1) * .87);
+  translate:calc((1 - var(--dz,1)) * -18px) calc((1 - var(--dz,1)) * 16px);
+  scale:calc(.972 + var(--dz,1) * .028);
+  filter:saturate(calc(.28 + var(--dz,1) * .72))}
+body.pen-on .book-stage.dz-assemble{translate:none;scale:none;
+  opacity:calc(.3 + var(--dz,1) * .7)}
+/* pen: pivot on the nib so tilt/scale never move the tip off the text */
+#penNib{transform-origin:30px 158px}
+/* --- Figma-style selection frame --- */
+.dz-box{border:1.5px solid #0D99FF;background:rgba(13,153,255,.045);
+  box-shadow:none}
+.dz-sketch{background:rgba(255,255,255,.16)}
+.dz-tag{left:0;top:-24px;color:#0B7FD4;background:none;border-radius:0;
+  padding:0;font-size:11px;letter-spacing:.04em;text-transform:none;
+  text-shadow:0 1px 0 rgba(255,249,237,.9)}
+.dz-dim-x,.dz-dim-y{display:none!important}
+.dz-size{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);
+  white-space:nowrap;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.06em;color:#fff;background:#0D99FF;border-radius:4px;
+  padding:3px 8px;box-shadow:0 4px 12px rgba(13,110,200,.35)}
+.dz-h{width:8px;height:8px;background:#fff;border:1.5px solid #0D99FF;
+  border-radius:1.5px;box-shadow:0 1px 3px rgba(20,60,110,.25)}
+/* rulers: neutral design-tool chrome */
+#dzRulerTop,#dzRulerLeft{background-color:rgba(250,250,248,.88)}
+#dzRulerTop{border-bottom:1px solid rgba(60,70,80,.28);
+  background-image:
+    repeating-linear-gradient(90deg,rgba(60,70,80,.65) 0 1px,transparent 1px 100px),
+    repeating-linear-gradient(90deg,rgba(60,70,80,.35) 0 1px,transparent 1px 20px)}
+#dzRulerLeft{border-right:1px solid rgba(60,70,80,.28);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(60,70,80,.65) 0 1px,transparent 1px 100px),
+    repeating-linear-gradient(0deg,rgba(60,70,80,.35) 0 1px,transparent 1px 20px)}
+/* smart guides: thin red snap lines, only at the snap moment */
+#dzGuideX{border-left:1px solid rgba(242,72,34,.85)}
+#dzGuideY{border-top:1px solid rgba(242,72,34,.85)}
+/* spacing measurement between frames */
+#dzSpace{position:fixed;left:0;top:0;z-index:856;pointer-events:none;opacity:0}
+#dzSpace .dz-space-line{position:absolute;background:#F24822}
+#dzSpace .dz-space-label{position:absolute;transform:translate(-50%,-50%);
+  white-space:nowrap;font-family:var(--mono);font-size:10px;font-weight:700;
+  color:#fff;background:#F24822;border-radius:3px;padding:2px 6px}
+/* designer cursor: blue arrow + Figma name chip */
+#dzCursor{display:block}
+#dzCursor svg{display:block;filter:drop-shadow(0 2px 4px rgba(20,60,110,.35))}
+#dzCursor .dz-chip{position:absolute;left:15px;top:15px;white-space:nowrap;
+  background:#0D99FF;color:#fff;
+  font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.02em;
+  border-radius:2px 11px 11px 11px;padding:3px 9px 4px;
+  box-shadow:0 6px 16px rgba(13,110,200,.4)}
+#dzCursor.dz-flip .dz-chip{left:auto;right:15px;
+  border-radius:11px 2px 11px 11px}
+body.detail-open #dzSpace{display:none!important}
+@media print{#dzSpace{display:none!important}
+  body.pen-on .pw{-webkit-mask-image:none;mask-image:none}
+  body.pen-on .dz-assemble{opacity:1;translate:none;scale:none;filter:none}}
+@media(prefers-reduced-motion:reduce){
+  #dzSpace{display:none!important}
+  body.pen-on .pw{-webkit-mask-image:none;mask-image:none}
+  body.pen-on .dz-assemble{opacity:1;translate:none;scale:none;filter:none}}
 </style>
 </head>
 <body class="no-gsap">
@@ -5621,7 +5707,7 @@ body.detail-open #dzCursor{display:none!important}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v42</span>
+    <span class="build-tag">BUILD v43</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -5630,63 +5716,41 @@ body.detail-open #dzCursor{display:none!important}
 
 
 <script>
-/* ===== scroll pen + design-in-progress (v41) =====
-   Wireframe selection boxes, handles, dimension lines and grid
-   sketches appear first; the pen then fills colour/content in and
-   the handles release. Rulers + guides track the nib. A fast jump
-   lands on the finished page: every overlay is scroll-scrubbed.
-   One fountain pen writes the page as you scroll. Every block —
-   section labels, headings, intro copy, cards, process steps, project
-   rows, timeline, gallery and contact cards — ink-reveals left-to-right
-   exactly where the nib has passed, leaving a hand-drawn flourish
-   underline, then the pen lifts and flies to the next block. Blocks
-   sharing a row are written in one sweep across the row. Scroll
-   position is the only driver, so it scrubs forwards/backwards and
-   works identically in the 1025px desktop-site phone view. Elements
-   are tagged by JS only (no-JS / reduced-motion keep the plain page),
-   the hero is never overlaid, and the pen fades out before the
-   curtain footer reveal. */
+/* ===== v43: pen writes the text, designer cursor designs the layout =====
+   Two separate actors, scroll-scrubbed, and the pen draws NO lines:
+   - The designer cursor (Figma-style blue arrow + name chip) places
+     each frame: selection box with handles grows as it drags the
+     corner, smart guides snap at the end, a red spacing measurement
+     shows the gap to the previous frame. Content assembles
+     inside the frame.
+   - Then the fountain pen writes the frame's actual text: the nib
+     travels along each text line and every word is revealed
+     left-to-right exactly as the nib crosses it, line by line,
+     lifting and returning to the next line start like real writing.
+   Media frames (carousel, book, prototype strip) are designed by
+   the cursor only; the pen waits at the next text. Everything ends
+   fully visible, a fast jump to the bottom lands on the finished
+   page, and no-JS / reduced-motion keep the plain page. */
 (function(){
 "use strict";
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 var main = document.querySelector("main");
 if(!main) return;
 
-var TARGETS = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
-  ".process-step, .filters, .book-stage, .about-copy p.body, .principle, .character-card," +
-  ".fact-card, .record-card, .real-video, .mp-card, .road-card, .c-label," +
+var TARGETS = ".sec-head, .disc-carousel, .process-step, .book-stage," +
+  ".about-copy p.body, .principle, .character-card, .fact-card," +
+  ".record-card, .real-video, .mp-card, .road-card, .c-label," +
   ".contact h2, .contact-row, .contact-card, .big-mail, .proto-strip," +
   ".team-photo, .mate-card";
-var SOLO = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
-  ".filters, .book-stage, .character-card, .record-card, .real-video, .proto-strip, .c-label, .contact h2," +
+var SOLO = ".sec-head, .disc-carousel, .book-stage, .character-card," +
+  ".record-card, .real-video, .proto-strip, .c-label, .contact h2," +
   ".contact-row, .big-mail";
+/* frames the cursor designs but the pen does not write inside */
+var NO_WRITE = ".disc-carousel, .book-stage, .proto-strip";
 
-var NS = "http://www.w3.org/2000/svg";
-function svgEl(tag, attrs){
-  var el = document.createElementNS(NS, tag);
-  for(var k in attrs) el.setAttribute(k, attrs[k]);
-  return el;
-}
 function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
-
-/* --- ink trace (inside main, lifts away with it over the curtain) --- */
-var trace = svgEl("svg", {id:"inkTrace", "aria-hidden":"true", focusable:"false"});
-var defs = svgEl("defs", {});
-var grad = svgEl("linearGradient", {id:"inkTraceGrad", gradientUnits:"userSpaceOnUse",
-  x1:"0", y1:"0", x2:"0", y2:"1000"});
-[["0","#8A4B00"],[".55","#E8890C"],["1","#FFB347"]].forEach(function(s){
-  grad.appendChild(svgEl("stop", {offset:s[0], "stop-color":s[1]}));
-});
-defs.appendChild(grad);
-trace.appendChild(defs);
-var guide = svgEl("path", {fill:"none", stroke:"#B45F06", "stroke-width":"2.5",
-  "stroke-linecap":"round", "stroke-dasharray":"0.1 8", opacity:"0.16"});
-/* ink is drawn per segment (own glow+core path each): a dash pattern
-   restarts on every subpath of a combined path, which would show ink
-   ahead of the nib */
-var inkGroup = svgEl("g", {});
-trace.appendChild(guide); trace.appendChild(inkGroup);
-main.appendChild(trace);
+function lerp(a, b, t){ return a + (b - a) * t; }
+function ease(t){ return t * t * (3 - 2 * t); }
 
 /* --- the pen (fixed, tip at local 0,0, barrel up-right) --- */
 var pen = document.createElement("div");
@@ -5700,12 +5764,12 @@ pen.innerHTML =
 '<linearGradient id="penBarrelGrad" x1="0" y1="0" x2="0" y2="1">' +
 '<stop offset="0" stop-color="#5C3A12"/><stop offset=".55" stop-color="#33200C"/>' +
 '<stop offset="1" stop-color="#241505"/></linearGradient>' +
-'<radialGradient id="penTipGlow"><stop offset="0" stop-color="#FFB347" stop-opacity=".9"/>' +
-'<stop offset=".55" stop-color="#E8890C" stop-opacity=".35"/>' +
+'<radialGradient id="penTipGlow"><stop offset="0" stop-color="#FFB347" stop-opacity=".85"/>' +
+'<stop offset=".55" stop-color="#E8890C" stop-opacity=".3"/>' +
 '<stop offset="1" stop-color="#E8890C" stop-opacity="0"/></radialGradient>' +
 '</defs>' +
 '<g transform="rotate(-40)">' +
-'<circle class="pen-glow" cx="2" cy="0" r="15" fill="url(#penTipGlow)"/>' +
+'<circle class="pen-glow" cx="2" cy="0" r="13" fill="url(#penTipGlow)"/>' +
 '<path d="M70,-10.5 L156,-8.5 Q172,-8 172,0 Q172,8 156,8.5 L70,10.5 Z" fill="url(#penBarrelGrad)"/>' +
 '<path d="M146,-9.2 L153,-9 L153,9 L146,9.2 Z" fill="#FFB347"/>' +
 '<path d="M78,-6.4 L142,-5.2" stroke="rgba(255,216,149,.6)" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
@@ -5716,13 +5780,13 @@ pen.innerHTML =
 '<path d="M7,0 C17,-5 30,-7.4 44,-7 L44,7 C30,7.4 17,5 7,0 Z" fill="rgba(255,255,255,.18)"/>' +
 '<path d="M3,0 H33" stroke="#33200C" stroke-width="1.8" stroke-linecap="round"/>' +
 '<circle cx="36.5" cy="0" r="3.1" fill="#33200C" stroke="#FFD895" stroke-width=".9"/>' +
-'<circle cx="1.6" cy="0" r="2.7" fill="#E8890C"/>' +
+'<circle cx="1.6" cy="0" r="2.6" fill="#8A4B00"/>' +
 '</g></svg>';
 document.body.appendChild(pen);
 var penGlow = pen.querySelector(".pen-glow");
 
-/* --- design-in-progress chrome: wireframe layer, rulers, guides,
-   designer cursor chip (all pointer-events:none, JS-injected) --- */
+/* --- designer chrome: frame layer, rulers, smart guides, spacing,
+   cursor arrow + name chip (pointer-events:none) --- */
 var designLayer = document.createElement("div");
 designLayer.id = "designLayer"; designLayer.setAttribute("aria-hidden", "true");
 main.appendChild(designLayer);
@@ -5733,20 +5797,27 @@ function dzChrome(id){
 }
 var dzRulerTop = dzChrome("dzRulerTop"), dzRulerLeft = dzChrome("dzRulerLeft");
 var dzGuideX = dzChrome("dzGuideX"), dzGuideY = dzChrome("dzGuideY");
+var dzSpace = dzChrome("dzSpace");
+dzSpace.innerHTML = '<span class="dz-space-line"></span><span class="dz-space-label"></span>';
+var dzSpaceLine = dzSpace.querySelector(".dz-space-line");
+var dzSpaceLabel = dzSpace.querySelector(".dz-space-label");
 var dzCursor = dzChrome("dzCursor");
-dzCursor.innerHTML = '<span class="dz-chip">&#9998; NISHANTH</span>';
+dzCursor.innerHTML =
+'<svg width="24" height="24" viewBox="0 0 24 24" focusable="false">' +
+'<path d="M4 2 L20 11.5 L12.6 13.4 L9.8 21 Z" fill="#0D99FF" ' +
+'stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+'<span class="dz-chip">Nishanth</span>';
+
 var DZ_NAMES = [
-  [".proto-strip", "Prototype strip"],
-  [".book-stage", "Project book"], [".mate-card", "Team card"],
+  [".proto-strip", "Prototype strip"], [".book-stage", "Project book"],
+  [".disc-carousel", "What I do carousel"], [".mate-card", "Team card"],
   [".team-photo", "Team photo"], [".contact-card", "Contact card"],
   [".big-mail", "Email"], [".real-video", "Video"],
   [".process-step", "Process step"], [".road-card", "Timeline card"],
   [".fact-card", "Fact card"], [".principle", "Principle"],
-  [".character-card", "Card"], [".record-card", "Record card"],
-  [".mp-card", "Gallery card"], [".disc-carousel", "Carousel"],
-  [".disc-controls", "Controls"], [".filters", "Filters"],
-  [".sec-label", "Section label"], [".c-label", "Section label"],
-  [".sec-sub", "Intro copy"], [".contact-row", "Intro copy"],
+  [".character-card", "Portrait"], [".record-card", "Record card"],
+  [".mp-card", "Toolbox card"], [".sec-head", "Section head"],
+  [".c-label", "Section label"], [".contact-row", "Intro copy"],
   [".about-copy", "About copy"]
 ];
 function dzName(el){
@@ -5755,333 +5826,467 @@ function dzName(el){
     if(el.matches(DZ_NAMES[i][0])) return DZ_NAMES[i][1];
   return "Frame";
 }
+function layerName(el){
+  var h = el.querySelector("h2, h3, .vc-cap, dd, .contact-value");
+  var t = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+  if(t.length > 27) t = t.slice(0, 26).trim() + "…";
+  return t || dzName(el);
+}
+
+/* --- split frame text into word spans the pen can write.
+   Flex/grid text becomes one unit so layout never changes; media
+   frames, aria-hidden decoration and the letter-split trade word
+   (written as one unit) are left alone. --- */
+var displayCache = new WeakMap();
+function parentDisplay(el){
+  var d = displayCache.get(el);
+  if(d === undefined){
+    d = window.getComputedStyle(el).display;
+    displayCache.set(el, d);
+  }
+  return d;
+}
+function wrapWord(text){
+  var s = document.createElement("span");
+  s.className = "pw"; s.textContent = text;
+  return s;
+}
+function splitWords(){
+  Array.prototype.forEach.call(main.querySelectorAll(TARGETS), function(el){
+    if(el.dataset.pwSplit || el.closest(".project-page") || el.closest(".hero")) return;
+    el.dataset.pwSplit = "1";
+    if(el.matches(NO_WRITE)) return;
+    var trade = el.querySelector("#tradeWord");
+    if(trade) trade.classList.add("pw");
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = [], n;
+    while((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var text = node.nodeValue;
+      if(!text || !text.trim()) return;
+      var parent = node.parentElement;
+      if(!parent || parent.closest(".pw, [aria-hidden=\"true\"], svg, script, style," +
+          ".ghost, .mp-count, .cgpa-num, .mate-avatar, .book-spine")) return;
+      var disp = parentDisplay(parent);
+      var frag = document.createDocumentFragment();
+      if(disp.indexOf("flex") >= 0 || disp.indexOf("grid") >= 0){
+        var lead = text.match(/^\s*/)[0], trail = text.match(/\s*$/)[0];
+        if(lead) frag.appendChild(document.createTextNode(lead));
+        frag.appendChild(wrapWord(text.trim()));
+        if(trail) frag.appendChild(document.createTextNode(trail));
+      } else {
+        text.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          frag.appendChild(/^\s+$/.test(part)
+            ? document.createTextNode(part) : wrapWord(part));
+        });
+      }
+      parent.replaceChild(frag, node);
+    });
+  });
+}
 
 document.body.classList.add("pen-on");
 
-var timeline = [];   /* {s0,s1,l0,l1,write:groupIndex|-1} in scroll/length space */
-var groups = [];     /* {s0,s1,ux,uw,items:[{el,x,w,lines?}]} */
-var totalLen = 0, mainLeft = 0, mainTopPage = 0, fadeOut0 = 0, fadeOut1 = 1;
-var built = false;
+var groups = [];
+var mainLeft = 0, mainTopPage = 0, built = false;
 
 function build(){
   if(main.offsetHeight < 10 || document.body.classList.contains("detail-open")) return;
+  splitWords();
   var sy = window.scrollY, vh = window.innerHeight;
   var mr = main.getBoundingClientRect();
   mainLeft = mr.left; mainTopPage = mr.top + sy;
   var mainW = main.offsetWidth, mainH = main.offsetHeight;
 
-  /* measure every write target (project rows are JS-generated, so this
-     runs after DOMContentLoaded and re-runs on layout changes) */
   var items = [];
   Array.prototype.forEach.call(main.querySelectorAll(TARGETS), function(el){
     if(el.closest(".project-page") || el.closest(".hero")) return;
     var r = el.getBoundingClientRect();
-    if(r.width < 24 || r.height < 10){ el.style.setProperty("--ink", "1"); return; }
-    var isHead = el.tagName === "H2";
-    if(!isHead) el.classList.add("pen-write");
+    if(r.width < 24 || r.height < 10) return;
+    el.classList.add("dz-assemble");
     var it = {
-      el: el, isHead: isHead, solo: el.matches(SOLO),
-      topPage: r.top + sy, x: r.left - mr.left, y: r.top - mr.top,
-      w: r.width, h: r.height, bottom: r.bottom - mr.top, lastInk: -1
+      el: el, solo: el.matches(SOLO), name: dzName(el), layer: layerName(el),
+      topPage: r.top + sy, bottomPage: r.bottom + sy,
+      x: r.left - mr.left, y: r.top - mr.top, w: r.width, h: r.height,
+      dz: -1, boxOp: -1, words: []
     };
-    if(isHead){
-      var textW = 0;
-      it.lines = Array.prototype.map.call(el.querySelectorAll(".line-inner"), function(le){
-        var range = document.createRange();
-        range.selectNodeContents(le);
-        var w = range.getBoundingClientRect().width;
-        if(w > textW) textW = w;
-        return {el: le, ratio: clamp(w / (le.getBoundingClientRect().width || 1), 0.05, 1)};
+    if(!el.matches(NO_WRITE)){
+      Array.prototype.forEach.call(el.querySelectorAll(".pw"), function(wel){
+        var wr = wel.getBoundingClientRect();
+        if(wr.width < 2 || wr.height < 4) return;
+        it.words.push({
+          el: wel, x: wr.left - mr.left, y: wr.top - mr.top,
+          w: wr.width, h: wr.height, base: wr.top - mr.top + wr.height * 0.84,
+          chars: wel.textContent.length, lastW: -1
+        });
       });
-      it.textW = clamp(textW, 170, r.width);
-    } else if(el.matches(".sec-label, .sec-sub, .c-label, .contact-row, .big-mail")){
-      var range2 = document.createRange();
-      range2.selectNodeContents(el);
-      it.textW = clamp(range2.getBoundingClientRect().width, 120, r.width);
     }
     items.push(it);
   });
   if(!items.length) return;
   items.sort(function(a, b){ return (a.topPage - b.topPage) || (a.x - b.x); });
 
-  /* group blocks sharing a row into one sweep; tall/solo blocks alone */
+  /* group blocks sharing a row into one designed frame row */
   groups = [];
   items.forEach(function(it){
     var g = groups[groups.length - 1];
     if(g && !g.solo && !it.solo && it.h < vh * 0.55 &&
        it.topPage < g.bottomPage - 28 && g.items.length < 5){
       g.items.push(it);
-      g.bottomPage = Math.max(g.bottomPage, it.topPage + it.h);
-      g.ux = Math.min(g.ux, it.x);
-      g.ux2 = Math.max(g.ux2, it.x + it.w);
-      g.uy = Math.max(g.uy, it.bottom + 12);
+      g.bottomPage = Math.max(g.bottomPage, it.bottomPage);
     } else {
-      groups.push({
-        solo: it.solo || it.h >= vh * 0.55, items: [it],
-        topPage: it.topPage, bottomPage: it.topPage + it.h,
-        ux: it.x, ux2: it.x + (it.textW || it.w), uy: it.bottom + (it.isHead ? 20 : 12)
-      });
+      groups.push({ solo: it.solo || it.h >= vh * 0.55, items: [it],
+        topPage: it.topPage, bottomPage: it.bottomPage });
     }
   });
-
-  var marginX = Math.max(16, Math.min.apply(null, groups.map(function(g){ return g.ux; })) - 38);
-  var hero = document.querySelector(".hero");
-  var heroBottom = hero ? hero.getBoundingClientRect().bottom - mr.top : 0;
-
-  /* path segments: travel (lift flight, or ink spine down the margin on
-     long drops), write (flourish underline while the block ink-reveals),
-     travel, write, ... Ink only lands in the margin or under a block,
-     never across content. */
-  var segs = [];  /* {d, write:groupIndex|-1, ink, s0, s1} */
-  var prevEnd = {x: marginX, y: heroBottom + 34};
-  var prevS1 = null;
-
-  function liftSeg(from, to, s0, s1){
-    var dx = to.x - from.x, dy = to.y - from.y;
-    segs.push({ink: false, write: -1, s0: s0, s1: s1, d:
-      "M" + from.x.toFixed(1) + "," + from.y.toFixed(1) +
-      " C" + (from.x + dx * 0.3).toFixed(1) + "," + (from.y - 34).toFixed(1) +
-      " " + (to.x - dx * 0.3).toFixed(1) + "," + (to.y - 34 - Math.abs(dy) * 0.08).toFixed(1) +
-      " " + to.x.toFixed(1) + "," + to.y.toFixed(1)});
-  }
-  function spineSeg(from, to, s0, s1, weave){
-    var dy = to.y - from.y;
-    var weaveX = marginX + (weave % 2 ? 9 : -5);
-    var midY = from.y + dy * 0.52;
-    segs.push({ink: true, write: -1, s0: s0, s1: s1, d:
-      "M" + from.x.toFixed(1) + "," + from.y.toFixed(1) +
-      " C" + from.x.toFixed(1) + "," + (from.y + dy * 0.3).toFixed(1) +
-      " " + weaveX.toFixed(1) + "," + (midY - dy * 0.16).toFixed(1) +
-      " " + weaveX.toFixed(1) + "," + midY.toFixed(1) +
-      " C" + weaveX.toFixed(1) + "," + (midY + dy * 0.2).toFixed(1) +
-      " " + (to.x - 96).toFixed(1) + "," + (to.y - 64).toFixed(1) +
-      " " + to.x.toFixed(1) + "," + to.y.toFixed(1)});
-  }
 
   var maxScrollY = Math.max(0, document.documentElement.scrollHeight - vh);
+  var prevS1 = null;
   groups.forEach(function(g, gi){
-    var spanW = Math.max(120, g.ux2 - g.ux);
-    var head = g.items[0].isHead;
-    var dur = head ? clamp(vh * 0.26, 160, 340)
-          : clamp(56 + spanW * 0.12, 76, 300);
-    var anchor0 = g.topPage - vh * 0.92;
-    var travel = clamp(vh * 0.03, 36, 64);
-    var s0 = anchor0;
-    if(prevS1 !== null) s0 = Math.max(s0, prevS1 + travel);
-    var s1 = s0 + dur;
-    /* never leave a block unwritten once it is well into view, and
-       never schedule writing past the bottom of the page: compress
-       (even overlapping the pen's travel) rather than lag behind */
-    var lateBy = Math.min(g.topPage - vh * 0.40, maxScrollY - 8);
-    if(s1 > lateBy){ s1 = lateBy; if(s1 - s0 < 56) s0 = s1 - 56; }
-    g.s0 = s0; g.s1 = s1; g.spanW = spanW;
+    g.index = gi;
+    g.height = g.bottomPage - g.topPage;
+    g.words = [];
+    g.chars = 0;
+    g.items.forEach(function(it){
+      it.grp = g;
+      it.words.forEach(function(w){ w.item = it; g.words.push(w); g.chars += w.chars; });
+    });
+    /* writing distance: word widths + spaces + line returns, so the
+       nib moves at a steady handwriting pace through the text */
+    var dist = 0, prev = null;
+    g.words.forEach(function(w){
+      if(prev){
+        var sameLine = Math.abs(w.base - prev.base) < 7 && w.x >= prev.x;
+        var gap = sameLine
+          ? Math.max(4, w.x - (prev.x + prev.w))
+          : 52 + Math.min(70, Math.abs(w.x - (prev.x + prev.w)) * 0.07);
+        if(w.item !== prev.item) gap += 34;
+        dist += gap;
+      }
+      w.d0 = dist; dist += Math.max(10, w.w); w.d1 = dist;
+      prev = w;
+    });
+    g.totalDist = Math.max(1, dist);
+    g.designFrac = g.words.length ? 0.34 : 0.85;
 
-    var start = {x: g.ux, y: g.uy};
-    if(prevS1 === null){
-      spineSeg(prevEnd, start, s0 - clamp(vh * 0.5, 200, 620), s0, gi);
-    } else if(start.y - prevEnd.y > vh * 0.55){
-      var liftS1 = prevS1 + (s0 - prevS1) * 0.22;
-      var atMargin = {x: marginX, y: prevEnd.y + 16};
-      liftSeg(prevEnd, atMargin, prevS1, liftS1);
-      spineSeg(atMargin, start, liftS1, s0, gi);
-    } else {
-      liftSeg(prevEnd, start, prevS1, s0);
-    }
-    /* write: the flourish underline, ending in a pen flick */
-    var w = spanW, x0 = g.ux, y0 = g.uy;
-    segs.push({ink: true, write: gi, s0: s0, s1: s1, d:
-      "M" + x0.toFixed(1) + "," + y0.toFixed(1) +
-      " C" + (x0 + w * 0.3).toFixed(1) + "," + (y0 + 5).toFixed(1) +
-      " " + (x0 + w * 0.62).toFixed(1) + "," + (y0 - 4).toFixed(1) +
-      " " + (x0 + w).toFixed(1) + "," + (y0 + 2).toFixed(1) +
-      " q16,-2 20,-13"});
-    prevEnd = {x: x0 + w + 20, y: y0 - 11};
+    var designDur = clamp(170 + g.items.length * 60, 200, 400);
+    var writeDur = g.words.length
+      ? clamp(200 + g.chars * 0.55 + g.height * 0.22, 260, 820) : 70;
+    var anchor0 = g.topPage - vh * 0.96;
+    var s0 = anchor0;
+    if(prevS1 !== null) s0 = Math.max(s0, prevS1 + 26);
+    var s1 = s0 + designDur + writeDur;
+    /* finish before the frame is well into view (tall frames finish
+       as their foot arrives), never past the page bottom */
+    var lateBy = Math.min(
+      Math.max(g.topPage - vh * 0.32, g.bottomPage - vh * 0.94),
+      maxScrollY - 8);
+    if(s1 > lateBy){ s1 = lateBy; if(s1 - s0 < 170) s0 = s1 - 170; }
+    g.s0 = s0; g.s1 = s1;
     prevS1 = s1;
   });
-
-  /* sign-off: lift to the margin, ink down it, finish with a small loop */
-  var endY = Math.min(mainH - 110, prevEnd.y + vh * 0.62);
-  var endX = marginX + 14;
-  var signS1 = prevS1 + clamp(vh * 0.72, 260, 760);
-  var signLiftS1 = prevS1 + (signS1 - prevS1) * 0.2;
-  var signFrom = {x: marginX, y: prevEnd.y + 16};
-  liftSeg(prevEnd, signFrom, prevS1, signLiftS1);
-  var dyEnd = endY - signFrom.y;
-  segs.push({ink: true, write: -1, s0: signLiftS1, s1: signS1, d:
-    "M" + signFrom.x.toFixed(1) + "," + signFrom.y.toFixed(1) +
-    " C" + signFrom.x.toFixed(1) + "," + (signFrom.y + dyEnd * 0.4).toFixed(1) +
-    " " + (endX + 16).toFixed(1) + "," + (endY - dyEnd * 0.35).toFixed(1) +
-    " " + endX.toFixed(1) + "," + endY.toFixed(1) +
-    " c30,-6 38,16 22,30 c-15,13 -38,4 -36,-13 c2,-15 24,-19 34,-7"});
-
-  /* measure segments, build their ink paths + the timeline. Ink length
-     only accumulates on ink segments, so a lift flight never draws. */
-  var guideD = "", cum = 0;
-  timeline = [];
-  while(inkGroup.firstChild) inkGroup.removeChild(inkGroup.firstChild);
-  segs.forEach(function(seg){
-    var pathEl = svgEl("path", {d: seg.d, fill: "none"});
-    inkGroup.appendChild(pathEl);
-    var segLen = pathEl.getTotalLength();
-    var entry = {s0: seg.s0, s1: seg.s1, write: seg.write, ink: seg.ink,
-      segLen: segLen, l0: cum, l1: cum + (seg.ink ? segLen : 0),
-      pathEl: pathEl, glowEl: null};
-    if(seg.ink){
-      guideD += seg.d + " ";
-      var glowEl = svgEl("path", {d: seg.d, fill: "none",
-        stroke: "url(#inkTraceGrad)", "stroke-width": "11",
-        "stroke-linecap": "round", opacity: "0.16"});
-      inkGroup.insertBefore(glowEl, pathEl);
-      entry.glowEl = glowEl;
-      [glowEl, pathEl].forEach(function(p){
-        p.setAttribute("stroke-dasharray", segLen.toFixed(1));
-        p.setAttribute("stroke-dashoffset", segLen.toFixed(1));
-      });
-      pathEl.setAttribute("stroke", "url(#inkTraceGrad)");
-      pathEl.setAttribute("stroke-width", "3.2");
-      pathEl.setAttribute("stroke-linecap", "round");
-      cum += segLen;
-    } else {
-      pathEl.setAttribute("stroke", "none");
+  /* pen waiting spot for design-only frames: next text to write */
+  for(var i = groups.length - 1, nextStart = null; i >= 0; i--){
+    groups[i].penWait = nextStart;
+    if(groups[i].words.length){
+      var fw = groups[i].words[0];
+      nextStart = { x: fw.x, y: fw.base };
     }
-    timeline.push(entry);
-  });
-  totalLen = cum;
+  }
 
-  trace.setAttribute("width", mainW);
-  trace.setAttribute("height", mainH);
-  trace.setAttribute("viewBox", "0 0 " + mainW + " " + mainH);
-  grad.setAttribute("y2", mainH);
-  guide.setAttribute("d", guideD);
-
-  /* wireframe selection box per block, sized to the block */
+  /* selection frame per block */
   while(designLayer.firstChild) designLayer.removeChild(designLayer.firstChild);
   designLayer.style.width = mainW + "px";
   designLayer.style.height = mainH + "px";
   groups.forEach(function(g){
     g.items.forEach(function(it){
-      it.grp = g; it.dzOp = -1;
-      var w = Math.round(it.w), h = Math.round(it.h);
       var box = document.createElement("div");
       box.className = "dz-box";
-      box.style.left = it.x.toFixed(1) + "px";
-      box.style.top = it.y.toFixed(1) + "px";
-      box.style.width = it.w.toFixed(1) + "px";
-      box.style.height = it.h.toFixed(1) + "px";
       box.innerHTML =
         '<span class="dz-sketch"></span>' +
-        '<span class="dz-tag">' + dzName(it.el) + " \u00b7 " + w + "\u00d7" + h + "</span>" +
-        '<span class="dz-dim-x"><i>' + w + "</i></span>" +
-        '<span class="dz-dim-y"><i>' + h + "</i></span>" +
+        '<span class="dz-tag">▭ ' + it.name + "</span>" +
+        '<span class="dz-size"></span>' +
         '<span class="dz-h tl"></span><span class="dz-h tc"></span><span class="dz-h tr"></span>' +
         '<span class="dz-h ml"></span><span class="dz-h mr"></span>' +
         '<span class="dz-h bl"></span><span class="dz-h bc"></span><span class="dz-h br"></span>';
       designLayer.appendChild(box);
-      it.dz = box;
-      it.dzSketch = box.querySelector(".dz-sketch");
+      it.box = box;
+      it.boxSize = box.querySelector(".dz-size");
+      it.boxSketch = box.querySelector(".dz-sketch");
+      placeBox(it, 1);
     });
   });
-
-  var footer = document.querySelector("footer.curtain-footer");
-  var curtainH = footer ? footer.offsetHeight : vh * 0.5;
-  var maxScroll = document.documentElement.scrollHeight - vh;
-  fadeOut0 = maxScroll - curtainH * 0.8;
-  fadeOut1 = maxScroll - curtainH * 0.3;
   built = true;
 }
 
-var sSmooth = window.scrollY, rafId = null, lastLen = -1;
+/* frame geometry while the cursor drags it into place: starts
+   offset and smaller, grows to the final frame at dz = 1 */
+function boxGeom(it, dz){
+  var e = ease(clamp(dz, 0, 1));
+  var fw = it.w + 20, fh = it.h + 20;
+  return {
+    x: it.x - 10 + (1 - e) * -18, y: it.y - 10 + (1 - e) * 16,
+    w: fw * (0.66 + e * 0.34), h: fh * (0.66 + e * 0.34)
+  };
+}
+function placeBox(it, dz){
+  if(!it.box) return;
+  var b = boxGeom(it, dz);
+  it.box.style.left = b.x.toFixed(1) + "px";
+  it.box.style.top = b.y.toFixed(1) + "px";
+  it.box.style.width = b.w.toFixed(1) + "px";
+  it.box.style.height = b.h.toFixed(1) + "px";
+  var label = Math.round(b.w) + " × " + Math.round(b.h);
+  if(it.boxSize.textContent !== label) it.boxSize.textContent = label;
+  return b;
+}
+
+function setWord(w, v){
+  v = clamp(v, 0, 1);
+  if(Math.abs(v - w.lastW) < 0.004) return;
+  w.lastW = v;
+  w.el.style.setProperty("--w", v.toFixed(3));
+  w.el.classList.toggle("pw-done", v >= 0.999);
+}
+function setItemDz(it, dz){
+  dz = clamp(dz, 0, 1);
+  if(Math.abs(dz - it.dz) < 0.004) return;
+  it.dz = dz;
+  it.el.style.setProperty("--dz", dz.toFixed(3));
+}
+function setBoxOp(it, op){
+  op = clamp(op, 0, 1);
+  if(Math.abs(op - it.boxOp) < 0.008) return;
+  it.boxOp = op;
+  if(it.box){
+    it.box.style.opacity = op.toFixed(3);
+    it.box.style.visibility = op <= 0.004 ? "hidden" : "visible";
+  }
+}
+
+var sSmooth = window.scrollY, rafId = null;
 
 function render(){
   if(!built) return;
-  var s = sSmooth, vh = window.innerHeight;
-  var seg = null, q = 0;
-  for(var i = 0; i < timeline.length; i++){
-    if(s <= timeline[i].s1){ seg = timeline[i]; break; }
-  }
-  var len, qe = 0, writing = false, lifted = false;
-  if(!seg){ len = totalLen; seg = timeline[timeline.length - 1]; q = 1; qe = 1; }
-  else if(s <= seg.s0){ len = seg.l0; }
-  else {
-    q = clamp((s - seg.s0) / Math.max(1, seg.s1 - seg.s0), 0, 1);
-    writing = seg.write >= 0;
-    lifted = !seg.ink;
-    qe = writing ? q
-       : lifted ? q * q * (3 - 2 * q)
-       : q * q * (3 - 2 * q) * 0.65 + q * 0.35;
-    len = seg.l0 + (seg.l1 - seg.l0) * qe;
-  }
-  if(Math.abs(len - lastLen) > 0.05){
-    timeline.forEach(function(t){
-      if(!t.ink) return;
-      var drawn = clamp(len - t.l0, 0, t.segLen);
-      var off = (t.segLen - drawn).toFixed(1);
-      t.pathEl.setAttribute("stroke-dashoffset", off);
-      if(t.glowEl) t.glowEl.setAttribute("stroke-dashoffset", off);
-    });
-    lastLen = len;
-  }
-  var tip = seg.pathEl.getPointAtLength(clamp(qe * seg.segLen, 0, seg.segLen));
-  var tipX = tip.x + mainLeft;
-  var tipY = tip.y + mainTopPage - window.scrollY;
-  var sway = writing ? Math.sin(q * Math.PI * 7) * 2.4
-           : lifted ? Math.sin(q * Math.PI) * -7
-           : Math.sin(q * Math.PI * 2) * 2.5 - 2;
-  var lift = lifted ? -12 : 0;
-  var scale = lifted ? 1.06 : 1;
-  pen.style.transform =
-    "translate(" + (tipX - 30).toFixed(1) + "px," + (tipY - 158 + lift).toFixed(1) +
-    "px) rotate(" + sway.toFixed(2) + "deg) scale(" + scale + ")";
-  if(penGlow) penGlow.setAttribute("opacity", writing ? "1" : lifted ? "0.25" : "0.6");
+  var s = sSmooth, vh = window.innerHeight, vw = window.innerWidth;
+  var detail = document.body.classList.contains("detail-open");
 
-  var fadeIn = clamp((vh - 24 - tipY) / 130, 0, 1);
-  var fadeOut = 1 - clamp((s - fadeOut0) / Math.max(1, fadeOut1 - fadeOut0), 0, 1);
-  var op = fadeIn * fadeOut;
-  if(document.body.classList.contains("detail-open")) op = 0;
-  pen.style.opacity = op.toFixed(3);
-  dzRulerTop.style.opacity = (op * 0.95).toFixed(3);
-  dzRulerLeft.style.opacity = (op * 0.95).toFixed(3);
-  dzGuideX.style.opacity = (op * 0.8).toFixed(3);
-  dzGuideY.style.opacity = (op * 0.8).toFixed(3);
-  dzGuideX.style.transform = "translateX(" + tipX.toFixed(1) + "px)";
-  dzGuideY.style.transform = "translateY(" + tipY.toFixed(1) + "px)";
-  dzCursor.style.opacity = op.toFixed(3);
-  dzCursor.style.transform =
-    "translate(" + (tipX + 16).toFixed(1) + "px," + (tipY + 18).toFixed(1) + "px)";
+  /* locate the active frame group */
+  var gi = groups.length - 1;
+  for(var i = 0; i < groups.length; i++){
+    if(s <= groups[i].s1){ gi = i; break; }
+  }
+  var g = groups[gi];
+  var inGroup = s >= g.s0 && s <= g.s1;
+  var beforeFirst = gi === 0 && s < g.s0;
+  var afterLast = gi === groups.length - 1 && s > g.s1;
+  var q = inGroup ? clamp((s - g.s0) / Math.max(1, g.s1 - g.s0), 0, 1)
+        : (s > g.s1 ? 1 : 0);
+  var designQ = clamp(q / g.designFrac, 0, 1);
+  var writeQ = clamp((q - g.designFrac) / (1 - g.designFrac), 0, 1);
 
-  /* ink reveal, synced to the nib: each block's frontier is exactly
-     where the tip has reached across its row */
-  groups.forEach(function(g){
-    var gq = clamp((s - g.s0) / Math.max(1, g.s1 - g.s0), 0, 1);
-    /* wireframe first: the selection box sketches in ahead of the
-       pen, holds while colour/content fill, then handles release.
-       At gq = 1 (incl. any fast jump past it) it is fully gone. */
-    var pre = clamp((s - (g.s0 - vh * 0.5)) / (vh * 0.5), 0, 1);
-    var dzOp = gq >= 1 ? 0
-      : Math.min(1, pre * 1.25) * (gq > 0.8 ? 1 - (gq - 0.8) / 0.2 : 1);
-    g.items.forEach(function(it){
-      if(!it.dz || Math.abs(dzOp - it.dzOp) < 0.008) return;
-      it.dzOp = dzOp;
-      it.dz.style.opacity = dzOp.toFixed(3);
-      it.dz.style.visibility = dzOp <= 0.004 ? "hidden" : "visible";
-      if(it.dzSketch) it.dzSketch.style.opacity = ((1 - gq) * 0.92).toFixed(3);
-    });
-    var frontier = g.ux + gq * g.spanW;
-    g.items.forEach(function(it){
-      if(it.isHead){
-        it.lines.forEach(function(li, li2){
-          var lq = clamp((gq - li2 * 0.06) / 0.94, 0, 1);
-          li.el.style.setProperty("--ink", (lq * li.ratio + (lq >= 1 ? 0.08 : 0)).toFixed(4));
-        });
-      } else {
-        var iq = clamp((frontier - it.x) / Math.max(1, it.w), 0, 1);
-        if(Math.abs(iq - it.lastInk) > 0.001){
-          it.lastInk = iq;
-          it.el.style.setProperty("--ink", iq.toFixed(4));
-        }
+  /* every group: assemble + word state from scroll position alone,
+     so scrubbing backwards un-designs and un-writes, and a fast
+     jump lands on the finished page */
+  groups.forEach(function(gr, idx){
+    var gq = clamp((s - gr.s0) / Math.max(1, gr.s1 - gr.s0), 0, 1);
+    var gd = clamp(gq / gr.designFrac, 0, 1);
+    var gw = clamp((gq - gr.designFrac) / (1 - gr.designFrac), 0, 1);
+    var n = gr.items.length;
+    gr.items.forEach(function(it, ii){
+      var sub = clamp(gd * n - ii, 0, 1);
+      setItemDz(it, sub);
+      var op = 0;
+      if(idx === gi && (inGroup || beforeFirst)){
+        op = beforeFirst ? clamp((s - (gr.s0 - vh * 0.45)) / (vh * 0.45), 0, 1) * 0.4
+          : (sub <= 0 ? 0.35 : 1);
+        if(inGroup) placeBox(it, sub);
+        if(it.boxSketch) it.boxSketch.style.opacity = ((1 - sub) * 0.85).toFixed(3);
+      } else if(idx === gi - 1 && s > gr.s1){
+        op = clamp(1 - (s - gr.s1) / 150, 0, 1);
+        placeBox(it, 1);
       }
+      setBoxOp(it, detail ? 0 : op);
     });
+    if(gr.words.length){
+      var dist = gw * gr.totalDist;
+      gr.words.forEach(function(w){
+        setWord(w, (dist - w.d0) / Math.max(1, w.d1 - w.d0));
+      });
+    }
   });
+
+  /* --- designer cursor: drags each frame corner, then holds the
+     selection while the pen writes --- */
+  var cur = null, snapItem = null, snapQ = 0, spaceItem = null, spaceSub = 0;
+  var first = g.items[0], last = g.items[g.items.length - 1];
+  if(beforeFirst){
+    var b0 = boxGeom(first, 0);
+    cur = { x: b0.x + b0.w, y: b0.y + b0.h };
+  } else if(inGroup && designQ < 1){
+    var n2 = g.items.length;
+    var ii2 = Math.min(n2 - 1, Math.floor(designQ * n2));
+    var sub2 = clamp(designQ * n2 - ii2, 0, 1);
+    var it2 = g.items[ii2];
+    var drag = clamp((sub2 - 0.16) / 0.84, 0, 1);
+    var bg = boxGeom(it2, drag);
+    var corner = { x: bg.x + bg.w, y: bg.y + bg.h };
+    if(sub2 < 0.16){
+      var from = ii2 === 0
+        ? (gi > 0
+            ? { x: groups[gi - 1].items[groups[gi - 1].items.length - 1].x +
+                   groups[gi - 1].items[groups[gi - 1].items.length - 1].w,
+                y: groups[gi - 1].items[groups[gi - 1].items.length - 1].y +
+                   groups[gi - 1].items[groups[gi - 1].items.length - 1].h }
+            : { x: corner.x - 160, y: corner.y - 120 })
+        : { x: g.items[ii2 - 1].x + g.items[ii2 - 1].w,
+            y: g.items[ii2 - 1].y + g.items[ii2 - 1].h };
+      var te = ease(sub2 / 0.16);
+      cur = { x: lerp(from.x, corner.x, te), y: lerp(from.y, corner.y, te) };
+    } else {
+      cur = corner;
+      snapItem = it2; spaceItem = it2; spaceSub = sub2;
+      snapQ = clamp((drag - 0.8) / 0.2, 0, 1);
+    }
+  } else {
+    cur = { x: last.x + last.w + 10, y: last.y + last.h + 10 };
+  }
+
+  /* --- pen: hovers at the first word while the frame is designed,
+     then writes along the text lines at the nib --- */
+  var penPos = null, writing = false, lifted = true;
+  if(g.words.length){
+    var fw = g.words[0], lw = g.words[g.words.length - 1];
+    if(writeQ <= 0){
+      var prevEnd = null;
+      if(gi > 0 && groups[gi - 1].words.length){
+        var pw2 = groups[gi - 1].words[groups[gi - 1].words.length - 1];
+        prevEnd = { x: pw2.x + pw2.w, y: pw2.base };
+      }
+      var hover = { x: fw.x - 4, y: fw.base - 12 };
+      if(prevEnd && inGroup){
+        var he = ease(clamp(designQ * 1.15, 0, 1));
+        penPos = { x: lerp(prevEnd.x, hover.x, he),
+                   y: lerp(prevEnd.y, hover.y, he) - Math.sin(he * Math.PI) * 46 };
+      } else penPos = hover;
+    } else if(writeQ >= 1){
+      penPos = { x: lw.x + lw.w, y: lw.base };
+      lifted = false;
+    } else {
+      writing = true; lifted = false;
+      var dist2 = writeQ * g.totalDist;
+      var wIdx = 0;
+      while(wIdx < g.words.length - 1 && dist2 > g.words[wIdx].d1) wIdx++;
+      var w = g.words[wIdx];
+      if(dist2 < w.d0 && wIdx > 0){
+        /* carriage return: lift, arc back to the next line start */
+        var pv = g.words[wIdx - 1];
+        var rt = clamp((dist2 - pv.d1) / Math.max(1, w.d0 - pv.d1), 0, 1);
+        var re = ease(rt);
+        penPos = { x: lerp(pv.x + pv.w, w.x, re),
+                   y: lerp(pv.base, w.base, re) - Math.sin(rt * Math.PI) * 30 };
+        lifted = rt > 0.08 && rt < 0.92;
+        writing = !lifted;
+      } else {
+        var within = clamp((dist2 - w.d0) / Math.max(1, w.d1 - w.d0), 0, 1);
+        penPos = { x: w.x + within * w.w,
+                   y: w.base + Math.sin(dist2 / 16) * 1.6 };
+      }
+    }
+  } else if(g.penWait){
+    penPos = { x: g.penWait.x - 4, y: g.penWait.y - 12 };
+  } else if(gi > 0 && groups[gi - 1].words.length){
+    var pw3 = groups[gi - 1].words[groups[gi - 1].words.length - 1];
+    penPos = { x: pw3.x + pw3.w + 30, y: pw3.base - 40 };
+  }
+
+  /* actor visibility: fade in with the first frame, out after the
+     last, and whenever an actor is off-screen */
+  var fadeIn = clamp((s - (groups[0].s0 - vh * 0.55)) / (vh * 0.4), 0, 1);
+  var fadeOut = afterLast
+    ? clamp(1 - (s - g.s1) / 240, 0, 1) : 1;
+  var actorOp = detail ? 0 : fadeIn * fadeOut;
+
+  function screenY(p){ return p.y + mainTopPage - window.scrollY; }
+  function visOp(p){
+    if(!p) return 0;
+    var y = screenY(p), x = p.x + mainLeft;
+    return actorOp *
+      clamp((y + 150) / 130, 0, 1) * clamp((vh + 60 - y) / 130, 0, 1) *
+      clamp((x + 190) / 150, 0, 1) * clamp((vw + 40 - x) / 120, 0, 1);
+  }
+
+  if(penPos){
+    var px = penPos.x + mainLeft, py = screenY(penPos);
+    var sway = writing ? Math.sin(writeQ * Math.PI * 9) * 2.2
+             : Math.sin(s / 140) * 2.4;
+    pen.style.transform =
+      "translate(" + (px - 30).toFixed(1) + "px," + (py - 158).toFixed(1) +
+      "px) rotate(" + sway.toFixed(2) + "deg) scale(" + (lifted ? 0.9 : 0.84) + ")";
+    pen.style.opacity = visOp(penPos).toFixed(3);
+    if(penGlow) penGlow.setAttribute("opacity", writing ? "1" : "0.3");
+  } else pen.style.opacity = "0";
+
+  if(cur){
+    var cx = cur.x + mainLeft, cy = screenY(cur);
+    dzCursor.classList.toggle("dz-flip", cx > vw - 175);
+    dzCursor.style.transform =
+      "translate(" + (cx - 4).toFixed(1) + "px," + (cy - 2).toFixed(1) + "px)";
+    dzCursor.style.opacity = visOp(cur).toFixed(3);
+  } else dzCursor.style.opacity = "0";
+
+  var chromeOp = actorOp * (inGroup ? 1 : 0.55);
+  dzRulerTop.style.opacity = (chromeOp * 0.95).toFixed(3);
+  dzRulerLeft.style.opacity = (chromeOp * 0.95).toFixed(3);
+
+  /* smart guides snap to the frame edges at the end of the drag */
+  if(snapItem && snapQ > 0 && !detail){
+    var gx = snapItem.x + mainLeft, gy = screenY({ y: snapItem.y });
+    dzGuideX.style.transform = "translateX(" + gx.toFixed(1) + "px)";
+    dzGuideY.style.transform = "translateY(" + gy.toFixed(1) + "px)";
+    dzGuideX.style.opacity = (snapQ * actorOp * 0.9).toFixed(3);
+    dzGuideY.style.opacity = (snapQ * actorOp * 0.9).toFixed(3);
+  } else {
+    dzGuideX.style.opacity = "0"; dzGuideY.style.opacity = "0";
+  }
+
+  /* red spacing measurement to the previous frame */
+  var spaceShown = false;
+  if(spaceItem && !detail && spaceSub > 0.2 && spaceSub < 0.98){
+    var prevItem = null;
+    var idxInGroup = g.items.indexOf(spaceItem);
+    if(idxInGroup > 0) prevItem = g.items[idxInGroup - 1];
+    else if(gi > 0) prevItem = groups[gi - 1].items[groups[gi - 1].items.length - 1];
+    if(prevItem){
+      var horiz = spaceItem.x > prevItem.x + prevItem.w - 4 &&
+        Math.abs(spaceItem.y - prevItem.y) < Math.min(spaceItem.h, prevItem.h);
+      var gapPx, lx, ly, lw2, lh2;
+      if(horiz){
+        gapPx = spaceItem.x - (prevItem.x + prevItem.w);
+        lx = prevItem.x + prevItem.w + mainLeft;
+        ly = screenY({ y: spaceItem.y + 26 });
+        lw2 = gapPx; lh2 = 1.5;
+      } else if(spaceItem.y > prevItem.y + prevItem.h - 4){
+        gapPx = spaceItem.y - (prevItem.y + prevItem.h);
+        lx = spaceItem.x + 30 + mainLeft;
+        ly = screenY({ y: prevItem.y + prevItem.h });
+        lw2 = 1.5; lh2 = gapPx;
+      }
+      if(gapPx > 7 && gapPx < 260){
+        dzSpaceLine.style.left = lx.toFixed(1) + "px";
+        dzSpaceLine.style.top = ly.toFixed(1) + "px";
+        dzSpaceLine.style.width = Math.max(1.5, lw2).toFixed(1) + "px";
+        dzSpaceLine.style.height = Math.max(1.5, lh2).toFixed(1) + "px";
+        dzSpaceLabel.style.left = (lx + lw2 / 2).toFixed(1) + "px";
+        dzSpaceLabel.style.top = (ly + lh2 / 2).toFixed(1) + "px";
+        dzSpaceLabel.textContent = Math.round(gapPx);
+        dzSpace.style.opacity = (actorOp * 0.95).toFixed(3);
+        spaceShown = true;
+      }
+    }
+  }
+  if(!spaceShown) dzSpace.style.opacity = "0";
 }
 
 function loop(){
@@ -6094,31 +6299,34 @@ function loop(){
 }
 function kick(){ if(rafId === null) rafId = requestAnimationFrame(loop); }
 
+function teardown(){
+  document.body.classList.remove("pen-on");
+  Array.prototype.forEach.call(document.querySelectorAll(".pw"), function(el){
+    el.classList.add("pw-done"); el.style.removeProperty("--w");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".dz-assemble"), function(el){
+    el.classList.remove("dz-assemble"); el.style.removeProperty("--dz");
+  });
+  [pen, designLayer, dzRulerTop, dzRulerLeft, dzGuideX, dzGuideY,
+   dzSpace, dzCursor].forEach(function(d){ d.style.display = "none"; });
+}
+
 var rebuildTimer = null;
 function scheduleBuild(){
   clearTimeout(rebuildTimer);
-  rebuildTimer = setTimeout(function(){ build(); lastLen = -1; kick(); }, 140);
+  rebuildTimer = setTimeout(function(){
+    try { build(); } catch(e){ teardown(); return; }
+    kick();
+  }, 140);
 }
-
-/* first build waits for DOMContentLoaded so the JS-generated project
-   rows exist; if anything goes wrong, unmask everything (plain page) */
-function firstBuild(){ build(); lastLen = -1; sSmooth = window.scrollY; render(); kick(); }
+function firstBuild(){
+  try { build(); } catch(e){ teardown(); return; }
+  sSmooth = window.scrollY; render(); kick();
+}
 if(document.readyState === "loading")
   document.addEventListener("DOMContentLoaded", firstBuild);
 else firstBuild();
-setTimeout(function(){
-  if(!built){
-    document.body.classList.remove("pen-on");
-    Array.prototype.forEach.call(document.querySelectorAll(".pen-write"), function(el){
-      el.classList.remove("pen-write"); el.style.removeProperty("--ink");
-    });
-    pen.style.display = "none"; trace.style.display = "none";
-    designLayer.style.display = "none";
-    [dzRulerTop, dzRulerLeft, dzGuideX, dzGuideY, dzCursor].forEach(function(d){
-      d.style.display = "none";
-    });
-  }
-}, 4000);
+setTimeout(function(){ if(!built) teardown(); }, 5000);
 window.addEventListener("scroll", kick, {passive: true});
 window.addEventListener("resize", scheduleBuild);
 window.addEventListener("load", scheduleBuild);
