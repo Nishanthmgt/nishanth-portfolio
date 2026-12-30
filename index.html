@@ -4537,6 +4537,61 @@ body.detail-open .project-page{display:block}
   .mate-role{text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.mate-link{transition:none}}
+
+/* ===== v40: prototypes as a testimonials wall + five team mates =====
+   Each build "speaks" in a quote card: photo/video on top, serif quote,
+   then an author row (build-photo avatar, build name, role line) — the
+   classic testimonial layout, in the same amber-cream system. Masonry
+   columns + varied photo crops give the wall its staggered rhythm. */
+.proto-grid{display:block;columns:3;column-gap:clamp(16px,2vw,26px)}
+.proto-card,.proto-video{break-inside:avoid;-webkit-column-break-inside:avoid;
+  margin:0 0 clamp(16px,2vw,26px);position:relative;
+  background:linear-gradient(170deg,#FFFDF6,#FFF2D9 85%);
+  border:1px solid rgba(180,95,6,.34);border-radius:26px;
+  padding:14px 14px 22px;box-shadow:0 22px 50px rgba(180,95,6,.15)}
+.proto-video .rv-frame{border-radius:16px}
+.proto-card .real-photo-btn{border-radius:16px}
+.proto-card.tall .real-photo-btn{aspect-ratio:4/5}
+.proto-card.wide .real-photo-btn{aspect-ratio:16/10}
+.proto-card figcaption,.proto-video figcaption{display:block;padding:20px 10px 0;margin:0}
+.proto-card figcaption .testi-mark,.proto-video figcaption .testi-mark{display:block;font-family:'Newsreader',Georgia,serif;font-weight:700;
+  font-size:3.2rem;line-height:.55;color:#E8890C;margin:2px 0 14px}
+.testi-quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;
+  font-size:1.22rem;line-height:1.5;color:#33200C;margin:0 0 20px}
+.testi-author{display:flex;align-items:center;gap:14px;
+  border-top:1px solid rgba(180,95,6,.28);padding-top:16px}
+.testi-avatar{flex:none;width:50px;height:50px;border-radius:50%;overflow:hidden;
+  border:2px solid #FFC76B;outline:1px solid rgba(180,95,6,.45);outline-offset:2px;
+  background:#FFF2D9}
+.testi-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.testi-who{min-width:0}
+.testi-who b{display:block;font-family:var(--disp);font-weight:700;font-size:1.02rem;
+  letter-spacing:-.01em;color:#33200C;line-height:1.25}
+.proto-card figcaption .testi-who span,.proto-video figcaption .testi-who span{display:block;font-family:var(--mono);font-size:.64rem;font-weight:700;
+  letter-spacing:.15em;color:#A85A00;margin-top:4px;line-height:1.5}
+
+/* --- five team mates: 3 + 2 centred, cards stacked & centred --- */
+.mate-grid{grid-template-columns:repeat(6,1fr)}
+.mate-card{grid-column:span 2;flex-direction:column;text-align:center;align-items:center;
+  padding:clamp(26px,3vw,38px) clamp(20px,2.4vw,30px)}
+.mate-card:nth-child(4){grid-column:2/span 2}
+.mate-card:nth-child(5){grid-column:4/span 2}
+.mate-avatar{width:118px;height:118px}
+.mate-mono{font-size:2.55rem;letter-spacing:.03em}
+.mate-body{display:flex;flex-direction:column;align-items:center}
+.mate-body h3{font-size:clamp(1.4rem,2vw,1.7rem)}
+@media(max-width:1020px){
+  .proto-grid{columns:2}
+  .mate-grid{grid-template-columns:repeat(4,1fr)}
+  .mate-card{grid-column:span 2}
+  .mate-card:nth-child(4){grid-column:span 2}
+  .mate-card:nth-child(5){grid-column:2/span 2}
+}
+@media(max-width:640px){
+  .proto-grid{columns:1}
+  .mate-grid{grid-template-columns:1fr}
+  .mate-card,.mate-card:nth-child(4),.mate-card:nth-child(5){grid-column:auto}
+}
 </style>
 </head>
 <body class="no-gsap">
@@ -5146,27 +5201,28 @@ body.detail-open .project-page{display:block}
       <span class="line"><span class="line-inner sec-line">Built on</span></span>
       <span class="line"><span class="line-inner sec-line">the <span class="acc">bench.</span></span></span>
     </h2>
-    <p class="sec-sub rv">Real hardware, photographed as it was built — breadboards, perfboards
-       and the robot in motion. Tap any photo to enlarge it.</p>
+    <p class="sec-sub rv">Every build gets its say — real hardware, photographed as it was
+       built, from breadboards to the robot in motion. Tap any photo to enlarge it.</p>
   </div>
 
-  <figure class="real-video proto-video rv">
-    <div class="rv-frame">
-      <video controls playsinline preload="metadata" width="854" height="482"
-             poster="assets/a684007b9ac.jpg"
-             aria-label="Line follower robot working run video">
-        <source src="assets/a6f6e23c5ff.mp4" type="video/mp4">
-        Your browser can't play this video — the poster frame above shows the robot.
-      </video>
-    </div>
-    <figcaption><span class="vc-tag">WORKING DEMO</span>
-      <span class="vc-cap">Line follower robot — working run</span>
-      <span class="vc-note">The custom-chassis robot following the line on its IR sensor array.</span>
-    </figcaption>
-  </figure>
-
   <div class="proto-grid">
-    <figure class="proto-card rv">
+    <figure class="real-video proto-video rv">
+      <div class="rv-frame">
+        <video controls playsinline preload="metadata" width="854" height="482"
+               poster="assets/a684007b9ac.jpg"
+               aria-label="Line follower robot working run video">
+          <source src="assets/a6f6e23c5ff.mp4" type="video/mp4">
+          Your browser can't play this video — the poster frame above shows the robot.
+        </video>
+      </div>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">Put me on the line and I follow it &mdash; my IR sensor array
+           reads the track as I run.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a684007b9ac.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="testi-who"><b>Line follower robot</b><span>WORKING DEMO &middot; ON THE TRACK</span></span></div>
+      </figcaption>
+    </figure>
+
+    <figure class="proto-card tall rv">
       <button type="button" class="real-photo-btn" style="--pos:50% 42%"
         data-lightbox-src="assets/ac2bf2f53f9.jpg"
         data-lightbox-alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables"
@@ -5175,28 +5231,12 @@ body.detail-open .project-page{display:block}
         <img src="assets/ac2bf2f53f9.jpg" width="720" height="1600" loading="lazy"
              alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables">
       </button>
-      <figcaption><span class="proto-tag">BREADBOARD BUILD</span>
-        <b>ESP32 + GPS prototype</b>
-        <span>ESP32 with GPS module, OLED display, MPU6050 and DHT sensor, wired up on breadboards.</span>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">GPS, an OLED display, MPU6050 and a DHT sensor &mdash; all wired up and talking on breadboards.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/ac2bf2f53f9.jpg" alt="" loading="lazy" style="object-position:50% 42%"></span><span class="testi-who"><b>ESP32 + GPS prototype</b><span>BREADBOARD BUILD</span></span></div>
       </figcaption>
     </figure>
-
-    <figure class="proto-card rv">
-      <button type="button" class="real-photo-btn" style="--pos:50% 30%"
-        data-lightbox-src="assets/a08f9187604.jpg"
-        data-lightbox-alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer"
-        data-lightbox-caption="Raspberry Pi 5 bench setup — Pi 5 with ESP32/Arduino breadboards, sensors and buzzer."
-        aria-label="Enlarge photo: Raspberry Pi 5 bench setup">
-        <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy"
-             alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
-      </button>
-      <figcaption><span class="proto-tag">BENCH SETUP</span>
-        <b>Raspberry Pi 5 test bench</b>
-        <span>Pi 5 alongside ESP32 and Arduino breadboards, PIR and gas sensors, and a buzzer.</span>
-      </figcaption>
-    </figure>
-
-    <figure class="proto-card rv">
+    <figure class="proto-card wide rv">
       <button type="button" class="real-photo-btn" style="--pos:50% 45%"
         data-lightbox-src="assets/a0c7bb6111c.jpg"
         data-lightbox-alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons"
@@ -5205,28 +5245,12 @@ body.detail-open .project-page{display:block}
         <img src="assets/a0c7bb6111c.jpg" width="1600" height="720" loading="lazy"
              alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons">
       </button>
-      <figcaption><span class="proto-tag">PERFBOARD PROTOTYPE</span>
-        <b>ESP32 + TFT display board</b>
-        <span>Hand-built perfboard prototype: ESP32, TFT display, GPS, MPU6050 and a relay module.</span>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">ESP32, TFT display, GPS, MPU6050 and a relay module &mdash; hand-built onto one perfboard.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a0c7bb6111c.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span><span class="testi-who"><b>ESP32 + TFT display board</b><span>PERFBOARD PROTOTYPE</span></span></div>
       </figcaption>
     </figure>
-
-    <figure class="proto-card rv">
-      <button type="button" class="real-photo-btn" style="--pos:50% 45%"
-        data-lightbox-src="assets/ae4e9d7c596.jpg"
-        data-lightbox-alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand"
-        data-lightbox-caption="IR sensor array — eight hand-soldered sensors on perfboard for line detection."
-        aria-label="Enlarge photo: IR sensor array on perfboard">
-        <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy"
-             alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
-      </button>
-      <figcaption><span class="proto-tag">SENSOR BOARD</span>
-        <b>IR sensor array</b>
-        <span>Eight IR sensors hand-soldered on perfboard — the line follower's eyes.</span>
-      </figcaption>
-    </figure>
-
-    <figure class="proto-card rv">
+    <figure class="proto-card  rv">
       <button type="button" class="real-photo-btn" style="--pos:50% 50%"
         data-lightbox-src="assets/a3b3ec1426d.jpg"
         data-lightbox-alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack"
@@ -5235,13 +5259,40 @@ body.detail-open .project-page{display:block}
         <img src="assets/a3b3ec1426d.jpg" width="1600" height="720" loading="lazy"
              alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack">
       </button>
-      <figcaption><span class="proto-tag">WORKING ROBOT</span>
-        <b>Line follower robot</b>
-        <span>Custom chassis with ESP32 controller, motor driver and a three-cell battery pack.</span>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">Custom chassis, ESP32 controller, motor driver and a three-cell battery pack &mdash; ready to run.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a3b3ec1426d.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="testi-who"><b>Line follower robot</b><span>WORKING ROBOT</span></span></div>
       </figcaption>
     </figure>
-
-    <figure class="proto-card rv">
+    <figure class="proto-card tall rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 30%"
+        data-lightbox-src="assets/a08f9187604.jpg"
+        data-lightbox-alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer"
+        data-lightbox-caption="Raspberry Pi 5 bench setup — Pi 5 with ESP32/Arduino breadboards, sensors and buzzer."
+        aria-label="Enlarge photo: Raspberry Pi 5 bench setup">
+        <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy"
+             alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
+      </button>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">I run the bench alongside ESP32 and Arduino boards, PIR and gas sensors, and a buzzer.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a08f9187604.jpg" alt="" loading="lazy" style="object-position:50% 30%"></span><span class="testi-who"><b>Raspberry Pi 5 test bench</b><span>BENCH SETUP</span></span></div>
+      </figcaption>
+    </figure>
+    <figure class="proto-card wide rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 45%"
+        data-lightbox-src="assets/ae4e9d7c596.jpg"
+        data-lightbox-alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand"
+        data-lightbox-caption="IR sensor array — eight hand-soldered sensors on perfboard for line detection."
+        aria-label="Enlarge photo: IR sensor array on perfboard">
+        <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy"
+             alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
+      </button>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">Eight of us, hand-soldered in a row &mdash; we are the line follower&rsquo;s eyes.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/ae4e9d7c596.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span><span class="testi-who"><b>IR sensor array</b><span>SENSOR BOARD</span></span></div>
+      </figcaption>
+    </figure>
+    <figure class="proto-card wide rv">
       <button type="button" class="real-photo-btn" style="--pos:50% 50%"
         data-lightbox-src="assets/a200276fde1.jpg"
         data-lightbox-alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel"
@@ -5250,9 +5301,9 @@ body.detail-open .project-page{display:block}
         <img src="assets/a200276fde1.jpg" width="1600" height="720" loading="lazy"
              alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel">
       </button>
-      <figcaption><span class="proto-tag">WORKING ROBOT</span>
-        <b>Line follower — front detail</b>
-        <span>The front IR sensor mount and drive wheel, from the other side.</span>
+      <figcaption><span class="testi-mark" aria-hidden="true">&ldquo;</span>
+        <p class="testi-quote">My IR sensors ride up front, watching the line before the wheels ever reach it.</p>
+        <div class="testi-author"><span class="testi-avatar" aria-hidden="true"><img src="assets/a200276fde1.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="testi-who"><b>Line follower &mdash; front detail</b><span>WORKING ROBOT</span></span></div>
       </figcaption>
     </figure>
   </div>
@@ -5361,6 +5412,47 @@ body.detail-open .project-page{display:block}
           Connect on LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
     </article>
+    <article class="mate-card rv">
+      <div class="mate-avatar" aria-hidden="true"><span class="mate-mono">ED</span></div>
+      <div class="mate-body">
+        <p class="mate-role">TEAM MATE</p>
+        <h3>Elavel D S</h3>
+        <p class="mate-note">Builds with the team across hackathons, workshops and
+           project development.</p>
+        <a class="mate-link" href="https://www.linkedin.com/in/elavel-d-s-116446289"
+           target="_blank" rel="noopener" aria-label="Elavel D S on LinkedIn (opens in a new tab)">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+          Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="mate-card rv">
+      <div class="mate-avatar" aria-hidden="true"><span class="mate-mono">SS</span></div>
+      <div class="mate-body">
+        <p class="mate-role">TEAM MATE</p>
+        <h3>Suruthi S</h3>
+        <p class="mate-note">Builds with the team across hackathons, workshops and
+           project development.</p>
+        <a class="mate-link" href="https://www.linkedin.com/in/suruthi-s-7537672a3"
+           target="_blank" rel="noopener" aria-label="Suruthi S on LinkedIn (opens in a new tab)">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+          Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="mate-card rv">
+      <div class="mate-avatar" aria-hidden="true"><span class="mate-mono">PD</span></div>
+      <div class="mate-body">
+        <p class="mate-role">TEAM MATE</p>
+        <h3>Priya Dharshini K</h3>
+        <p class="mate-note">Builds with the team across hackathons, workshops and
+           project development.</p>
+        <a class="mate-link" href="https://www.linkedin.com/in/priya-dharshini-k-2b176a2a3"
+           target="_blank" rel="noopener" aria-label="Priya Dharshini K on LinkedIn (opens in a new tab)">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+          Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
   </div>
 </div></section>
 </main>
@@ -5387,7 +5479,7 @@ body.detail-open .project-page{display:block}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v39</span>
+    <span class="build-tag">BUILD v40</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
