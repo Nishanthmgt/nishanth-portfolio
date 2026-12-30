@@ -5707,7 +5707,7 @@ body.detail-open #dzSpace{display:none!important}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v43</span>
+    <span class="build-tag">BUILD v44</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -6955,6 +6955,11 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var DETAILS = [
   {slug:"guardian-ai",
    overview:"My flagship build from the SASTRA–Keysight Centre of Excellence internship: a rider-safety system that watches the road from the bike itself — camera, GPS and rule-based Edge AI on a Raspberry Pi 5, reporting to a companion app.",
+   explanationVideo:{src:"assets/aecea3fa1a0.mp4",
+     poster:"assets/a08db775998.jpg",
+     tag:"EXPLANATION VIDEO · 0:32",
+     caption:"Guardian AI — explanation video",
+     label:"Guardian AI — explanation video"},
    features:[
      ["Rider detection","Detects the person on the bike, helmet use, phone-use and drowsiness cues from the camera feed."],
      ["One camera, many modules","A Camera Manager serves one shared frame buffer to multiple modules from a single camera handle — no device-busy conflicts."],
@@ -7097,6 +7102,20 @@ function renderProject(i){
     '<h2 class="pp-title" id="ppTitle">' + esc(title) + '</h2>' +
     '<p class="pp-overview">' + esc(d.overview) + '</p>' +
 
+    (d.explanationVideo
+      ? '<section class="pp-sec pp-explanation"><h3>Explanation video</h3>' +
+          '<figure class="real-video"><div class="rv-frame">' +
+            '<video controls playsinline preload="metadata" width="1280" height="720"' +
+              ' poster="' + esc(d.explanationVideo.poster) + '" aria-label="' + esc(d.explanationVideo.label) + '">' +
+              '<source src="' + esc(d.explanationVideo.src) + '" type="video/mp4">' +
+              'Your browser can\'t play this video — the poster frame above shows the system.' +
+            '</video></div>' +
+            '<figcaption><span class="vc-tag">' + esc(d.explanationVideo.tag) + '</span>' +
+              '<span class="vc-cap">' + esc(d.explanationVideo.caption) + '</span></figcaption>' +
+          '</figure>' +
+        '</section>'
+      : '') +
+
     '<section class="pp-sec"><h3><span class="pp-num">01</span>The problem &amp; the build</h3>' +
       '<div class="pp-two">' +
         '<div class="pp-card"><h4>The problem</h4><p>' + esc(problem) + '</p></div>' +
@@ -7126,8 +7145,8 @@ function renderProject(i){
       }).join("") +
     '</div></section>' +
 
-    '<section class="pp-sec"><h3><span class="pp-num">05</span>Video &amp; photos</h3>' +
-      (d.video
+    '<section class="pp-sec"><h3><span class="pp-num">05</span>' + (d.explanationVideo ? 'Photos' : 'Video &amp; photos') + '</h3>' +
+      (d.explanationVideo ? '' : d.video
         ? '<figure class="real-video"><div class="rv-frame">' +
             '<video controls playsinline preload="metadata" width="848" height="478"' +
               ' poster="' + esc(d.video.poster) + '" aria-label="' + esc(d.video.label) + '">' +
