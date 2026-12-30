@@ -4462,6 +4462,81 @@ body.detail-open .project-page{display:block}
   .book-viewport .proj{transition:none}
   .book-viewport .book-ribbon{transition:none}
 }
+
+/* ===== v39: phone removed; Prototype & Working Projects + Team Mates =====
+   Same amber-cream system. Contact cards drop to three across now the
+   phone card is gone. New sections join the pen-writing targets. */
+.contact-cards{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1020px){.contact-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.contact-cards{grid-template-columns:1fr 1fr}}
+
+/* --- prototype & working projects --- */
+.proto-video{margin:0 0 clamp(26px,3.4vw,42px)}
+.proto-video .vc-tag{color:#A85A00}
+.proto-video .vc-cap{color:#33200C}
+.proto-video .vc-note{color:#66431F}
+.proto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.proto-card{margin:0;background:linear-gradient(165deg,#FFF9ED,#FFF2D9 80%);
+  border:1px solid rgba(180,95,6,.32);border-radius:22px;padding:12px 12px 18px;
+  box-shadow:0 20px 48px rgba(180,95,6,.14)}
+.proto-card .real-photo-btn{aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(180,95,6,.28)}
+.proto-card .real-photo-btn img{object-position:var(--pos,50% 50%)}
+.proto-card figcaption{padding:16px 8px 0}
+.proto-card figcaption b{display:block;font-family:var(--disp);font-weight:700;
+  font-size:1.08rem;letter-spacing:-.01em;color:#33200C;margin-bottom:6px}
+.proto-card figcaption span{display:block;color:#66431F;font-size:.94rem;line-height:1.6}
+.proto-tag{display:inline-block;font-family:var(--mono);font-size:.66rem;font-weight:700;
+  letter-spacing:.16em;color:#8A4B00;background:rgba(255,199,107,.5);
+  border:1px solid rgba(180,95,6,.4);border-radius:99px;padding:4px 11px;margin-bottom:10px}
+
+/* --- team mates (last section, above the curtain footer) --- */
+#team{padding-bottom:clamp(96px,11vw,150px)}
+.team-photos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px);
+  margin-bottom:clamp(26px,3.4vw,42px)}
+.team-photo{margin:0}
+.team-photo .real-photo-btn{aspect-ratio:16/10;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(180,95,6,.34);box-shadow:0 24px 56px rgba(180,95,6,.2)}
+.team-photo .real-photo-btn img{object-position:var(--pos,50% 50%)}
+.team-photo figcaption{margin-top:14px;font-family:var(--mono);font-size:.74rem;
+  letter-spacing:.08em;color:#8A5F2E;text-align:center}
+.mate-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px)}
+.mate-card{display:flex;gap:24px;align-items:center;
+  background:linear-gradient(160deg,#FFF9ED,#FFE4B3 130%);
+  border:1px solid rgba(180,95,6,.34);border-radius:26px;
+  padding:clamp(24px,3vw,36px);box-shadow:0 24px 56px rgba(180,95,6,.16)}
+.mate-avatar{flex:none;width:132px;height:132px;border-radius:50%;overflow:hidden;
+  border:3px solid #FFC76B;outline:1px solid rgba(180,95,6,.5);outline-offset:4px;
+  box-shadow:0 16px 36px rgba(138,75,0,.3);background:#FFF2D9}
+.mate-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.mate-mono{display:grid;place-items:center;width:100%;height:100%;
+  background:radial-gradient(120% 120% at 30% 20%,#FFD895,#FFB347 55%,#E8890C);
+  font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:3.4rem;color:#5C3200;
+  text-shadow:0 1px 0 rgba(255,249,237,.7)}
+.mate-body{min-width:0}
+.mate-role{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.16em;
+  color:#A85A00;margin:0 0 8px}
+.mate-body h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,2.4vw,2rem);
+  letter-spacing:-.015em;color:#33200C;margin:0 0 8px}
+.mate-body p.mate-note{color:#66431F;font-size:.97rem;line-height:1.62;margin:0 0 18px}
+.mate-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.05em;
+  color:#33200C;background:rgba(255,249,237,.85);border:1px solid rgba(180,95,6,.45);
+  border-radius:99px;padding:11px 20px 11px 14px;
+  transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.mate-link svg{width:24px;height:24px;display:block;flex:none}
+.mate-link:hover{background:#FFD895;border-color:#E8890C;transform:translateY(-2px)}
+.mate-link:focus-visible{outline:3px solid #B45F06;outline-offset:3px}
+@media(max-width:1020px){
+  .proto-grid{grid-template-columns:1fr 1fr}
+  .mate-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .proto-grid,.team-photos{grid-template-columns:1fr}
+  .mate-card{flex-direction:column;text-align:center}
+  .mate-role{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.mate-link{transition:none}}
 </style>
 </head>
 <body class="no-gsap">
@@ -4517,7 +4592,9 @@ body.detail-open .project-page{display:block}
   <a href="#projects" data-nav="projects" data-scroll aria-label="Projects"><span class="sd-label">Projects</span><span class="sd-dot"></span></a>
   <a href="#about" data-nav="about" data-scroll aria-label="About"><span class="sd-label">About</span><span class="sd-dot"></span></a>
   <a href="#roadmap" data-nav="roadmap" data-scroll aria-label="Roadmap"><span class="sd-label">Roadmap</span><span class="sd-dot"></span></a>
+  <a href="#prototypes" data-nav="prototypes" data-scroll aria-label="Prototypes"><span class="sd-label">Prototypes</span><span class="sd-dot"></span></a>
   <a href="#contact" data-nav="contact" data-scroll aria-label="Contact"><span class="sd-label">Contact</span><span class="sd-dot"></span></a>
+  <a href="#team" data-nav="team" data-scroll aria-label="Team mates"><span class="sd-label">Team mates</span><span class="sd-dot"></span></a>
 </nav>
 
 <main id="top">
@@ -4802,9 +4879,6 @@ body.detail-open .project-page{display:block}
       <div class="fact-card f-email" style="--i:7">
         <dt><svg aria-hidden="true"><use href="#i-f-mail"/></svg>Email</dt>
         <dd><a href="mailto:mnishanth279@gmail.com">mnishanth279@gmail.com</a></dd></div>
-      <div class="fact-card" style="--i:8">
-        <dt><svg aria-hidden="true"><use href="#i-f-phone"/></svg>Phone</dt>
-        <dd><a href="tel:+919159927609">+91 91599 27609</a></dd></div>
     </dl>
   </div>
 
@@ -5064,10 +5138,130 @@ body.detail-open .project-page{display:block}
   </div>
 </div></section>
 
+<!-- ================= PROTOTYPE & WORKING PROJECTS ================= -->
+<section id="prototypes"><div class="wrap">
+  <div class="sec-head">
+    <p class="sec-label rv"><b>07</b> PROTOTYPE &amp; WORKING PROJECTS</p>
+    <h2>
+      <span class="line"><span class="line-inner sec-line">Built on</span></span>
+      <span class="line"><span class="line-inner sec-line">the <span class="acc">bench.</span></span></span>
+    </h2>
+    <p class="sec-sub rv">Real hardware, photographed as it was built — breadboards, perfboards
+       and the robot in motion. Tap any photo to enlarge it.</p>
+  </div>
+
+  <figure class="real-video proto-video rv">
+    <div class="rv-frame">
+      <video controls playsinline preload="metadata" width="854" height="482"
+             poster="assets/a684007b9ac.jpg"
+             aria-label="Line follower robot working run video">
+        <source src="assets/a6f6e23c5ff.mp4" type="video/mp4">
+        Your browser can't play this video — the poster frame above shows the robot.
+      </video>
+    </div>
+    <figcaption><span class="vc-tag">WORKING DEMO</span>
+      <span class="vc-cap">Line follower robot — working run</span>
+      <span class="vc-note">The custom-chassis robot following the line on its IR sensor array.</span>
+    </figcaption>
+  </figure>
+
+  <div class="proto-grid">
+    <figure class="proto-card rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 42%"
+        data-lightbox-src="assets/ac2bf2f53f9.jpg"
+        data-lightbox-alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables"
+        data-lightbox-caption="ESP32 + GPS breadboard build — GPS module, OLED, MPU6050 and DHT sensor."
+        aria-label="Enlarge photo: ESP32 and GPS breadboard build">
+        <img src="assets/ac2bf2f53f9.jpg" width="720" height="1600" loading="lazy"
+             alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables">
+      </button>
+      <figcaption><span class="proto-tag">BREADBOARD BUILD</span>
+        <b>ESP32 + GPS prototype</b>
+        <span>ESP32 with GPS module, OLED display, MPU6050 and DHT sensor, wired up on breadboards.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="proto-card rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 30%"
+        data-lightbox-src="assets/a08f9187604.jpg"
+        data-lightbox-alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer"
+        data-lightbox-caption="Raspberry Pi 5 bench setup — Pi 5 with ESP32/Arduino breadboards, sensors and buzzer."
+        aria-label="Enlarge photo: Raspberry Pi 5 bench setup">
+        <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy"
+             alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
+      </button>
+      <figcaption><span class="proto-tag">BENCH SETUP</span>
+        <b>Raspberry Pi 5 test bench</b>
+        <span>Pi 5 alongside ESP32 and Arduino breadboards, PIR and gas sensors, and a buzzer.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="proto-card rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 45%"
+        data-lightbox-src="assets/a0c7bb6111c.jpg"
+        data-lightbox-alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons"
+        data-lightbox-caption="ESP32 perfboard prototype — TFT display, GPS, MPU6050 and relay module on one board."
+        aria-label="Enlarge photo: ESP32 TFT perfboard prototype">
+        <img src="assets/a0c7bb6111c.jpg" width="1600" height="720" loading="lazy"
+             alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons">
+      </button>
+      <figcaption><span class="proto-tag">PERFBOARD PROTOTYPE</span>
+        <b>ESP32 + TFT display board</b>
+        <span>Hand-built perfboard prototype: ESP32, TFT display, GPS, MPU6050 and a relay module.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="proto-card rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 45%"
+        data-lightbox-src="assets/ae4e9d7c596.jpg"
+        data-lightbox-alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand"
+        data-lightbox-caption="IR sensor array — eight hand-soldered sensors on perfboard for line detection."
+        aria-label="Enlarge photo: IR sensor array on perfboard">
+        <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy"
+             alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
+      </button>
+      <figcaption><span class="proto-tag">SENSOR BOARD</span>
+        <b>IR sensor array</b>
+        <span>Eight IR sensors hand-soldered on perfboard — the line follower's eyes.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="proto-card rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 50%"
+        data-lightbox-src="assets/a3b3ec1426d.jpg"
+        data-lightbox-alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack"
+        data-lightbox-caption="Line follower robot — custom chassis, ESP32 controller, motor driver and battery pack."
+        aria-label="Enlarge photo: line follower robot side view">
+        <img src="assets/a3b3ec1426d.jpg" width="1600" height="720" loading="lazy"
+             alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack">
+      </button>
+      <figcaption><span class="proto-tag">WORKING ROBOT</span>
+        <b>Line follower robot</b>
+        <span>Custom chassis with ESP32 controller, motor driver and a three-cell battery pack.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="proto-card rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 50%"
+        data-lightbox-src="assets/a200276fde1.jpg"
+        data-lightbox-alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel"
+        data-lightbox-caption="Line follower robot, other angle — front IR sensor mount and drive wheel detail."
+        aria-label="Enlarge photo: line follower robot other angle">
+        <img src="assets/a200276fde1.jpg" width="1600" height="720" loading="lazy"
+             alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel">
+      </button>
+      <figcaption><span class="proto-tag">WORKING ROBOT</span>
+        <b>Line follower — front detail</b>
+        <span>The front IR sensor mount and drive wheel, from the other side.</span>
+      </figcaption>
+    </figure>
+  </div>
+</div></section>
+
 <!-- ================= CONTACT ================= -->
 <div class="contact-zone" id="contact"><div class="wrap">
   <div class="contact">
-    <p class="c-label rv"><b>07</b> CONTACT — SAY HELLO · NISHANTH M</p>
+    <p class="c-label rv"><b>08</b> CONTACT — SAY HELLO · NISHANTH M</p>
     <h2>
       <span class="line"><span class="line-inner sec-line">Let's make</span></span>
       <span class="line"><span class="line-inner sec-line"><span class="outline-txt">hardware</span> think<span class="per">.</span></span></span>
@@ -5092,17 +5286,83 @@ body.detail-open .project-page{display:block}
         <span class="contact-label">LinkedIn</span>
         <span class="contact-value">m-nishanth-1193a332a</span>
         <span class="contact-arr" aria-hidden="true">↗</span></a>
-      <a class="contact-card magnetic" href="tel:+919159927609">
-        <span class="contact-ico"><svg aria-hidden="true"><use href="#i-c-phone"/></svg></span>
-        <span class="contact-label">Phone</span>
-        <span class="contact-value">+91 91599 27609</span>
-        <span class="contact-arr" aria-hidden="true">↗</span></a>
     </div>
     <a class="big-mail rv" href="mailto:mnishanth279@gmail.com">
       <span class="big-mail-ico"><svg aria-hidden="true"><use href="#i-gmail"/></svg></span><span class="big-mail-txt">mnishanth279@<wbr>gmail.com</span><span class="arr">↗</span>
     </a>
   </div>
 </div></div>
+
+<!-- ================= TEAM MATES ================= -->
+<section id="team"><div class="wrap">
+  <div class="sec-head">
+    <p class="sec-label rv"><b>09</b> TEAM MATES</p>
+    <h2>
+      <span class="line"><span class="line-inner sec-line">One team,</span></span>
+      <span class="line"><span class="line-inner sec-line">every <span class="acc">build.</span></span></span>
+    </h2>
+    <p class="sec-sub rv">We build as one team — hackathons, workshops and project development,
+       from the first sketch to working hardware.</p>
+  </div>
+
+  <div class="team-photos">
+    <figure class="team-photo rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 42%"
+        data-lightbox-src="assets/af4c08dd268.jpg"
+        data-lightbox-alt="Nishanth with his team mates outdoors on campus"
+        data-lightbox-caption="The team — hackathons, workshops and project development, together."
+        aria-label="Enlarge team photo taken outdoors">
+        <img src="assets/af4c08dd268.jpg" width="1296" height="584" loading="lazy"
+             alt="Nishanth with his team mates outdoors on campus">
+      </button>
+      <figcaption>THE TEAM — ON CAMPUS</figcaption>
+    </figure>
+    <figure class="team-photo rv">
+      <button type="button" class="real-photo-btn" style="--pos:50% 40%"
+        data-lightbox-src="assets/a460f066507.jpg"
+        data-lightbox-alt="Nishanth with his team mates in the classroom"
+        data-lightbox-caption="The team in the classroom — where the project development happens."
+        aria-label="Enlarge team photo taken in the classroom">
+        <img src="assets/a460f066507.jpg" width="1640" height="923" loading="lazy"
+             alt="Nishanth with his team mates in the classroom">
+      </button>
+      <figcaption>THE TEAM — IN THE CLASSROOM</figcaption>
+    </figure>
+  </div>
+
+  <div class="mate-grid">
+    <article class="mate-card rv">
+      <div class="mate-avatar" aria-hidden="true"><span class="mate-mono">P</span></div>
+      <div class="mate-body">
+        <p class="mate-role">TEAM MATE</p>
+        <h3>Pradeesha</h3>
+        <p class="mate-note">Builds with the team across hackathons, workshops and
+           project development.</p>
+        <a class="mate-link" href="https://www.linkedin.com/in/pradeesha-b-476a25426"
+           target="_blank" rel="noopener" aria-label="Pradeesha on LinkedIn (opens in a new tab)">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+          Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="mate-card rv">
+      <div class="mate-avatar">
+        <img src="assets/a490a001f0e.jpg" width="1167" height="1348" loading="lazy"
+             alt="Portrait of Praveen Raj V">
+      </div>
+      <div class="mate-body">
+        <p class="mate-role">TEAM MATE</p>
+        <h3>Praveen Raj V</h3>
+        <p class="mate-note">Builds with the team across hackathons, workshops and
+           project development.</p>
+        <a class="mate-link" href="https://www.linkedin.com/in/praveen-raj-v-16563b326"
+           target="_blank" rel="noopener" aria-label="Praveen Raj V on LinkedIn (opens in a new tab)">
+          <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+          Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</div></section>
 </main>
 
 <div id="projectPage" class="project-page" role="region" aria-label="Project details" hidden></div>
@@ -5127,7 +5387,7 @@ body.detail-open .project-page{display:block}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v38</span>
+    <span class="build-tag">BUILD v39</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -5157,7 +5417,8 @@ if(!main) return;
 var TARGETS = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
   ".process-step, .filters, .book-stage, .about-copy p.body, .principle, .character-card," +
   ".fact-card, .record-card, .real-video, .mp-card, .road-card, .c-label," +
-  ".contact h2, .contact-row, .contact-card, .big-mail";
+  ".contact h2, .contact-row, .contact-card, .big-mail, .proto-card," +
+  ".team-photo, .mate-card";
 var SOLO = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
   ".filters, .book-stage, .character-card, .record-card, .real-video, .c-label, .contact h2," +
   ".contact-row, .big-mail";
