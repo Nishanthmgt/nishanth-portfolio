@@ -4593,84 +4593,13 @@ body.detail-open .project-page{display:block}
   .mate-card,.mate-card:nth-child(4),.mate-card:nth-child(5){grid-column:auto}
 }
 
-/* ===== v41: prototype CATALOG + design-in-progress scroll =====
-   Prototypes become a premium product catalog: dark cover with an
-   index, numbered CAT entries, spec tables, page numbers, barcode
-   footers. Scrolling now feels like the site is being designed live:
+/* ===== v41: design-in-progress scroll =====
+   Scrolling now feels like the site is being designed live:
    wireframe selection boxes with handles, dimension lines and grid
    sketches appear first, then the pen fills colour/content in, the
    handles release, and rulers + guides track the nib. Everything
    ends fully finished — overlays are gone once a block is written,
    and a fast jump to the bottom lands on the completed page. */
-.proto-grid{display:grid;columns:auto;grid-template-columns:1fr 1fr;gap:clamp(18px,2.2vw,30px)}
-.cat-cover{grid-column:1/-1;position:relative;overflow:hidden;border-radius:26px;
-  background:
-    radial-gradient(90% 130% at 12% 0%,rgba(255,179,71,.34),transparent 55%),
-    linear-gradient(155deg,#4A2A08,#2E1B08 58%,#241505);
-  border:1px solid rgba(233,196,106,.55);
-  box-shadow:inset 0 1px 0 rgba(255,216,149,.35),0 30px 64px rgba(110,56,0,.32);
-  padding:clamp(30px,4vw,52px);color:#FFF2D9}
-.cat-cover::before{content:"";position:absolute;inset:16px;pointer-events:none;
-  border:1.5px solid rgba(233,196,106,.5);outline:1px solid rgba(233,196,106,.28);outline-offset:6px}
-.cat-cover-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;
-  gap:clamp(28px,4vw,60px);align-items:start}
-.cat-kicker{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.3em;
-  color:#FFC76B;margin:0 0 16px}
-.cat-cover h3{font-family:'Cinzel',Georgia,serif;font-weight:700;
-  font-size:clamp(2.1rem,4.2vw,3.6rem);line-height:1.08;letter-spacing:.02em;
-  color:#FFE4B3;margin:0 0 18px;text-transform:uppercase}
-.cat-cover .cat-lede{color:#F3D9AE;font-size:1.02rem;line-height:1.65;margin:0 0 26px;max-width:46ch}
-.cat-meta{display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--mono);
-  font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#FFD895;
-  border-top:1px solid rgba(233,196,106,.4);padding-top:18px}
-.cat-index{list-style:none;margin:4px 0 0;padding:0}
-.cat-index li{border-bottom:1px dotted rgba(233,196,106,.45)}
-.cat-index a{display:flex;align-items:baseline;gap:14px;padding:11px 2px;
-  text-decoration:none;color:#FFF2D9;transition:color .25s,transform .25s var(--ease)}
-.cat-index a:hover{color:#FFC76B;transform:translateX(6px)}
-.cat-index .ci-no{font-family:var(--mono);font-size:.72rem;font-weight:700;
-  letter-spacing:.14em;color:#FFB347;flex:none}
-.cat-index .ci-name{font-family:var(--disp);font-weight:600;font-size:1rem;letter-spacing:-.01em}
-.cat-index .ci-dots{flex:1;border-bottom:2px dotted rgba(255,216,149,.4);transform:translateY(-4px)}
-.cat-index .ci-page{font-family:var(--mono);font-size:.72rem;font-weight:700;color:#FFD895;flex:none}
-
-.cat-entry{display:flex;flex-direction:column;break-inside:auto;
-  background:linear-gradient(170deg,#FFFDF6,#FFF2D9 88%);
-  border:1px solid rgba(180,95,6,.38);border-radius:22px;
-  padding:16px 16px 18px;box-shadow:0 24px 54px rgba(180,95,6,.16);margin:0}
-.cat-entry.featured{grid-column:1/-1}
-.cat-head{display:flex;align-items:center;gap:14px;font-family:var(--mono);
-  font-size:.7rem;font-weight:700;letter-spacing:.18em;color:#8A4B00;
-  padding:2px 4px 14px}
-.cat-head .cat-no{background:#33200C;color:#FFC76B;border-radius:6px;padding:5px 10px;letter-spacing:.14em}
-.cat-head .cat-kind{color:#A85A00}
-.cat-head .cat-page{margin-left:auto;color:#8A5F2E}
-.cat-entry .real-photo-btn{aspect-ratio:16/10;border-radius:14px;overflow:hidden;
-  border:1px solid rgba(180,95,6,.3)}
-.cat-entry .rv-frame{border-radius:14px;overflow:hidden}
-.cat-entry figcaption{display:flex;flex-direction:column;flex:1;padding:20px 6px 0;margin:0}
-.cat-entry h3{font-family:var(--disp);font-weight:700;font-size:1.42rem;
-  letter-spacing:-.015em;color:#33200C;margin:0 0 6px}
-.cat-entry .cat-line{color:#66431F;font-size:.98rem;line-height:1.6;margin:0 0 18px}
-.cat-specs{margin:auto 0 0;border-top:1.5px solid rgba(180,95,6,.4)}
-.cat-specs div{display:flex;gap:18px;align-items:baseline;
-  padding:10px 2px;border-bottom:1px dotted rgba(180,95,6,.45)}
-.cat-specs dt{flex:none;width:104px;font-family:var(--mono);font-size:.66rem;
-  font-weight:700;letter-spacing:.18em;color:#A85A00}
-.cat-specs dd{margin:0;color:#33200C;font-weight:600;font-size:.95rem;line-height:1.45}
-.cat-entry.featured .cat-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}
-.cat-foot{display:flex;align-items:center;gap:16px;padding:16px 4px 0}
-.cat-barcode{flex:none;width:118px;height:30px;
-  background:repeating-linear-gradient(90deg,#33200C 0 2px,transparent 2px 5px,#33200C 5px 6px,transparent 6px 11px,#33200C 11px 14px,transparent 14px 17px)}
-.cat-foot span{font-family:var(--mono);font-size:.64rem;font-weight:700;
-  letter-spacing:.2em;color:#8A5F2E}
-.cat-foot .cat-foot-no{margin-left:auto;color:#A85A00}
-@media(max-width:820px){
-  .proto-grid{grid-template-columns:1fr}
-  .cat-cover-in{grid-template-columns:1fr}
-  .cat-entry.featured .cat-specs{grid-template-columns:1fr}
-}
-
 /* --- design-in-progress overlays (injected by the pen script) --- */
 #designLayer{position:absolute;top:0;left:0;z-index:4;pointer-events:none}
 .dz-box{position:absolute;pointer-events:none;opacity:0;
@@ -4738,6 +4667,62 @@ body.detail-open #dzCursor{display:none!important}
   body.pen-on .pen-write{translate:none;filter:none}}
 @media(prefers-reduced-motion:reduce){
   #designLayer,#dzRulerTop,#dzRulerLeft,#dzGuideX,#dzGuideY,#dzCursor{display:none!important}}
+
+/* ===== v42: prototypes as a sideways auto-moving strip =====
+   The bench builds drift past sideways on
+   their own inside a dark amber panel with faded edges; the strip
+   pauses on hover, touch, keyboard focus, an open lightbox and
+   while the working video plays (JS below). Without JS — or with
+   reduced motion — the same strip is a plain sideways scroller. */
+.proto-strip{position:relative;border-radius:28px;overflow:hidden;
+  background:
+    radial-gradient(80% 140% at 8% 0%,rgba(255,179,71,.32),transparent 55%),
+    radial-gradient(70% 120% at 100% 100%,rgba(232,137,12,.24),transparent 55%),
+    linear-gradient(155deg,#4A2A08,#2E1B08 58%,#241505);
+  border:1px solid rgba(233,196,106,.55);
+  box-shadow:inset 0 1px 0 rgba(255,216,149,.35),0 30px 64px rgba(110,56,0,.3);
+  padding:clamp(22px,3vw,34px) 0}
+.proto-strip::before{content:"";position:absolute;inset:12px;pointer-events:none;
+  border:1px solid rgba(233,196,106,.34);border-radius:20px}
+.proto-viewport{position:relative;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.proto-viewport::-webkit-scrollbar{display:none}
+.proto-strip.marquee-on .proto-viewport{overflow:hidden}
+.proto-track{display:flex;gap:24px;width:max-content;padding:4px 28px;
+  align-items:stretch;will-change:transform}
+.proto-strip .proto-card{flex:none;width:392px;margin:0;display:flex;flex-direction:column;
+  background:linear-gradient(170deg,#FFFDF6,#FFF2D9 88%);
+  border:1px solid rgba(255,216,149,.65);border-radius:22px;
+  padding:14px 14px 20px;box-shadow:0 24px 48px rgba(0,0,0,.34)}
+.proto-strip .proto-card.proto-video{width:540px}
+.proto-strip .proto-card .real-photo-btn{aspect-ratio:auto;height:252px;border-radius:14px;
+  overflow:hidden;border:1px solid rgba(180,95,6,.3)}
+.proto-strip .proto-card .rv-frame{border-radius:14px;overflow:hidden;aspect-ratio:auto;height:252px}
+.proto-strip .proto-card video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.proto-strip .proto-card figcaption{display:flex;flex-direction:column;flex:1;
+  padding:18px 6px 0;margin:0}
+.proto-strip .proto-tag{align-self:flex-start;margin-bottom:12px}
+.proto-strip .proto-card h3{font-family:var(--disp);font-weight:700;font-size:1.34rem;
+  letter-spacing:-.015em;color:#33200C;margin:0 0 6px}
+.proto-strip .proto-line{color:#66431F;font-size:.97rem;line-height:1.6;margin:0}
+@media(max-width:820px){
+  .proto-strip .proto-card{width:322px}
+  .proto-strip .proto-card.proto-video{width:448px}
+  .proto-strip .proto-card .real-photo-btn,
+  .proto-strip .proto-card .rv-frame{height:220px}
+  .proto-track{gap:18px;padding:4px 20px}
+}
+@media(max-width:560px){
+  .proto-strip .proto-card{width:282px}
+  .proto-strip .proto-card.proto-video{width:344px}
+  .proto-strip .proto-card .real-photo-btn,
+  .proto-strip .proto-card .rv-frame{height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+  .proto-track{will-change:auto}
+}
 </style>
 </head>
 <body class="no-gsap">
@@ -5347,150 +5332,122 @@ body.detail-open #dzCursor{display:none!important}
       <span class="line"><span class="line-inner sec-line">Built on</span></span>
       <span class="line"><span class="line-inner sec-line">the <span class="acc">bench.</span></span></span>
     </h2>
-    <p class="sec-sub rv">A catalog of the hardware on my bench — every entry photographed
-       as it was built, from breadboards to the robot in motion. Tap any photo to enlarge it.</p>
+    <p class="sec-sub rv">The hardware on my bench, drifting past — breadboards, a
+       hand-soldered sensor board, the Pi 5 test bench and the robot in motion.
+       Tap any photo to enlarge it.</p>
   </div>
 
-  <div class="proto-grid">
-    <div class="cat-cover rv">
-      <div class="cat-cover-in">
-        <div>
-          <p class="cat-kicker">CATALOG Nº 01 — PROTOTYPE &amp; WORKING PROJECTS</p>
-          <h3>The Bench<br>Catalog</h3>
-          <p class="cat-lede">Seven entries from the workbench: breadboard builds, a
-             hand-soldered sensor board, the Pi 5 test bench and the line follower
-             robot — photographed exactly as built, nothing staged.</p>
-          <div class="cat-meta"><span>EDITION 01</span><span>7 ENTRIES</span>
-            <span>1 WORKING DEMO</span><span>NISHANTH M</span></div>
-        </div>
-        <nav aria-label="Catalog index">
-          <ul class="cat-index">
-          <li><a href="#cat-01" data-scroll><span class="ci-no">CAT-01</span><span class="ci-name">Line follower robot — working demo</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 01</span></a></li>
-          <li><a href="#cat-02" data-scroll><span class="ci-no">CAT-02</span><span class="ci-name">ESP32 + GPS prototype</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 02</span></a></li>
-          <li><a href="#cat-03" data-scroll><span class="ci-no">CAT-03</span><span class="ci-name">ESP32 + TFT display board</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 03</span></a></li>
-          <li><a href="#cat-04" data-scroll><span class="ci-no">CAT-04</span><span class="ci-name">Line follower robot</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 04</span></a></li>
-          <li><a href="#cat-05" data-scroll><span class="ci-no">CAT-05</span><span class="ci-name">Raspberry Pi 5 test bench</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 05</span></a></li>
-          <li><a href="#cat-06" data-scroll><span class="ci-no">CAT-06</span><span class="ci-name">IR sensor array</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 06</span></a></li>
-          <li><a href="#cat-07" data-scroll><span class="ci-no">CAT-07</span><span class="ci-name">Line follower — front detail</span><span class="ci-dots" aria-hidden="true"></span><span class="ci-page">p. 07</span></a></li>
-          </ul>
-        </nav>
+  <div class="proto-strip" id="protoStrip">
+    <div class="proto-viewport">
+      <div class="proto-track" id="protoTrack">
+        <figure class="proto-card proto-video">
+          <div class="rv-frame">
+            <video controls playsinline preload="metadata" width="854" height="482"
+                   poster="assets/a684007b9ac.jpg"
+                   aria-label="Line follower robot working run video">
+              <source src="assets/a6f6e23c5ff.mp4" type="video/mp4">
+              Your browser can't play this video — the poster frame above shows the robot.
+            </video>
+          </div>
+          <figcaption>
+            <span class="proto-tag">WORKING DEMO</span>
+            <h3>Line follower robot</h3>
+            <p class="proto-line">Put it on the line and it follows — the IR sensor array
+               reads the track as it runs. Filmed working, on the track.</p>
+          </figcaption>
+        </figure>
+        <figure class="proto-card">
+          <button type="button" class="real-photo-btn" style="--pos:50% 42%"
+            data-lightbox-src="assets/ac2bf2f53f9.jpg"
+            data-lightbox-alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables"
+            data-lightbox-caption="ESP32 + GPS breadboard build — GPS module, OLED, MPU6050 and DHT sensor."
+            aria-label="Enlarge photo: ESP32 and GPS breadboard build">
+            <img src="assets/ac2bf2f53f9.jpg" width="720" height="1600" loading="lazy" alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables">
+          </button>
+          <figcaption>
+            <span class="proto-tag">BREADBOARD BUILD</span>
+            <h3>ESP32 + GPS prototype</h3>
+            <p class="proto-line">GPS, an OLED display, MPU6050 and a DHT sensor — all wired
+               up and talking on breadboards.</p>
+          </figcaption>
+        </figure>
+        <figure class="proto-card">
+          <button type="button" class="real-photo-btn" style="--pos:50% 45%"
+            data-lightbox-src="assets/a0c7bb6111c.jpg"
+            data-lightbox-alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons"
+            data-lightbox-caption="ESP32 perfboard prototype — TFT display, GPS, MPU6050 and relay module on one board."
+            aria-label="Enlarge photo: ESP32 TFT perfboard prototype">
+            <img src="assets/a0c7bb6111c.jpg" width="1600" height="720" loading="lazy" alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons">
+          </button>
+          <figcaption>
+            <span class="proto-tag">PERFBOARD PROTOTYPE</span>
+            <h3>ESP32 + TFT display board</h3>
+            <p class="proto-line">ESP32, TFT display, GPS, MPU6050 and a relay module —
+               hand-built onto one perfboard.</p>
+          </figcaption>
+        </figure>
+        <figure class="proto-card">
+          <button type="button" class="real-photo-btn" style="--pos:50% 50%"
+            data-lightbox-src="assets/a3b3ec1426d.jpg"
+            data-lightbox-alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack"
+            data-lightbox-caption="Line follower robot — custom chassis, ESP32 controller, motor driver and battery pack."
+            aria-label="Enlarge photo: line follower robot side view">
+            <img src="assets/a3b3ec1426d.jpg" width="1600" height="720" loading="lazy" alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack">
+          </button>
+          <figcaption>
+            <span class="proto-tag">WORKING ROBOT</span>
+            <h3>Line follower robot</h3>
+            <p class="proto-line">Custom chassis, ESP32 controller, motor driver and a
+               three-cell battery pack — ready to run.</p>
+          </figcaption>
+        </figure>
+        <figure class="proto-card">
+          <button type="button" class="real-photo-btn" style="--pos:50% 30%"
+            data-lightbox-src="assets/a08f9187604.jpg"
+            data-lightbox-alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer"
+            data-lightbox-caption="Raspberry Pi 5 bench setup — Pi 5 with ESP32/Arduino breadboards, sensors and buzzer."
+            aria-label="Enlarge photo: Raspberry Pi 5 bench setup">
+            <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy" alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
+          </button>
+          <figcaption>
+            <span class="proto-tag">BENCH SETUP</span>
+            <h3>Raspberry Pi 5 test bench</h3>
+            <p class="proto-line">The Pi 5 runs the bench alongside ESP32 and Arduino boards,
+               PIR and gas sensors, and a buzzer.</p>
+          </figcaption>
+        </figure>
+        <figure class="proto-card">
+          <button type="button" class="real-photo-btn" style="--pos:50% 45%"
+            data-lightbox-src="assets/ae4e9d7c596.jpg"
+            data-lightbox-alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand"
+            data-lightbox-caption="IR sensor array — eight hand-soldered sensors on perfboard for line detection."
+            aria-label="Enlarge photo: IR sensor array on perfboard">
+            <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy" alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
+          </button>
+          <figcaption>
+            <span class="proto-tag">SENSOR BOARD</span>
+            <h3>IR sensor array</h3>
+            <p class="proto-line">Eight sensors, hand-soldered in a row — the line
+               follower's eyes.</p>
+          </figcaption>
+        </figure>
+        <figure class="proto-card">
+          <button type="button" class="real-photo-btn" style="--pos:50% 50%"
+            data-lightbox-src="assets/a200276fde1.jpg"
+            data-lightbox-alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel"
+            data-lightbox-caption="Line follower robot, other angle — front IR sensor mount and drive wheel detail."
+            aria-label="Enlarge photo: line follower robot other angle">
+            <img src="assets/a200276fde1.jpg" width="1600" height="720" loading="lazy" alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel">
+          </button>
+          <figcaption>
+            <span class="proto-tag">WORKING ROBOT</span>
+            <h3>Line follower — front detail</h3>
+            <p class="proto-line">The IR sensors ride up front, watching the line before
+               the wheels ever reach it.</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
-
-    <figure class="real-video proto-video cat-entry featured rv" id="cat-01">
-      <div class="cat-head"><span class="cat-no">CAT-01</span><span class="cat-kind">WORKING DEMO</span><span class="cat-page">p. 01 / 07</span></div>
-      <div class="rv-frame">
-        <video controls playsinline preload="metadata" width="854" height="482"
-               poster="assets/a684007b9ac.jpg"
-               aria-label="Line follower robot working run video">
-          <source src="assets/a6f6e23c5ff.mp4" type="video/mp4">
-          Your browser can't play this video — the poster frame above shows the robot.
-        </video>
-      </div>
-      <figcaption>
-        <h3>Line follower robot</h3>
-        <p class="cat-line">Put it on the line and it follows — the IR sensor array reads
-           the track as it runs. Filmed working, on the track.</p>
-        <dl class="cat-specs"><div><dt>SENSING</dt><dd>IR sensor array</dd></div><div><dt>DRIVE</dt><dd>Motor driver · battery pack</dd></div><div><dt>STATUS</dt><dd>Working — on the track</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-01</span></div>
-      </figcaption>
-    </figure>
-    <figure class="proto-card cat-entry rv" id="cat-02">
-      <div class="cat-head"><span class="cat-no">CAT-02</span><span class="cat-kind">BREADBOARD BUILD</span><span class="cat-page">p. 02 / 07</span></div>
-      <button type="button" class="real-photo-btn" style="--pos:50% 42%"
-        data-lightbox-src="assets/ac2bf2f53f9.jpg"
-        data-lightbox-alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables"
-        data-lightbox-caption="ESP32 + GPS breadboard build — GPS module, OLED, MPU6050 and DHT sensor."
-        aria-label="Enlarge photo: ESP32 and GPS breadboard build">
-        <img src="assets/ac2bf2f53f9.jpg" width="720" height="1600" loading="lazy" alt="ESP32 breadboard build with GPS module, OLED display, MPU6050 and DHT sensor wired with jumper cables">
-      </button>
-      <figcaption>
-        <h3>ESP32 + GPS prototype</h3>
-        <p class="cat-line">GPS, an OLED display, MPU6050 and a DHT sensor — all wired up and talking on breadboards.</p>
-        <dl class="cat-specs"><div><dt>CORE</dt><dd>ESP32</dd></div><div><dt>MODULES</dt><dd>GPS · OLED · MPU6050 · DHT sensor</dd></div><div><dt>FORMAT</dt><dd>Breadboard build</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-02</span></div>
-      </figcaption>
-    </figure>
-    <figure class="proto-card cat-entry rv" id="cat-03">
-      <div class="cat-head"><span class="cat-no">CAT-03</span><span class="cat-kind">PERFBOARD PROTOTYPE</span><span class="cat-page">p. 03 / 07</span></div>
-      <button type="button" class="real-photo-btn" style="--pos:50% 45%"
-        data-lightbox-src="assets/a0c7bb6111c.jpg"
-        data-lightbox-alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons"
-        data-lightbox-caption="ESP32 perfboard prototype — TFT display, GPS, MPU6050 and relay module on one board."
-        aria-label="Enlarge photo: ESP32 TFT perfboard prototype">
-        <img src="assets/a0c7bb6111c.jpg" width="1600" height="720" loading="lazy" alt="ESP32 perfboard prototype with TFT display, GPS module, MPU6050, relay module and push buttons">
-      </button>
-      <figcaption>
-        <h3>ESP32 + TFT display board</h3>
-        <p class="cat-line">ESP32, TFT display, GPS, MPU6050 and a relay module — hand-built onto one perfboard.</p>
-        <dl class="cat-specs"><div><dt>CORE</dt><dd>ESP32</dd></div><div><dt>MODULES</dt><dd>TFT display · GPS · MPU6050 · relay module</dd></div><div><dt>FORMAT</dt><dd>Perfboard prototype</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-03</span></div>
-      </figcaption>
-    </figure>
-    <figure class="proto-card cat-entry rv" id="cat-04">
-      <div class="cat-head"><span class="cat-no">CAT-04</span><span class="cat-kind">WORKING ROBOT</span><span class="cat-page">p. 04 / 07</span></div>
-      <button type="button" class="real-photo-btn" style="--pos:50% 50%"
-        data-lightbox-src="assets/a3b3ec1426d.jpg"
-        data-lightbox-alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack"
-        data-lightbox-caption="Line follower robot — custom chassis, ESP32 controller, motor driver and battery pack."
-        aria-label="Enlarge photo: line follower robot side view">
-        <img src="assets/a3b3ec1426d.jpg" width="1600" height="720" loading="lazy" alt="Line follower robot side view with yellow wheels, ESP32 controller, motor driver and battery pack">
-      </button>
-      <figcaption>
-        <h3>Line follower robot</h3>
-        <p class="cat-line">Custom chassis, ESP32 controller, motor driver and a three-cell battery pack — ready to run.</p>
-        <dl class="cat-specs"><div><dt>CORE</dt><dd>ESP32 controller</dd></div><div><dt>DRIVE</dt><dd>Motor driver · three-cell battery pack</dd></div><div><dt>FORMAT</dt><dd>Custom chassis robot</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-04</span></div>
-      </figcaption>
-    </figure>
-    <figure class="proto-card cat-entry rv" id="cat-05">
-      <div class="cat-head"><span class="cat-no">CAT-05</span><span class="cat-kind">BENCH SETUP</span><span class="cat-page">p. 05 / 07</span></div>
-      <button type="button" class="real-photo-btn" style="--pos:50% 30%"
-        data-lightbox-src="assets/a08f9187604.jpg"
-        data-lightbox-alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer"
-        data-lightbox-caption="Raspberry Pi 5 bench setup — Pi 5 with ESP32/Arduino breadboards, sensors and buzzer."
-        aria-label="Enlarge photo: Raspberry Pi 5 bench setup">
-        <img src="assets/a08f9187604.jpg" width="720" height="1600" loading="lazy" alt="Raspberry Pi 5 on the bench with ESP32 and Arduino breadboards, PIR and gas sensors and a buzzer">
-      </button>
-      <figcaption>
-        <h3>Raspberry Pi 5 test bench</h3>
-        <p class="cat-line">The Pi 5 runs the bench alongside ESP32 and Arduino boards, PIR and gas sensors, and a buzzer.</p>
-        <dl class="cat-specs"><div><dt>CORE</dt><dd>Raspberry Pi 5</dd></div><div><dt>BOARDS</dt><dd>ESP32 · Arduino breadboards</dd></div><div><dt>MODULES</dt><dd>PIR · gas sensor · buzzer</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-05</span></div>
-      </figcaption>
-    </figure>
-    <figure class="proto-card cat-entry rv" id="cat-06">
-      <div class="cat-head"><span class="cat-no">CAT-06</span><span class="cat-kind">SENSOR BOARD</span><span class="cat-page">p. 06 / 07</span></div>
-      <button type="button" class="real-photo-btn" style="--pos:50% 45%"
-        data-lightbox-src="assets/ae4e9d7c596.jpg"
-        data-lightbox-alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand"
-        data-lightbox-caption="IR sensor array — eight hand-soldered sensors on perfboard for line detection."
-        aria-label="Enlarge photo: IR sensor array on perfboard">
-        <img src="assets/ae4e9d7c596.jpg" width="1600" height="720" loading="lazy" alt="Hand-soldered IR sensor array on a perfboard, eight sensors lit, held in hand">
-      </button>
-      <figcaption>
-        <h3>IR sensor array</h3>
-        <p class="cat-line">Eight sensors, hand-soldered in a row — the line follower's eyes.</p>
-        <dl class="cat-specs"><div><dt>SENSORS</dt><dd>8 × IR, lit and reading</dd></div><div><dt>FORMAT</dt><dd>Hand-soldered perfboard</dd></div><div><dt>ROLE</dt><dd>Line detection</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-06</span></div>
-      </figcaption>
-    </figure>
-    <figure class="proto-card cat-entry rv" id="cat-07">
-      <div class="cat-head"><span class="cat-no">CAT-07</span><span class="cat-kind">WORKING ROBOT</span><span class="cat-page">p. 07 / 07</span></div>
-      <button type="button" class="real-photo-btn" style="--pos:50% 50%"
-        data-lightbox-src="assets/a200276fde1.jpg"
-        data-lightbox-alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel"
-        data-lightbox-caption="Line follower robot, other angle — front IR sensor mount and drive wheel detail."
-        aria-label="Enlarge photo: line follower robot other angle">
-        <img src="assets/a200276fde1.jpg" width="1600" height="720" loading="lazy" alt="Line follower robot from another angle showing the front IR sensor mount and drive wheel">
-      </button>
-      <figcaption>
-        <h3>Line follower — front detail</h3>
-        <p class="cat-line">The IR sensors ride up front, watching the line before the wheels ever reach it.</p>
-        <dl class="cat-specs"><div><dt>MOUNT</dt><dd>Front IR sensor mount</dd></div><div><dt>DETAIL</dt><dd>Drive wheel</dd></div><div><dt>STATUS</dt><dd>Working robot</dd></div></dl>
-        <div class="cat-foot"><span class="cat-barcode" aria-hidden="true"></span><span>BENCH SERIES</span><span class="cat-foot-no">CAT-07</span></div>
-      </figcaption>
-    </figure>
   </div>
 </div></section>
 
@@ -5664,7 +5621,7 @@ body.detail-open #dzCursor{display:none!important}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v41</span>
+    <span class="build-tag">BUILD v42</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
@@ -5698,10 +5655,10 @@ if(!main) return;
 var TARGETS = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
   ".process-step, .filters, .book-stage, .about-copy p.body, .principle, .character-card," +
   ".fact-card, .record-card, .real-video, .mp-card, .road-card, .c-label," +
-  ".contact h2, .contact-row, .contact-card, .big-mail, .cat-cover, .proto-card," +
+  ".contact h2, .contact-row, .contact-card, .big-mail, .proto-strip," +
   ".team-photo, .mate-card";
 var SOLO = ".sec-label, .sec-head h2, .sec-sub, .disc-carousel, .disc-controls," +
-  ".filters, .book-stage, .character-card, .record-card, .real-video, .cat-cover, .c-label, .contact h2," +
+  ".filters, .book-stage, .character-card, .record-card, .real-video, .proto-strip, .c-label, .contact h2," +
   ".contact-row, .big-mail";
 
 var NS = "http://www.w3.org/2000/svg";
@@ -5779,7 +5736,7 @@ var dzGuideX = dzChrome("dzGuideX"), dzGuideY = dzChrome("dzGuideY");
 var dzCursor = dzChrome("dzCursor");
 dzCursor.innerHTML = '<span class="dz-chip">&#9998; NISHANTH</span>';
 var DZ_NAMES = [
-  [".cat-cover", "Catalog cover"], [".cat-entry", "Catalog entry"],
+  [".proto-strip", "Prototype strip"],
   [".book-stage", "Project book"], [".mate-card", "Team card"],
   [".team-photo", "Team photo"], [".contact-card", "Contact card"],
   [".big-mail", "Email"], [".real-video", "Video"],
@@ -7331,6 +7288,101 @@ window.__bookFilter = function(f){
 };
 window.__bookState = function(){ return {pos: pos, pages: order.length}; };
 render();
+})();
+</script>
+
+<script>
+/* v42: prototype strip drifts sideways on its own. One set of cards;
+   when a card leaves on the left it is recycled to the right end, so
+   the loop is seamless with no duplicated photos or video. Pauses on
+   hover, touch-hold, keyboard focus, an open lightbox and while the
+   working video plays; only runs while the strip is on screen.
+   Reduced motion / no JS keep the plain sideways scroller. */
+(function(){
+"use strict";
+var strip = document.getElementById("protoStrip");
+var track = document.getElementById("protoTrack");
+if(!strip || !track || track.children.length < 2) return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+strip.classList.add("marquee-on");
+
+var SPEED = 46; /* px per second — a slow bench-side drift */
+var offset = 0, last = 0, raf = 0;
+var onScreen = false, hovering = false, touching = false,
+    focused = false, videoPlaying = false, resumeAt = 0;
+
+var video = track.querySelector("video");
+if(video){
+  video.addEventListener("play", function(){ videoPlaying = true; });
+  video.addEventListener("pause", function(){ videoPlaying = false; resumeAt = performance.now() + 1200; });
+  video.addEventListener("ended", function(){ videoPlaying = false; resumeAt = performance.now() + 1200; });
+}
+strip.addEventListener("mouseenter", function(){ hovering = true; });
+strip.addEventListener("mouseleave", function(){ hovering = false; });
+strip.addEventListener("pointerdown", function(){ touching = true; });
+window.addEventListener("pointerup", function(){
+  if(touching){ touching = false; resumeAt = performance.now() + 1800; }
+});
+window.addEventListener("pointercancel", function(){
+  if(touching){ touching = false; resumeAt = performance.now() + 1800; }
+});
+strip.addEventListener("focusin", function(e){
+  /* keyboard focus pauses; a tap's focus must not freeze the strip
+     after the lightbox closes and focus returns to the photo */
+  try { focused = !!(e.target && e.target.matches && e.target.matches(":focus-visible")); }
+  catch(_){ focused = true; }
+});
+strip.addEventListener("focusout", function(e){
+  if(!strip.contains(e.relatedTarget)) focused = false;
+});
+
+function paused(now){
+  if(hovering || touching || focused || videoPlaying) return true;
+  if(now < resumeAt) return true;
+  var box = document.getElementById("photoLightbox");
+  if(box && box.classList.contains("open")) return true;
+  return false;
+}
+function gap(){
+  var g = parseFloat(window.getComputedStyle(track).columnGap);
+  return isNaN(g) ? 24 : g;
+}
+function step(now){
+  raf = 0;
+  if(!onScreen) return;
+  var dt = last ? Math.min(now - last, 100) / 1000 : 0;
+  last = now;
+  if(dt > 0 && !paused(now)){
+    offset -= SPEED * dt;
+    /* recycle cards that have fully left on the left */
+    var guard = 0;
+    while(track.children.length && guard++ < 8){
+      var first = track.children[0];
+      var w = first.getBoundingClientRect().width + gap();
+      if(-offset < w) break;
+      offset += w;
+      track.appendChild(first);
+    }
+    track.style.transform = "translate3d(" + offset.toFixed(2) + "px,0,0)";
+  }
+  raf = window.requestAnimationFrame(step);
+}
+function kick(){
+  if(onScreen && !raf){ last = 0; raf = window.requestAnimationFrame(step); }
+}
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    onScreen = entries[0].isIntersecting;
+    if(onScreen) kick();
+  }, {rootMargin: "120px 0px"}).observe(strip);
+} else {
+  onScreen = true; kick();
+}
+window.__protoStrip = function(){
+  return {offset: Math.round(offset), cards: track.children.length,
+          first: track.children[0].querySelector("h3").textContent,
+          paused: paused(performance.now())};
+};
 })();
 </script>
 </body>
