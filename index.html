@@ -4809,9 +4809,272 @@ body.detail-open #dzSpace{display:none!important}
   #dzSpace{display:none!important}
   body.pen-on .pw{-webkit-mask-image:none;mask-image:none}
   body.pen-on .dz-assemble{opacity:1;translate:none;scale:none;filter:none}}
+
+/* ===== v45: cinematic intro — dark to cream light reveal =====
+   Plays once on first open (~3.2s), tap anywhere / Skip ends it
+   instantly, CSS timeline auto-ends it even if JS fails.
+   Not a loading screen: no progress, no spinner. */
+html.cine-lock,html.cine-lock body{overflow:hidden!important}
+html.cine-hold .hero-panel .rise,html.cine-hold .hero-name{animation-play-state:paused!important}
+.cine-intro{position:fixed;inset:0;z-index:3000;overflow:hidden;cursor:pointer;
+  font-family:var(--body);-webkit-tap-highlight-color:transparent;
+  animation:cineGone .01s linear 3.42s forwards}
+@keyframes cineGone{to{visibility:hidden;opacity:0;pointer-events:none}}
+.cine-half{position:absolute;top:0;bottom:0;width:50.5%;will-change:transform}
+.cine-half-l{left:0;background:
+  radial-gradient(58vw 62vh at 102% 40%,rgba(233,180,76,.22),transparent 62%),
+  radial-gradient(40vw 40vh at 8% 96%,rgba(138,75,0,.20),transparent 64%),
+  linear-gradient(102deg,#040302 0%,#120c07 52%,#211507 100%);
+  box-shadow:inset -1px 0 0 rgba(240,217,168,.14);
+  animation:cineSplitL .85s cubic-bezier(.76,0,.24,1) 2.45s both}
+.cine-half-r{right:0;background:
+  radial-gradient(58vw 62vh at -2% 40%,rgba(233,180,76,.22),transparent 62%),
+  radial-gradient(40vw 40vh at 92% 96%,rgba(138,75,0,.20),transparent 64%),
+  linear-gradient(258deg,#040302 0%,#120c07 52%,#211507 100%);
+  box-shadow:inset 1px 0 0 rgba(240,217,168,.14);
+  animation:cineSplitR .85s cubic-bezier(.76,0,.24,1) 2.45s both}
+@keyframes cineSplitL{to{transform:translateX(-101.5%)}}
+@keyframes cineSplitR{to{transform:translateX(101.5%)}}
+.cine-seam{position:absolute;left:50%;top:6%;bottom:6%;width:1px;z-index:2;
+  background:linear-gradient(180deg,transparent,rgba(255,226,160,.75) 30%,rgba(255,226,160,.75) 70%,transparent);
+  transform-origin:center;opacity:0;filter:blur(.4px);
+  animation:cineSeam 2.6s ease .35s both}
+@keyframes cineSeam{0%{opacity:0;transform:scaleY(.4)}22%{opacity:.85;transform:scaleY(1)}
+  78%{opacity:.55}100%{opacity:0;transform:scaleY(1)}}
+.cine-bloom{position:absolute;left:50%;top:41%;width:96vmin;height:96vmin;z-index:1;
+  transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,244,214,.95) 0%,rgba(255,205,120,.55) 26%,
+    rgba(217,164,65,.22) 48%,transparent 68%);
+  filter:blur(14px);opacity:0;will-change:transform,opacity;
+  animation:cineBloom 2.9s cubic-bezier(.22,1,.36,1) .1s both}
+@keyframes cineBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.42)}
+  38%{opacity:.62}72%{opacity:.78;transform:translate(-50%,-50%) scale(1.06)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+.cine-smoke{position:absolute;z-index:1;width:62vmin;height:34vmin;border-radius:50%;
+  pointer-events:none;filter:blur(46px);opacity:0;mix-blend-mode:screen}
+.cine-smoke-a{left:-8%;bottom:-6%;background:radial-gradient(ellipse,rgba(217,164,65,.34),transparent 70%);
+  animation:cineSmoke 3.1s ease .3s both}
+.cine-smoke-b{right:-10%;bottom:-10%;background:radial-gradient(ellipse,rgba(255,220,160,.26),transparent 70%);
+  animation:cineSmoke 3.1s ease .55s both reverse}
+@keyframes cineSmoke{0%{opacity:0;transform:translate3d(0,26px,0) scale(.92)}
+  35%{opacity:.8}100%{opacity:0;transform:translate3d(4vw,-34px,0) scale(1.14)}}
+.cine-dust{position:absolute;inset:0;z-index:3;pointer-events:none}
+.cine-stage{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:4vh 20px 3vh;will-change:transform,opacity,filter;
+  animation:cineStageOut .72s cubic-bezier(.55,0,.35,1) 2.3s both}
+@keyframes cineStageOut{from{opacity:1;transform:none;filter:blur(0)}
+  to{opacity:0;transform:translateY(-14px) scale(1.035);filter:blur(9px)}}
+.cine-welcome{display:flex;align-items:center;gap:20px;margin:0 0 2.4vh;
+  font-family:var(--mono);font-size:clamp(.8rem,1.5vw,1.05rem);font-weight:600;
+  letter-spacing:.52em;text-indent:.52em;color:#f0d9a8;white-space:nowrap;
+  text-shadow:0 0 26px rgba(233,180,76,.55);
+  animation:cineWelcome 1.15s cubic-bezier(.22,1,.36,1) .3s both}
+.cine-welcome .cine-rule{display:block;width:clamp(34px,6vw,84px);height:1px;flex:none;
+  background:linear-gradient(90deg,transparent,rgba(240,217,168,.9));
+  transform-origin:right center;animation:cineRule 1.15s cubic-bezier(.22,1,.36,1) .3s both}
+.cine-welcome .cine-rule:last-child{background:linear-gradient(90deg,rgba(240,217,168,.9),transparent);
+  transform-origin:left center}
+@keyframes cineWelcome{from{opacity:0;transform:translateY(14px);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes cineRule{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.cine-photo-wrap{position:relative;height:min(50vh,640px);aspect-ratio:1120/1200;
+  display:grid;place-items:end center}
+.cine-arch{position:absolute;left:9%;right:9%;top:3%;bottom:0;border-radius:999px 999px 20px 20px;
+  background:radial-gradient(120% 68% at 50% 0%,#ffe9bd 0%,#f2c96b 34%,#b97e1e 68%,#4a2c07 100%);
+  box-shadow:inset 0 -64px 96px rgba(58,32,2,.72),inset 0 26px 54px rgba(255,249,237,.6),
+    0 0 110px rgba(233,180,76,.5),0 44px 90px rgba(0,0,0,.62);
+  animation:cineArch 1.9s cubic-bezier(.22,1,.36,1) .22s both}
+.cine-arch::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  border:1.5px solid rgba(255,240,205,.85);transform:translate(14px,-14px);opacity:.75}
+@keyframes cineArch{from{opacity:0;transform:scale(.93) translateY(26px);filter:brightness(.35)}
+  to{opacity:1;transform:none;filter:brightness(1)}}
+.cine-photo-shadow{position:absolute;left:16%;right:16%;bottom:-3.5%;height:9%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.78),transparent 70%);filter:blur(14px);
+  animation:cineShadow 1.9s ease .3s both}
+@keyframes cineShadow{from{opacity:0;transform:scaleX(.6)}to{opacity:1;transform:scaleX(1)}}
+.cine-photo{position:relative;z-index:2;display:block;height:100%;width:auto;max-width:100%;
+  object-fit:contain;object-position:bottom center;
+  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);
+          mask-image:linear-gradient(180deg,#000 80%,transparent 99%);
+  animation:cinePhoto 1.75s cubic-bezier(.16,1,.3,1) .28s both}
+@keyframes cinePhoto{
+  from{opacity:0;transform:translateY(42px) scale(1.055);
+    filter:brightness(.16) contrast(1.18) saturate(.5) blur(8px)
+      drop-shadow(0 0 0 rgba(233,180,76,0))}
+  55%{opacity:1;filter:brightness(.82) contrast(1.1) saturate(.9) blur(1.5px)
+      drop-shadow(-16px 0 30px rgba(233,180,76,.4)) drop-shadow(0 34px 44px rgba(0,0,0,.7))}
+  to{opacity:1;transform:none;
+    filter:brightness(1.03) contrast(1.06) saturate(1.03) blur(0)
+      drop-shadow(-18px 0 34px rgba(233,180,76,.38)) drop-shadow(0 34px 46px rgba(0,0,0,.68))}}
+.cine-photo-light{position:absolute;inset:0;margin:0 auto;z-index:3;opacity:0;pointer-events:none;
+  filter:brightness(1.8) saturate(.65) sepia(.4) blur(1px);
+  animation:cineLightSweep .95s cubic-bezier(.45,0,.25,1) 1.55s both}
+@keyframes cineLightSweep{
+  0%{opacity:0;clip-path:polygon(-34% 0,-10% 0,-40% 100%,-64% 100%)}
+  18%{opacity:.55}
+  82%{opacity:.5}
+  100%{opacity:0;clip-path:polygon(134% 0,158% 0,128% 100%,104% 100%)}}
+.cine-name{margin:1.6vh 0 0;font-family:'Cinzel',Georgia,'Times New Roman',serif;font-weight:700;
+  font-size:clamp(3.4rem,11.4vw,10rem);line-height:1.06;letter-spacing:.055em;
+  text-transform:uppercase;white-space:nowrap;perspective:900px;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.45)) drop-shadow(0 18px 42px rgba(0,0,0,.75))
+         drop-shadow(0 0 34px rgba(233,180,76,.34))}
+.cine-name span{display:inline-block;will-change:transform,opacity,filter;
+  background:linear-gradient(105deg,#6e3c05 0%,#b97e1e 26%,#fff3cf 50%,#e9b44c 63%,#7a4a08 100%);
+  background-size:240% 100%;background-position:92% 0;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:cineLetter .95s cubic-bezier(.16,1,.3,1) calc(.68s + var(--i)*.07s) both,
+            cineFoil .85s cubic-bezier(.45,0,.25,1) calc(1.48s + var(--i)*.045s) both}
+@keyframes cineLetter{
+  from{opacity:0;transform:translateY(48px) rotateX(42deg) scale(.96);filter:blur(11px)}
+  58%{opacity:1;filter:blur(0)}
+  to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes cineFoil{from{background-position:92% 0}to{background-position:-32% 0}}
+.cine-role{margin:1.9vh 0 0;font-family:var(--mono);font-size:clamp(.76rem,1.4vw,1rem);
+  font-weight:500;letter-spacing:.34em;text-indent:.34em;color:#e8cf9a;white-space:nowrap;
+  text-shadow:0 2px 18px rgba(0,0,0,.8);
+  animation:cineWelcome 1s cubic-bezier(.22,1,.36,1) 1.78s both}
+.cine-flash{position:absolute;inset:-18%;z-index:5;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 44%,rgba(255,249,237,.98) 0%,
+    rgba(255,228,176,.72) 30%,rgba(255,205,120,.28) 52%,transparent 72%);
+  mix-blend-mode:screen;will-change:transform,opacity;
+  animation:cineFlash 1.05s cubic-bezier(.22,1,.36,1) 2.28s both}
+@keyframes cineFlash{0%{opacity:0;transform:scale(.55)}
+  42%{opacity:.95}100%{opacity:0;transform:scale(1.28)}}
+.cine-vignette{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(ellipse 92% 86% at 50% 44%,transparent 46%,rgba(0,0,0,.74) 100%);
+  animation:cineVignette 3.3s ease both}
+@keyframes cineVignette{0%{opacity:1}72%{opacity:.92}100%{opacity:0}}
+.cine-grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.012;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:cineVignette 3.3s ease both}
+.cine-skip{position:absolute;right:clamp(18px,3.4vw,44px);z-index:7;
+  bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 18px),calc(var(--bottom-padding,0px) + 18px));
+  display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:99px;
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:#f6ecd2;background:rgba(20,13,5,.42);border:1px solid rgba(240,217,168,.48);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+  animation:cineSkipIn .8s ease .85s both;transition:background .3s,border-color .3s,transform .3s}
+.cine-skip:hover{background:rgba(58,38,8,.62);border-color:rgba(255,240,205,.85);transform:translateY(-1px)}
+.cine-skip span{font-size:.95rem;letter-spacing:0}
+@keyframes cineSkipIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .cine-photo-wrap{height:min(42vh,440px)}
+  .cine-welcome{letter-spacing:.34em;text-indent:.34em;gap:12px}
+  .cine-role{letter-spacing:.2em;text-indent:.2em;white-space:normal;line-height:1.9;padding:0 12px}
+}
+html.desktop-site .cine-photo-wrap{height:46vh}
+html.desktop-site .cine-name{font-size:14.8vw;margin-top:2.4vh}
+html.desktop-site .cine-welcome{font-size:2.15vw;margin-bottom:3.2vh}
+html.desktop-site .cine-role{font-size:1.95vw;margin-top:2.8vh}
+html.desktop-site .cine-skip{font-size:1.9vw;padding:22px 36px;right:36px}
+@media(prefers-reduced-motion:reduce){.cine-intro{display:none!important}}
+
 </style>
 </head>
 <body class="no-gsap">
+<!-- ===== v45: cinematic intro (tap anywhere or Skip to end instantly) ===== -->
+<div class="cine-intro" id="cineIntro">
+  <div class="cine-half cine-half-l" aria-hidden="true"></div>
+  <div class="cine-half cine-half-r" aria-hidden="true"></div>
+  <div class="cine-bloom" aria-hidden="true"></div>
+  <div class="cine-smoke cine-smoke-a" aria-hidden="true"></div>
+  <div class="cine-smoke cine-smoke-b" aria-hidden="true"></div>
+  <div class="cine-seam" aria-hidden="true"></div>
+  <canvas class="cine-dust" id="cineDust" aria-hidden="true"></canvas>
+  <div class="cine-stage" aria-hidden="true">
+    <p class="cine-welcome"><span class="cine-rule"></span>WELCOME TO MY WORLD<span class="cine-rule"></span></p>
+    <div class="cine-photo-wrap">
+      <div class="cine-arch"></div>
+      <div class="cine-photo-shadow"></div>
+      <img class="cine-photo" src="assets/a7b5389e7df.webp" width="1120" height="1200" alt="" fetchpriority="high">
+      <img class="cine-photo cine-photo-light" src="assets/a7b5389e7df.webp" width="1120" height="1200" alt="">
+    </div>
+    <p class="cine-name"><span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">S</span><span style="--i:3">H</span><span style="--i:4">A</span><span style="--i:5">N</span><span style="--i:6">T</span><span style="--i:7">H</span></p>
+    <p class="cine-role">IoT · EMBEDDED SYSTEMS · PCB DESIGN · EDGE AI</p>
+  </div>
+  <div class="cine-flash" aria-hidden="true"></div>
+  <div class="cine-vignette" aria-hidden="true"></div>
+  <div class="cine-grain" aria-hidden="true"></div>
+  <button class="cine-skip" id="cineSkip" type="button" aria-label="Skip intro animation">Skip intro <span aria-hidden="true">→</span></button>
+</div>
+<script>
+/* v45 intro controller: skip instantly, never trap the page.
+   The CSS timeline ends the intro on its own (~3.4s) even if this
+   script fails; these timers remove it and release the hero. */
+(function(){
+  var intro=document.getElementById("cineIntro");
+  if(!intro) return;
+  var root=document.documentElement, done=false, raf=0, timers=[];
+  function cleanup(){
+    if(done) return; done=true;
+    timers.forEach(clearTimeout);
+    if(raf) cancelAnimationFrame(raf);
+    root.classList.remove("cine-lock"); root.classList.remove("cine-hold");
+    document.removeEventListener("keydown",onKey,true);
+    window.removeEventListener("pageshow",onShow);
+    if(intro.parentNode) intro.parentNode.removeChild(intro);
+  }
+  function onKey(e){
+    if(e.key==="Escape"||e.key==="Enter"||e.key===" "){ e.preventDefault(); cleanup(); }
+  }
+  function onShow(e){ if(e.persisted) cleanup(); }
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    cleanup(); return;
+  }
+  root.classList.add("cine-lock"); root.classList.add("cine-hold");
+  intro.addEventListener("pointerdown",cleanup);
+  document.addEventListener("keydown",onKey,true);
+  window.addEventListener("pageshow",onShow);
+  /* curtain starts splitting: let the hero rise underneath it */
+  timers.push(setTimeout(function(){ root.classList.remove("cine-hold"); },2450));
+  timers.push(setTimeout(cleanup,3320));
+  timers.push(setTimeout(cleanup,4000)); /* failsafe */
+  /* gold dust motes drifting up through the light */
+  var cv=document.getElementById("cineDust");
+  if(cv&&cv.getContext){
+    var ctx=cv.getContext("2d"), W=0,H=0,parts=[],t0=performance.now();
+    function size(){
+      var d=Math.min(window.devicePixelRatio||1,1.5);
+      W=intro.clientWidth; H=intro.clientHeight;
+      cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    }
+    size(); window.addEventListener("resize",size);
+    var N=Math.max(34,Math.min(76,Math.round(W*H/26000)));
+    for(var i=0;i<N;i++) parts.push({
+      x:Math.random(), y:Math.random(), r:.7+Math.random()*2.1,
+      vx:(Math.random()-.5)*.008, vy:-(.012+Math.random()*.03),
+      ph:Math.random()*6.283, tw:.6+Math.random()*1.6, depth:.35+Math.random()*.65
+    });
+    (function frame(now){
+      if(done) return;
+      var t=(now-t0)/1000;
+      ctx.clearRect(0,0,W,H);
+      var fade=Math.min(1,t/0.9)*Math.max(0,Math.min(1,(2.75-t)/0.55));
+      for(var j=0;j<parts.length;j++){
+        var p=parts[j];
+        p.x+=p.vx/60+Math.sin(t*.7+p.ph)*.00022; p.y+=p.vy/60;
+        if(p.y<-.03){p.y=1.03;p.x=Math.random();}
+        if(p.x<-.03)p.x=1.03; if(p.x>1.03)p.x=-.03;
+        var cx=W/2, dx=(p.x*W-cx)/W;
+        var glow=Math.max(0,1-Math.abs(dx)*1.9);
+        var a=fade*p.depth*(.18+.82*glow)*(.55+.45*Math.sin(t*p.tw+p.ph));
+        if(a<=0.01) continue;
+        ctx.beginPath();
+        ctx.arc(p.x*W,p.y*H,p.r*p.depth,0,6.283);
+        ctx.fillStyle="rgba(255,222,158,"+(a*.85).toFixed(3)+")";
+        ctx.shadowColor="rgba(233,180,76,.9)"; ctx.shadowBlur=9*p.depth;
+        ctx.fill(); ctx.shadowBlur=0;
+      }
+      raf=requestAnimationFrame(frame);
+    })(t0);
+  }
+})();
+</script>
+
 <!-- icon symbols: original brand marks (Simple Icons path data) + Lucide concept icons -->
 <svg class="mp-defs" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-arduino" viewBox="0 0 24 24"><path fill="#00878F" d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></symbol>
@@ -5707,7 +5970,7 @@ body.detail-open #dzSpace{display:none!important}
   </div>
   <div class="foot">
     <span>© <span id="year"></span> NISHANTH M</span>
-    <span class="build-tag">BUILD v44</span>
+    <span class="build-tag">BUILD v45</span>
     <span class="clock">LOCAL TIME <b id="clock">--:--:--</b></span>
     <span><a href="#what" data-scroll>WHAT I DO</a> · <a href="#projects" data-scroll>PROJECTS</a> ·
       <a href="#contact" data-scroll>CONTACT</a></span>
